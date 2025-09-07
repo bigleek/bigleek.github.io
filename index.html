@@ -34,16 +34,16 @@
 
 
 
-    <link href="//lf6-cdn-tos.bytecdntp.com/cdn/animate.css/3.5.1/animate.min.css" rel="stylesheet">
+    <link href="//s2.pstatp.com/cdn/animate.css/3.5.1/animate.min.css" rel="stylesheet">
 
 
 
-    <link href="//lf6-cdn-tos.bytecdntp.com/cdn/fancybox/2.1.5/jquery.fancybox.min.css" rel="stylesheet">
+    <link href="//s2.pstatp.com/cdn/fancybox/2.1.5/jquery.fancybox.min.css" rel="stylesheet">
 
 
 
-    <script src="//lf6-cdn-tos.bytecdntp.com/cdn/pace/1.0.2/pace.min.js"></script>
-    <link href="//lf6-cdn-tos.bytecdntp.com/cdn/pace/1.0.2/themes/blue/pace-theme-minimal.css" rel="stylesheet">
+    <script src="//s2.pstatp.com/cdn/pace/1.0.2/pace.min.js"></script>
+    <link href="//s2.pstatp.com/cdn/pace/1.0.2/themes/blue/pace-theme-minimal.css" rel="stylesheet">
 
 
 
@@ -55,13 +55,13 @@
     <!-- <style> .article { opacity: 0;} </style> -->
 
 
-<link href="//lf6-cdn-tos.bytecdntp.com/cdn/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+<link href="//s2.pstatp.com/cdn/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
 
 
 <title>leek 自留地</title>
 
-<script src="//lf6-cdn-tos.bytecdntp.com/cdn/jquery/2.2.4/jquery.min.js"></script>
-<script src="//lf6-cdn-tos.bytecdntp.com/cdn/clipboard.js/1.5.10/clipboard.min.js"></script>
+<script src="//s2.pstatp.com/cdn/jquery/2.2.4/jquery.min.js"></script>
+<script src="//s2.pstatp.com/cdn/clipboard.js/1.5.10/clipboard.min.js"></script>
 
 <script>
     var yiliaConfig = {
@@ -72,8 +72,8 @@
         isArchive: false,
         isTag: false,
         isCategory: false,
-        fancybox_js: "//lf6-cdn-tos.bytecdntp.com/cdn/fancybox/2.1.5/jquery.fancybox.min.js",
-        scrollreveal: "//lf6-cdn-tos.bytecdntp.com/cdn/scrollReveal.js/3.1.4/scrollreveal.min.js",
+        fancybox_js: "//s2.pstatp.com/cdn/fancybox/2.1.5/jquery.fancybox.min.js",
+        scrollreveal: "//s2.pstatp.com/cdn/scrollReveal.js/3.1.4/scrollreveal.min.js",
         search: true
     }
 </script>
@@ -268,6 +268,869 @@
     <link class="menu-list" tags="标签" friends="友情链接" about="关于我"/>
 </nav>
       <div class="body-wrap">
+  
+    <article id="post-史诗级调试livy-传参导致-spark-jar-提交-yarn显示-Exit-code-13" class="article article-type-post" itemscope itemprop="blogPost">
+  
+    <div class="article-meta">
+      <a href="/59382937.html" class="article-date">
+      <time datetime="2025-09-07T07:40:49.000Z" itemprop="datePublished">2025-09-07</time>
+</a>
+
+
+    </div>
+  
+  <div class="article-inner">
+    
+      <input type="hidden" class="isFancy" />
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/59382937.html">史诗级调试livy 传参导致 spark jar 提交 yarn显示 Exit code: 13</a>
+    </h1>
+  
+
+      </header>
+      
+    
+        <div class="article-entry" itemprop="articleBody">
+          
+                
+                            
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                            
+                                
+                                <p><p>目前提交批处理任务都是通过 livy提交通过设置参数和 jar来执行,seesion 任务提交没问题,但是遇到提交 batch 任务一直出现Exit code: 13 问了一圈包括 ai都说是权限问题 验证很多遍,最后通过缩减参数最后发现是多了个参数</p>
+<p>这个是  livy batch  提交的批处理任务现在执行失败,我通过 session 提交也可以执行成功</p>
+<p><code>&#123;     &quot;args&quot;: [         &quot; &#123; \&quot;0\&quot;:&#123; \&quot;functionInvocationValue\&quot;:&#123; \&quot;functionName\&quot;:\&quot;Coverage.export\&quot;,\&quot;arguments\&quot;:&#123; \&quot;coverage\&quot;:&#123; \&quot;functionInvocationValue\&quot;:&#123; \&quot;functionName\&quot;:\&quot;Coverage.addStyles\&quot;,\&quot;arguments\&quot;:&#123; \&quot;coverage\&quot;:&#123; \&quot;functionInvocationValue\&quot;:&#123; \&quot;functionName\&quot;:\&quot;Coverage.aspect\&quot;,\&quot;arguments\&quot;:&#123; \&quot;coverage\&quot;:&#123; \&quot;functionInvocationValue\&quot;:&#123; \&quot;functionName\&quot;:\&quot;Service.getCoverage\&quot;,\&quot;arguments\&quot;:&#123; \&quot;coverageID\&quot;:&#123; \&quot;constantValue\&quot;:\&quot;ASTGTM_N28E056\&quot; &#125; ,\&quot;baseUrl\&quot;:&#123; \&quot;constantValue\&quot;:\&quot;http://localhost\&quot; &#125; ,\&quot;productID\&quot;:&#123; \&quot;constantValue\&quot;:\&quot;ASTER_GDEM_DEM30\&quot; &#125;  &#125;  &#125;  &#125; ,\&quot;radius\&quot;:&#123; \&quot;constantValue\&quot;:1 &#125;  &#125;  &#125;  &#125; ,\&quot;min\&quot;:&#123; \&quot;constantValue\&quot;:-1 &#125; ,\&quot;max\&quot;:&#123; \&quot;constantValue\&quot;:1 &#125; ,\&quot;palette\&quot;:&#123; \&quot;constantValue\&quot;:[\&quot;#808080\&quot;,\&quot;#949494\&quot;,\&quot;#a9a9a9\&quot;,\&quot;#bdbebd\&quot;,\&quot;#d3d3d3\&quot;,\&quot;#e9e9e9\&quot;] &#125;  &#125;  &#125;  &#125;  &#125;  &#125;  &#125; ,\&quot;isBatch\&quot;:1 &#125; &quot;,         &quot;f950cff2-07c8-461a-9c24-9162d59e2666_1757072928459_0&quot;,         &quot;f950cff2-07c8-461a-9c24-9162d59e2666&quot;,         &quot;EPSG:4326&quot;,         &quot;1000&quot;,         &quot;result&quot;,         &quot;file_2025_09_05_19_48_47&quot;,         &quot;tif&quot;     ],     &quot;numExecutors&quot;: 3,     &quot;driverMemory&quot;: &quot;2g&quot;,     &quot;executorMemory&quot;: &quot;2g&quot;,     &quot;file&quot;: &quot;local:computation_ogc.jar&quot;,     &quot;driverCores&quot;: 1,     &quot;executorCores&quot;: 4,     &quot;className&quot;: &quot;TriggerBatch&quot;,     &quot;conf&quot;: &#123;         &quot;spark.kryoserializer.buffer.max&quot;: &quot;5g&quot;,         &quot;spark.driver.maxResultSize&quot;: &quot;2g&quot;,         &quot;spark.executor.extraClassPath&quot;: &quot;local://jars/*&quot;,         &quot;spark.driver.extraClassPath&quot;: &quot;local:/jars/*&quot;,         &quot;spark.serializer&quot;: &quot;org.apache.spark.serializer.KryoSerializer&quot;,         &quot;spark.executor.memoryOverhead&quot;: &quot;2g&quot;     &#125; </code></p>
+<p>
+                              
+                          
+                    
+              <!-- 
+              
+              <p>目前提交批处理任务都是通过 livy提交通过设置参数和 jar来执行,seesion 任务提交没问题,但是遇到提交 batch 任务一直出现Exit code: 13 问了一圈包括 ai都说是权限问题 验证很多遍,最后通过缩减参数最后发现是多了个参数</p>
+<p>这个是  livy batch  提交的批处理任务现在执行失败,我通过 session 提交也可以执行成功</p>
+<p><code>&#123;     &quot;args&quot;: [         &quot; &#123; \&quot;0\&quot;:&#123; \&quot;functionInvocationValue\&quot;:&#123; \&quot;functionName\&quot;:\&quot;Coverage.export\&quot;,\&quot;arguments\&quot;:&#123; \&quot;coverage\&quot;:&#123; \&quot;functionInvocationValue\&quot;:&#123; \&quot;functionName\&quot;:\&quot;Coverage.addStyles\&quot;,\&quot;arguments\&quot;:&#123; \&quot;coverage\&quot;:&#123; \&quot;functionInvocationValue\&quot;:&#123; \&quot;functionName\&quot;:\&quot;Coverage.aspect\&quot;,\&quot;arguments\&quot;:&#123; \&quot;coverage\&quot;:&#123; \&quot;functionInvocationValue\&quot;:&#123; \&quot;functionName\&quot;:\&quot;Service.getCoverage\&quot;,\&quot;arguments\&quot;:&#123; \&quot;coverageID\&quot;:&#123; \&quot;constantValue\&quot;:\&quot;ASTGTM_N28E056\&quot; &#125; ,\&quot;baseUrl\&quot;:&#123; \&quot;constantValue\&quot;:\&quot;http://localhost\&quot; &#125; ,\&quot;productID\&quot;:&#123; \&quot;constantValue\&quot;:\&quot;ASTER_GDEM_DEM30\&quot; &#125;  &#125;  &#125;  &#125; ,\&quot;radius\&quot;:&#123; \&quot;constantValue\&quot;:1 &#125;  &#125;  &#125;  &#125; ,\&quot;min\&quot;:&#123; \&quot;constantValue\&quot;:-1 &#125; ,\&quot;max\&quot;:&#123; \&quot;constantValue\&quot;:1 &#125; ,\&quot;palette\&quot;:&#123; \&quot;constantValue\&quot;:[\&quot;#808080\&quot;,\&quot;#949494\&quot;,\&quot;#a9a9a9\&quot;,\&quot;#bdbebd\&quot;,\&quot;#d3d3d3\&quot;,\&quot;#e9e9e9\&quot;] &#125;  &#125;  &#125;  &#125;  &#125;  &#125;  &#125; ,\&quot;isBatch\&quot;:1 &#125; &quot;,         &quot;f950cff2-07c8-461a-9c24-9162d59e2666_1757072928459_0&quot;,         &quot;f950cff2-07c8-461a-9c24-9162d59e2666&quot;,         &quot;EPSG:4326&quot;,         &quot;1000&quot;,         &quot;result&quot;,         &quot;file_2025_09_05_19_48_47&quot;,         &quot;tif&quot;     ],     &quot;numExecutors&quot;: 3,     &quot;driverMemory&quot;: &quot;2g&quot;,     &quot;executorMemory&quot;: &quot;2g&quot;,     &quot;file&quot;: &quot;local:computation_ogc.jar&quot;,     &quot;driverCores&quot;: 1,     &quot;executorCores&quot;: 4,     &quot;className&quot;: &quot;TriggerBatch&quot;,     &quot;conf&quot;: &#123;         &quot;spark.kryoserializer.buffer.max&quot;: &quot;5g&quot;,         &quot;spark.driver.maxResultSize&quot;: &quot;2g&quot;,         &quot;spark.executor.extraClassPath&quot;: &quot;local://jars/*&quot;,         &quot;spark.driver.extraClassPath&quot;: &quot;local:/jars/*&quot;,         &quot;spark.serializer&quot;: &quot;org.apache.spark.serializer.KryoSerializer&quot;,         &quot;spark.executor.memoryOverhead&quot;: &quot;2g&quot;     &#125; </code></p>
+<p>显示</p>
+<p>Stack trace: ExitCodeException exitCode=13:        </p>
+<p>at org.apache.hadoop.util.Shell.runCommand(Shell.java:582)        </p>
+<p>at org.apache.hadoop.util.Shell.run(Shell.java:479)        </p>
+<p>at org.apache.hadoop.util.Shell$ShellCommandExecutor.execute(Shell.java:773)        </p>
+<p>at org.apache.hadoop.yarn.server.nodemanager.DefaultContainerExecutor.launchContainer(DefaultContainerExecutor.java:212)        at org.apache.hadoop.yarn.server.nodemanager.containermanager.launcher.ContainerLaunch.call(ContainerLaunch.java:302)        at org.apache.hadoop.yarn.server.nodemanager.containermanager.launcher.ContainerLaunch.call(ContainerLaunch.java:82)        at java.util.concurrent.FutureTask.run(FutureTask.java:266)        </p>
+<p>at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)        </p>
+<p>at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)        </p>
+<p>at java.lang.Thread.run(Thread.java:750)  Container exited with a non-zero exit code 13 Failing this attempt.</p>
+<p><img src="../pics/image-20250907154511034.png" alt="image-20250907154511034"></p>
+<p> 我把参数手动提交可以执行成功 <code>/data/server/spark-3.0.0/bin/spark-submit  --verbose  --class TriggerBatch   --conf spark.executor.instances=2  --conf spark.executor.memory=2g  --conf spark.executor.memoryOverhead=2g  --conf spark.serializer=org.apache.spark.serializer.KryoSerializer  --conf spark.driver.memory=8g  --conf spark.yarn.tags=livy-batch-0-mqY0FpT9  --conf spark.driver.cores=2  --conf spark.yarn.submit.waitAppCompletion=false  --conf spark.executor.extraClassPath=local:/jars/*  --conf spark.executor.cores=2  --conf spark.driver.extraClassPath=local:/jars/*  local:/computation_ogc.jar  &#39;&#123;&quot;0&quot;:&#123;&quot;functionInvocationValue&quot;:&#123;&quot;functionName&quot;:&quot;Coverage.export&quot;,&quot;arguments&quot;:&#123;&quot;coverage&quot;:&#123;&quot;functionInvocationValue&quot;:&#123;&quot;functionName&quot;:&quot;Coverage.addStyles&quot;,&quot;arguments&quot;:&#123;&quot;coverage&quot;:&#123;&quot;functionInvocationValue&quot;:&#123;&quot;functionName&quot;:&quot;Coverage.aspect&quot;,&quot;arguments&quot;:&#123;&quot;coverage&quot;:&#123;&quot;functionInvocationValue&quot;:&#123;&quot;functionName&quot;:&quot;Service.getCoverage&quot;,&quot;arguments&quot;:&#123;&quot;coverageID&quot;:&#123;&quot;constantValue&quot;:&quot;ASTGTM_N28E056&quot;&#125;,&quot;baseUrl&quot;:&#123;&quot;constantValue&quot;:&quot;http://localhost&quot;&#125;,&quot;productID&quot;:&#123;&quot;constantValue&quot;:&quot;ASTER_GDEM_DEM30&quot;&#125;&#125;&#125;&#125;,&quot;radius&quot;:&#123;&quot;constantValue&quot;:1&#125;&#125;&#125;&#125;,&quot;min&quot;:&#123;&quot;constantValue&quot;:-1&#125;,&quot;max&quot;:&#123;&quot;constantValue&quot;:1&#125;,&quot;palette&quot;:&#123;&quot;constantValue&quot;:[&quot;#808080&quot;,&quot;#949494&quot;,&quot;#a9a9a9&quot;,&quot;#bdbebd&quot;,&quot;#d3d3d3&quot;,&quot;#e9e9e9&quot;]&#125;&#125;&#125;&#125;&#125;&#125;&#125;,&quot;isBatch&quot;:1&#125;&#39;</code></p>
+<p>查看/data/server/hadoop-2.7.3/logs/yarn-oge-resourcemanager-spark-master.log 日志显示如下</p>
+<p><code>2025-09-05 19:48:51,036 INFO SecurityLogger.org.apache.hadoop.ipc.Server: Auth successful for oge/spark-master.example.com@EXAMPLE.COM (auth:KERBEROS) 2025-09-05 19:48:51,039 INFO SecurityLogger.org.apache.hadoop.security.authorize.ServiceAuthorizationManager: Authorization successful for oge/spark-master.example.com@EXAMPLE.COM (auth:KERBEROS) for protocol=interface org.apache.hadoop.yarn.api.ApplicationClientProtocolPB 2025-09-05 19:48:53,342 INFO SecurityLogger.org.apache.hadoop.ipc.Server: Auth successful for oge/spark-master.example.com@EXAMPLE.COM (auth:KERBEROS) 2025-09-05 19:48:53,348 INFO SecurityLogger.org.apache.hadoop.security.authorize.ServiceAuthorizationManager: Authorization successful for oge/spark-master.example.com@EXAMPLE.COM (auth:KERBEROS) for protocol=interface org.apache.hadoop.yarn.api.ApplicationClientProtocolPB 2025-09-05 19:48:53,363 INFO org.apache.hadoop.yarn.server.resourcemanager.ClientRMService: Allocated new applicationId: 13 2025-09-05 19:48:57,110 WARN org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: The specific max attempts: 0 for application: 13 is invalid, because it is out of the range [1, 2]. Use the global max attempts instead. 2025-09-05 19:48:57,111 INFO org.apache.hadoop.yarn.server.resourcemanager.ClientRMService: Application with id 13 submitted by user oge 2025-09-05 19:48:57,111 INFO org.apache.hadoop.yarn.server.resourcemanager.RMAuditLogger: USER=oge      IP=192.200.34.42        OPERATION=Submit Application Request     TARGET=ClientRMService  RESULT=SUCCESS  APPID=application_1757068896457_0013 2025-09-05 19:48:57,111 INFO org.apache.hadoop.yarn.server.resourcemanager.security.DelegationTokenRenewer: application_1757068896457_0013 found existing hdfs token Kind: HDFS_DELEGATION_TOKEN, Service: 192.200.34.42:9000, Ident: (HDFS_DELEGATION_TOKEN token 719 for oge) 2025-09-05 19:48:57,123 INFO org.apache.hadoop.yarn.server.resourcemanager.security.DelegationTokenRenewer: Renewed delegation-token= [Kind: HDFS_DELEGATION_TOKEN, Service: 192.200.34.42:9000, Ident: (HDFS_DELEGATION_TOKEN token 719 for oge);exp=1757159337121; apps=[application_1757068896457_0013]], for [application_1757068896457_0013] 2025-09-05 19:48:57,123 INFO org.apache.hadoop.yarn.server.resourcemanager.security.DelegationTokenRenewer: Renew Kind: HDFS_DELEGATION_TOKEN, Service: 192.200.34.42:9000, Ident: (HDFS_DELEGATION_TOKEN token 719 for oge);exp=1757159337121; apps=[application_1757068896457_0013] in 86399998 ms, appId = [application_1757068896457_0013] 2025-09-05 19:48:57,124 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: Storing application with id application_1757068896457_0013 2025-09-05 19:48:57,124 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: application_1757068896457_0013 State change from NEW to NEW_SAVING 2025-09-05 19:48:57,124 INFO org.apache.hadoop.yarn.server.resourcemanager.recovery.RMStateStore: Storing info for app: application_1757068896457_0013 2025-09-05 19:48:57,124 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: application_1757068896457_0013 State change from NEW_SAVING to SUBMITTED 2025-09-05 19:48:57,124 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.ParentQueue: Application added - appId: application_1757068896457_0013 user: oge leaf-queue of parent: root #applications: 1 2025-09-05 19:48:57,124 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.CapacityScheduler: Accepted application application_1757068896457_0013 from user: oge, in queue: default 2025-09-05 19:48:57,124 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: application_1757068896457_0013 State change from SUBMITTED to ACCEPTED 2025-09-05 19:48:57,124 INFO org.apache.hadoop.yarn.server.resourcemanager.ApplicationMasterService: Registering app attempt : appattempt_1757068896457_0013_000001 2025-09-05 19:48:57,124 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000001 State change from NEW to SUBMITTED 2025-09-05 19:48:57,125 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: Application application_1757068896457_0013 from user: oge activated in queue: default 2025-09-05 19:48:57,125 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: Application added - appId: application_1757068896457_0013 user: org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue$User@22aac5cf, leaf-queue: default #user-pending-applications: 0 #user-active-applications: 1 #queue-pending-applications: 0 #queue-active-applications: 1 2025-09-05 19:48:57,125 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.CapacityScheduler: Added Application Attempt appattempt_1757068896457_0013_000001 to scheduler from user oge in queue default 2025-09-05 19:48:57,128 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000001 State change from SUBMITTED to SCHEDULED 2025-09-05 19:48:57,200 INFO org.apache.hadoop.yarn.server.resourcemanager.rmcontainer.RMContainerImpl: container_1757068896457_0013_01_000001 Container Transitioned from NEW to ALLOCATED 2025-09-05 19:48:57,200 INFO org.apache.hadoop.yarn.server.resourcemanager.RMAuditLogger: USER=oge      OPERATION=AM Allocated Container        TARGET=SchedulerApp      RESULT=SUCCESS  APPID=application_1757068896457_0013    CONTAINERID=container_1757068896457_0013_01_000001 2025-09-05 19:48:57,201 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.SchedulerNode: Assigned container container_1757068896457_0013_01_000001 of capacity &lt;memory:3072, vCores:1&gt; on host spark-slave1.example.com:34599, which has 1 containers, &lt;memory:3072, vCores:1&gt; used and &lt;memory:406528, vCores:89&gt; available after allocation 2025-09-05 19:48:57,201 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: assignedContainer application attempt=appattempt_1757068896457_0013_000001 container=Container: [ContainerId: container_1757068896457_0013_01_000001, NodeId: spark-slave1.example.com:34599, NodeHttpAddress: spark-slave1.example.com:8042, Resource: &lt;memory:3072, vCores:1&gt;, Priority: 0, Token: null, ] queue=default: capacity=1.0, absoluteCapacity=1.0, usedResources=&lt;memory:0, vCores:0&gt;, usedCapacity=0.0, absoluteUsedCapacity=0.0, numApps=1, numContainers=0 clusterResource=&lt;memory:1228800, vCores:270&gt; type=OFF_SWITCH 2025-09-05 19:48:57,201 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.ParentQueue: Re-sorting assigned queue: root.default stats: default: capacity=1.0, absoluteCapacity=1.0, usedResources=&lt;memory:3072, vCores:1&gt;, usedCapacity=0.0025, absoluteUsedCapacity=0.0025, numApps=1, numContainers=1 2025-09-05 19:48:57,201 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.ParentQueue: assignedContainer queue=root usedCapacity=0.0025 absoluteUsedCapacity=0.0025 used=&lt;memory:3072, vCores:1&gt; cluster=&lt;memory:1228800, vCores:270&gt; 2025-09-05 19:48:57,202 INFO org.apache.hadoop.yarn.server.resourcemanager.security.NMTokenSecretManagerInRM: Sending NMToken for nodeId : spark-slave1.example.com:34599 for container : container_1757068896457_0013_01_000001 2025-09-05 19:48:57,203 INFO org.apache.hadoop.yarn.server.resourcemanager.rmcontainer.RMContainerImpl: container_1757068896457_0013_01_000001 Container Transitioned from ALLOCATED to ACQUIRED 2025-09-05 19:48:57,203 INFO org.apache.hadoop.yarn.server.resourcemanager.security.NMTokenSecretManagerInRM: Clear node set for appattempt_1757068896457_0013_000001 2025-09-05 19:48:57,203 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: Storing attempt: AppId: application_1757068896457_0013 AttemptId: appattempt_1757068896457_0013_000001 MasterContainer: Container: [ContainerId: container_1757068896457_0013_01_000001, NodeId: spark-slave1.example.com:34599, NodeHttpAddress: spark-slave1.example.com:8042, Resource: &lt;memory:3072, vCores:1&gt;, Priority: 0, Token: Token &#123; kind: ContainerToken, service: 192.200.34.182:34599 &#125;, ] 2025-09-05 19:48:57,203 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000001 State change from SCHEDULED to ALLOCATED_SAVING 2025-09-05 19:48:57,203 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000001 State change from ALLOCATED_SAVING to ALLOCATED 2025-09-05 19:48:57,204 INFO org.apache.hadoop.yarn.server.resourcemanager.amlauncher.AMLauncher: Launching masterappattempt_1757068896457_0013_000001 2025-09-05 19:48:57,206 INFO org.apache.hadoop.yarn.server.resourcemanager.amlauncher.AMLauncher: Setting up container Container: [ContainerId: container_1757068896457_0013_01_000001, NodeId: spark-slave1.example.com:34599, NodeHttpAddress: spark-slave1.example.com:8042, Resource: &lt;memory:3072, vCores:1&gt;, Priority: 0, Token: Token &#123; kind: ContainerToken, service: 192.200.34.182:34599 &#125;, ] for AM appattempt_1757068896457_0013_000001 2025-09-05 19:48:57,206 INFO org.apache.hadoop.yarn.server.resourcemanager.amlauncher.AMLauncher: Command to launch container container_1757068896457_0013_01_000001 : &#123;&#123;JAVA_HOME&#125;&#125;/bin/java,-server,-Xmx2048m,-Djava.io.tmpdir=&#123;&#123;PWD&#125;&#125;/tmp,-Dspark.yarn.app.container.log.dir=&lt;LOG_DIR&gt;,org.apache.spark.deploy.yarn.ApplicationMaster,--class,&#39;TriggerBatch&#39;,--jar,local:/computation_ogc.jar,--arg,&#39; &#123; \&quot;0\&quot;: &#123; \&quot;functionInvocationValue\&quot;: &#123; \&quot;functionName\&quot;:\&quot;Coverage.export\&quot;,\&quot;arguments\&quot;: &#123; \&quot;coverage\&quot;: &#123; \&quot;functionInvocationValue\&quot;: &#123; \&quot;functionName\&quot;:\&quot;Coverage.addStyles\&quot;,\&quot;arguments\&quot;: &#123; \&quot;coverage\&quot;: &#123; \&quot;functionInvocationValue\&quot;: &#123; \&quot;functionName\&quot;:\&quot;Coverage.aspect\&quot;,\&quot;arguments\&quot;: &#123; \&quot;coverage\&quot;: &#123; \&quot;functionInvocationValue\&quot;: &#123; \&quot;functionName\&quot;:\&quot;Service.getCoverage\&quot;,\&quot;arguments\&quot;: &#123; \&quot;coverageID\&quot;: &#123; \&quot;constantValue\&quot;:\&quot;ASTGTM_N28E056\&quot; &#125; ,\&quot;baseUrl\&quot;: &#123; \&quot;constantValue\&quot;:\&quot;http://localhost\&quot; &#125; ,\&quot;productID\&quot;: &#123; \&quot;constantValue\&quot;:\&quot;ASTER_GDEM_DEM30\&quot; &#125;  &#125;  &#125;  &#125; ,\&quot;radius\&quot;: &#123; \&quot;constantValue\&quot;:1 &#125;  &#125;  &#125;  &#125; ,\&quot;min\&quot;: &#123; \&quot;constantValue\&quot;:-1 &#125; ,\&quot;max\&quot;: &#123; \&quot;constantValue\&quot;:1 &#125; ,\&quot;palette\&quot;: &#123; \&quot;constantValue\&quot;:[\&quot;#808080\&quot;,\&quot;#949494\&quot;,\&quot;#a9a9a9\&quot;,\&quot;#bdbebd\&quot;,\&quot;#d3d3d3\&quot;,\&quot;#e9e9e9\&quot;] &#125;  &#125;  &#125;  &#125;  &#125;  &#125;  &#125; ,\&quot;isBatch\&quot;:1 &#125; &#39;,--arg,&#39;f950cff2-07c8-461a-9c24-9162d59e2666_1757072928459_0&#39;,--arg,&#39;f950cff2-07c8-461a-9c24-9162d59e2666&#39;,--arg,&#39;EPSG:4326&#39;,--arg,&#39;1000&#39;,--arg,&#39;result&#39;,--arg,&#39;file_2025_09_05_19_48_47&#39;,--arg,&#39;tif&#39;,--properties-file,&#123;&#123;PWD&#125;&#125;/__spark_conf__/__spark_conf__.properties,--dist-cache-conf,&#123;&#123;PWD&#125;&#125;/__spark_conf__/__spark_dist_cache__.properties,1&gt;,&lt;LOG_DIR&gt;/stdout,2&gt;,&lt;LOG_DIR&gt;/stderr 2025-09-05 19:48:57,206 INFO org.apache.hadoop.yarn.server.resourcemanager.security.AMRMTokenSecretManager: Create AMRMToken for ApplicationAttempt: appattempt_1757068896457_0013_000001 2025-09-05 19:48:57,206 INFO org.apache.hadoop.yarn.server.resourcemanager.security.AMRMTokenSecretManager: Creating password for appattempt_1757068896457_0013_000001 2025-09-05 19:48:57,215 INFO org.apache.hadoop.yarn.server.resourcemanager.amlauncher.AMLauncher: Done launching container Container: [ContainerId: container_1757068896457_0013_01_000001, NodeId: spark-slave1.example.com:34599, NodeHttpAddress: spark-slave1.example.com:8042, Resource: &lt;memory:3072, vCores:1&gt;, Priority: 0, Token: Token &#123; kind: ContainerToken, service: 192.200.34.182:34599 &#125;, ] for AM appattempt_1757068896457_0013_000001 2025-09-05 19:48:57,215 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000001 State change from ALLOCATED to LAUNCHED 2025-09-05 19:48:58,199 INFO org.apache.hadoop.yarn.server.resourcemanager.rmcontainer.RMContainerImpl: container_1757068896457_0013_01_000001 Container Transitioned from ACQUIRED to RUNNING 2025-09-05 19:49:02,233 INFO org.apache.hadoop.yarn.server.resourcemanager.rmcontainer.RMContainerImpl: container_1757068896457_0013_01_000001 Container Transitioned from RUNNING to COMPLETED 2025-09-05 19:49:02,234 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.common.fica.FiCaSchedulerApp: Completed container: container_1757068896457_0013_01_000001 in state: COMPLETED event:FINISHED 2025-09-05 19:49:02,234 INFO org.apache.hadoop.yarn.server.resourcemanager.RMAuditLogger: USER=oge      OPERATION=AM Released Container TARGET=SchedulerApp      RESULT=SUCCESS  APPID=application_1757068896457_0013    CONTAINERID=container_1757068896457_0013_01_000001 2025-09-05 19:49:02,234 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.SchedulerNode: Released container container_1757068896457_0013_01_000001 of capacity &lt;memory:3072, vCores:1&gt; on host spark-slave1.example.com:34599, which currently has 0 containers, &lt;memory:0, vCores:0&gt; used and &lt;memory:409600, vCores:90&gt; available, release resources=true 2025-09-05 19:49:02,234 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: default used=&lt;memory:0, vCores:0&gt; numContainers=0 user=oge user-resources=&lt;memory:0, vCores:0&gt; 2025-09-05 19:49:02,234 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: completedContainer container=Container: [ContainerId: container_1757068896457_0013_01_000001, NodeId: spark-slave1.example.com:34599, NodeHttpAddress: spark-slave1.example.com:8042, Resource: &lt;memory:3072, vCores:1&gt;, Priority: 0, Token: Token &#123; kind: ContainerToken, service: 192.200.34.182:34599 &#125;, ] queue=default: capacity=1.0, absoluteCapacity=1.0, usedResources=&lt;memory:0, vCores:0&gt;, usedCapacity=0.0, absoluteUsedCapacity=0.0, numApps=1, numContainers=0 cluster=&lt;memory:1228800, vCores:270&gt; 2025-09-05 19:49:02,234 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.ParentQueue: completedContainer queue=root usedCapacity=0.0 absoluteUsedCapacity=0.0 used=&lt;memory:0, vCores:0&gt; cluster=&lt;memory:1228800, vCores:270&gt; 2025-09-05 19:49:02,234 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.ParentQueue: Re-sorting completed queue: root.default stats: default: capacity=1.0, absoluteCapacity=1.0, usedResources=&lt;memory:0, vCores:0&gt;, usedCapacity=0.0, absoluteUsedCapacity=0.0, numApps=1, numContainers=0 2025-09-05 19:49:02,234 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.CapacityScheduler: Application attempt appattempt_1757068896457_0013_000001 released container container_1757068896457_0013_01_000001 on node: host: spark-slave1.example.com:34599 #containers=0 available=&lt;memory:409600, vCores:90&gt; used=&lt;memory:0, vCores:0&gt; with event: FINISHED 2025-09-05 19:49:02,234 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: Updating application attempt appattempt_1757068896457_0013_000001 with final state: FAILED, and exit status: 13 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000001 State change from LAUNCHED to FINAL_SAVING 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.ApplicationMasterService: Unregistering app attempt : appattempt_1757068896457_0013_000001 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.security.AMRMTokenSecretManager: Application finished, removing password for appattempt_1757068896457_0013_000001 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000001 State change from FINAL_SAVING to FAILED 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: The number of failed attempts is 1. The max attempts is 2 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.ApplicationMasterService: Registering app attempt : appattempt_1757068896457_0013_000002 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000002 State change from NEW to SUBMITTED 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.CapacityScheduler: Application Attempt appattempt_1757068896457_0013_000001 is done. finalState=FAILED 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.AppSchedulingInfo: Application application_1757068896457_0013 requests cleared 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: Application removed - appId: application_1757068896457_0013 user: oge queue: default #user-pending-applications: 0 #user-active-applications: 0 #queue-pending-applications: 0 #queue-active-applications: 0 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: Application application_1757068896457_0013 from user: oge activated in queue: default 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: Application added - appId: application_1757068896457_0013 user: org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue$User@5b887260, leaf-queue: default #user-pending-applications: 0 #user-active-applications: 1 #queue-pending-applications: 0 #queue-active-applications: 1 2025-09-05 19:49:02,235 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.CapacityScheduler: Added Application Attempt appattempt_1757068896457_0013_000002 to scheduler from user oge in queue default 2025-09-05 19:49:02,236 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000002 State change from SUBMITTED to SCHEDULED 2025-09-05 19:49:02,701 INFO org.apache.hadoop.yarn.server.resourcemanager.rmcontainer.RMContainerImpl: container_1757068896457_0013_02_000001 Container Transitioned from NEW to ALLOCATED 2025-09-05 19:49:02,701 INFO org.apache.hadoop.yarn.server.resourcemanager.RMAuditLogger: USER=oge      OPERATION=AM Allocated Container        TARGET=SchedulerApp      RESULT=SUCCESS  APPID=application_1757068896457_0013    CONTAINERID=container_1757068896457_0013_02_000001 2025-09-05 19:49:02,701 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.SchedulerNode: Assigned container container_1757068896457_0013_02_000001 of capacity &lt;memory:3072, vCores:1&gt; on host spark-master.example.com:45563, which has 1 containers, &lt;memory:3072, vCores:1&gt; used and &lt;memory:406528, vCores:89&gt; available after allocation 2025-09-05 19:49:02,701 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: assignedContainer application attempt=appattempt_1757068896457_0013_000002 container=Container: [ContainerId: container_1757068896457_0013_02_000001, NodeId: spark-master.example.com:45563, NodeHttpAddress: spark-master.example.com:8042, Resource: &lt;memory:3072, vCores:1&gt;, Priority: 0, Token: null, ] queue=default: capacity=1.0, absoluteCapacity=1.0, usedResources=&lt;memory:0, vCores:0&gt;, usedCapacity=0.0, absoluteUsedCapacity=0.0, numApps=1, numContainers=0 clusterResource=&lt;memory:1228800, vCores:270&gt; type=OFF_SWITCH 2025-09-05 19:49:02,701 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.ParentQueue: Re-sorting assigned queue: root.default stats: default: capacity=1.0, absoluteCapacity=1.0, usedResources=&lt;memory:3072, vCores:1&gt;, usedCapacity=0.0025, absoluteUsedCapacity=0.0025, numApps=1, numContainers=1 2025-09-05 19:49:02,701 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.ParentQueue: assignedContainer queue=root usedCapacity=0.0025 absoluteUsedCapacity=0.0025 used=&lt;memory:3072, vCores:1&gt; cluster=&lt;memory:1228800, vCores:270&gt; 2025-09-05 19:49:02,701 INFO org.apache.hadoop.yarn.server.resourcemanager.security.NMTokenSecretManagerInRM: Sending NMToken for nodeId : spark-master.example.com:45563 for container : container_1757068896457_0013_02_000001 2025-09-05 19:49:02,703 INFO org.apache.hadoop.yarn.server.resourcemanager.rmcontainer.RMContainerImpl: container_1757068896457_0013_02_000001 Container Transitioned from ALLOCATED to ACQUIRED 2025-09-05 19:49:02,703 INFO org.apache.hadoop.yarn.server.resourcemanager.security.NMTokenSecretManagerInRM: Clear node set for appattempt_1757068896457_0013_000002 2025-09-05 19:49:02,703 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: Storing attempt: AppId: application_1757068896457_0013 AttemptId: appattempt_1757068896457_0013_000002 MasterContainer: Container: [ContainerId: container_1757068896457_0013_02_000001, NodeId: spark-master.example.com:45563, NodeHttpAddress: spark-master.example.com:8042, Resource: &lt;memory:3072, vCores:1&gt;, Priority: 0, Token: Token &#123; kind: ContainerToken, service: 192.200.34.42:45563 &#125;, ] 2025-09-05 19:49:02,703 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000002 State change from SCHEDULED to ALLOCATED_SAVING 2025-09-05 19:49:02,703 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000002 State change from ALLOCATED_SAVING to ALLOCATED 2025-09-05 19:49:02,704 INFO org.apache.hadoop.yarn.server.resourcemanager.amlauncher.AMLauncher: Launching masterappattempt_1757068896457_0013_000002 2025-09-05 19:49:02,717 INFO org.apache.hadoop.yarn.server.resourcemanager.amlauncher.AMLauncher: Setting up container Container: [ContainerId: container_1757068896457_0013_02_000001, NodeId: spark-master.example.com:45563, NodeHttpAddress: spark-master.example.com:8042, Resource: &lt;memory:3072, vCores:1&gt;, Priority: 0, Token: Token &#123; kind: ContainerToken, service: 192.200.34.42:45563 &#125;, ] for AM appattempt_1757068896457_0013_000002 2025-09-05 19:49:02,717 INFO org.apache.hadoop.yarn.server.resourcemanager.amlauncher.AMLauncher: Command to launch container container_1757068896457_0013_02_000001 : &#123;&#123;JAVA_HOME&#125;&#125;/bin/java,-server,-Xmx2048m,-Djava.io.tmpdir=&#123;&#123;PWD&#125;&#125;/tmp,-Dspark.yarn.app.container.log.dir=&lt;LOG_DIR&gt;,org.apache.spark.deploy.yarn.ApplicationMaster,--class,&#39;TriggerBatch&#39;,--jar,local:/computation_ogc.jar,--arg,&#39; &#123; \&quot;0\&quot;: &#123; \&quot;functionInvocationValue\&quot;: &#123; \&quot;functionName\&quot;:\&quot;Coverage.export\&quot;,\&quot;arguments\&quot;: &#123; \&quot;coverage\&quot;: &#123; \&quot;functionInvocationValue\&quot;: &#123; \&quot;functionName\&quot;:\&quot;Coverage.addStyles\&quot;,\&quot;arguments\&quot;: &#123; \&quot;coverage\&quot;: &#123; \&quot;functionInvocationValue\&quot;: &#123; \&quot;functionName\&quot;:\&quot;Coverage.aspect\&quot;,\&quot;arguments\&quot;: &#123; \&quot;coverage\&quot;: &#123; \&quot;functionInvocationValue\&quot;: &#123; \&quot;functionName\&quot;:\&quot;Service.getCoverage\&quot;,\&quot;arguments\&quot;: &#123; \&quot;coverageID\&quot;: &#123; \&quot;constantValue\&quot;:\&quot;ASTGTM_N28E056\&quot; &#125; ,\&quot;baseUrl\&quot;: &#123; \&quot;constantValue\&quot;:\&quot;http://localhost\&quot; &#125; ,\&quot;productID\&quot;: &#123; \&quot;constantValue\&quot;:\&quot;ASTER_GDEM_DEM30\&quot; &#125;  &#125;  &#125;  &#125; ,\&quot;radius\&quot;: &#123; \&quot;constantValue\&quot;:1 &#125;  &#125;  &#125;  &#125; ,\&quot;min\&quot;: &#123; \&quot;constantValue\&quot;:-1 &#125; ,\&quot;max\&quot;: &#123; \&quot;constantValue\&quot;:1 &#125; ,\&quot;palette\&quot;: &#123; \&quot;constantValue\&quot;:[\&quot;#808080\&quot;,\&quot;#949494\&quot;,\&quot;#a9a9a9\&quot;,\&quot;#bdbebd\&quot;,\&quot;#d3d3d3\&quot;,\&quot;#e9e9e9\&quot;] &#125;  &#125;  &#125;  &#125;  &#125;  &#125;  &#125; ,\&quot;isBatch\&quot;:1 &#125; &#39;,--arg,&#39;f950cff2-07c8-461a-9c24-9162d59e2666_1757072928459_0&#39;,--arg,&#39;f950cff2-07c8-461a-9c24-9162d59e2666&#39;,--arg,&#39;EPSG:4326&#39;,--arg,&#39;1000&#39;,--arg,&#39;result&#39;,--arg,&#39;file_2025_09_05_19_48_47&#39;,--arg,&#39;tif&#39;,--properties-file,&#123;&#123;PWD&#125;&#125;/__spark_conf__/__spark_conf__.properties,--dist-cache-conf,&#123;&#123;PWD&#125;&#125;/__spark_conf__/__spark_dist_cache__.properties,1&gt;,&lt;LOG_DIR&gt;/stdout,2&gt;,&lt;LOG_DIR&gt;/stderr 2025-09-05 19:49:02,717 INFO org.apache.hadoop.yarn.server.resourcemanager.security.AMRMTokenSecretManager: Create AMRMToken for ApplicationAttempt: appattempt_1757068896457_0013_000002 2025-09-05 19:49:02,717 INFO org.apache.hadoop.yarn.server.resourcemanager.security.AMRMTokenSecretManager: Creating password for appattempt_1757068896457_0013_000002 2025-09-05 19:49:02,726 INFO org.apache.hadoop.yarn.server.resourcemanager.amlauncher.AMLauncher: Done launching container Container: [ContainerId: container_1757068896457_0013_02_000001, NodeId: spark-master.example.com:45563, NodeHttpAddress: spark-master.example.com:8042, Resource: &lt;memory:3072, vCores:1&gt;, Priority: 0, Token: Token &#123; kind: ContainerToken, service: 192.200.34.42:45563 &#125;, ] for AM appattempt_1757068896457_0013_000002 2025-09-05 19:49:02,726 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000002 State change from ALLOCATED to LAUNCHED 2025-09-05 19:49:03,701 INFO org.apache.hadoop.yarn.server.resourcemanager.rmcontainer.RMContainerImpl: container_1757068896457_0013_02_000001 Container Transitioned from ACQUIRED to RUNNING 2025-09-05 19:49:07,673 INFO org.apache.hadoop.yarn.server.resourcemanager.rmcontainer.RMContainerImpl: container_1757068896457_0013_02_000001 Container Transitioned from RUNNING to COMPLETED 2025-09-05 19:49:07,673 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.common.fica.FiCaSchedulerApp: Completed container: container_1757068896457_0013_02_000001 in state: COMPLETED event:FINISHED 2025-09-05 19:49:07,673 INFO org.apache.hadoop.yarn.server.resourcemanager.RMAuditLogger: USER=oge      OPERATION=AM Released Container TARGET=SchedulerApp      RESULT=SUCCESS  APPID=application_1757068896457_0013    CONTAINERID=container_1757068896457_0013_02_000001 2025-09-05 19:49:07,673 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.SchedulerNode: Released container container_1757068896457_0013_02_000001 of capacity &lt;memory:3072, vCores:1&gt; on host spark-master.example.com:45563, which currently has 0 containers, &lt;memory:0, vCores:0&gt; used and &lt;memory:409600, vCores:90&gt; available, release resources=true 2025-09-05 19:49:07,673 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: default used=&lt;memory:0, vCores:0&gt; numContainers=0 user=oge user-resources=&lt;memory:0, vCores:0&gt; 2025-09-05 19:49:07,673 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: completedContainer container=Container: [ContainerId: container_1757068896457_0013_02_000001, NodeId: spark-master.example.com:45563, NodeHttpAddress: spark-master.example.com:8042, Resource: &lt;memory:3072, vCores:1&gt;, Priority: 0, Token: Token &#123; kind: ContainerToken, service: 192.200.34.42:45563 &#125;, ] queue=default: capacity=1.0, absoluteCapacity=1.0, usedResources=&lt;memory:0, vCores:0&gt;, usedCapacity=0.0, absoluteUsedCapacity=0.0, numApps=1, numContainers=0 cluster=&lt;memory:1228800, vCores:270&gt; 2025-09-05 19:49:07,673 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.ParentQueue: completedContainer queue=root usedCapacity=0.0 absoluteUsedCapacity=0.0 used=&lt;memory:0, vCores:0&gt; cluster=&lt;memory:1228800, vCores:270&gt; 2025-09-05 19:49:07,673 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.ParentQueue: Re-sorting completed queue: root.default stats: default: capacity=1.0, absoluteCapacity=1.0, usedResources=&lt;memory:0, vCores:0&gt;, usedCapacity=0.0, absoluteUsedCapacity=0.0, numApps=1, numContainers=0 2025-09-05 19:49:07,673 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.CapacityScheduler: Application attempt appattempt_1757068896457_0013_000002 released container container_1757068896457_0013_02_000001 on node: host: spark-master.example.com:45563 #containers=0 available=&lt;memory:409600, vCores:90&gt; used=&lt;memory:0, vCores:0&gt; with event: FINISHED 2025-09-05 19:49:07,673 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: Updating application attempt appattempt_1757068896457_0013_000002 with final state: FAILED, and exit status: 13 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000002 State change from LAUNCHED to FINAL_SAVING 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.ApplicationMasterService: Unregistering app attempt : appattempt_1757068896457_0013_000002 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.security.AMRMTokenSecretManager: Application finished, removing password for appattempt_1757068896457_0013_000002 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.attempt.RMAppAttemptImpl: appattempt_1757068896457_0013_000002 State change from FINAL_SAVING to FAILED 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: The number of failed attempts is 2. The max attempts is 2 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: Updating application application_1757068896457_0013 with final state: FAILED 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: application_1757068896457_0013 State change from ACCEPTED to FINAL_SAVING 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.recovery.RMStateStore: Updating info for app: application_1757068896457_0013 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.CapacityScheduler: Application Attempt appattempt_1757068896457_0013_000002 is done. finalState=FAILED 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.AppSchedulingInfo: Application application_1757068896457_0013 requests cleared 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.LeafQueue: Application removed - appId: application_1757068896457_0013 user: oge queue: default #user-pending-applications: 0 #user-active-applications: 0 #queue-pending-applications: 0 #queue-active-applications: 0 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: Application application_1757068896457_0013 failed 2 times due to AM Container for appattempt_1757068896457_0013_000002 exited with  exitCode: 13 For more detailed output, check application tracking page:http://spark-master:8088/cluster/app/application_1757068896457_0013Then, click on links to logs of each attempt. Diagnostics: Exception from container-launch. Container id: container_1757068896457_0013_02_000001 Exit code: 13 Stack trace: ExitCodeException exitCode=13:        at org.apache.hadoop.util.Shell.runCommand(Shell.java:582)        at org.apache.hadoop.util.Shell.run(Shell.java:479)        at org.apache.hadoop.util.Shell$ShellCommandExecutor.execute(Shell.java:773)        at org.apache.hadoop.yarn.server.nodemanager.DefaultContainerExecutor.launchContainer(DefaultContainerExecutor.java:212)        at org.apache.hadoop.yarn.server.nodemanager.containermanager.launcher.ContainerLaunch.call(ContainerLaunch.java:302)        at org.apache.hadoop.yarn.server.nodemanager.containermanager.launcher.ContainerLaunch.call(ContainerLaunch.java:82)        at java.util.concurrent.FutureTask.run(FutureTask.java:266)        at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)        at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)        at java.lang.Thread.run(Thread.java:750)  Container exited with a non-zero exit code 13 Failing this attempt. Failing the application. 2025-09-05 19:49:07,674 INFO org.apache.hadoop.yarn.server.resourcemanager.rmapp.RMAppImpl: application_1757068896457_0013 State change from FINAL_SAVING to FAILED 2025-09-05 19:49:07,675 INFO org.apache.hadoop.yarn.server.resourcemanager.scheduler.capacity.ParentQueue: Application removed - appId: application_1757068896457_0013 user: oge leaf-queue of parent: root #applications: 0 2025-09-05 19:49:07,675 WARN org.apache.hadoop.yarn.server.resourcemanager.RMAuditLogger: USER=oge      OPERATION=Application Finished - Failed TARGET=RMAppManager      RESULT=FAILURE  DESCRIPTION=App failed with state: FAILED       PERMISSIONS=Application application_1757068896457_0013 failed 2 times due to AM Container for appattempt_1757068896457_0013_000002 exited with  exitCode: 13 For more detailed output, check application tracking page:http://spark-master:8088/cluster/app/application_1757068896457_0013Then, click on links to logs of each attempt. Diagnostics: Exception from container-launch. Container id: container_1757068896457_0013_02_000001 Exit code: 13 Stack trace: ExitCodeException exitCode=13:        at org.apache.hadoop.util.Shell.runCommand(Shell.java:582)        at org.apache.hadoop.util.Shell.run(Shell.java:479)        at org.apache.hadoop.util.Shell$ShellCommandExecutor.execute(Shell.java:773)        at org.apache.hadoop.yarn.server.nodemanager.DefaultContainerExecutor.launchContainer(DefaultContainerExecutor.java:212)        at org.apache.hadoop.yarn.server.nodemanager.containermanager.launcher.ContainerLaunch.call(ContainerLaunch.java:302)        at org.apache.hadoop.yarn.server.nodemanager.containermanager.launcher.ContainerLaunch.call(ContainerLaunch.java:82)        at java.util.concurrent.FutureTask.run(FutureTask.java:266)        at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)        at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)        at java.lang.Thread.run(Thread.java:750)  Container exited with a non-zero exit code 13 Failing this attempt. Failing the application.  APPID=application_1757068896457_0013 2025-09-05 19:49:07,676 INFO org.apache.hadoop.yarn.server.resourcemanager.RMAppManager$ApplicationSummary: appId=application_1757068896457_0013,name=TriggerBatch,user=oge,queue=default,state=FAILED,trackingUrl=http://spark-master:8088/cluster/app/application_1757068896457_0013,appMasterHost=N/A,startTime=1757072937110,finishTime=1757072947674,finalStatus=FAILED,memorySeconds=30734,vcoreSeconds=9,preemptedAMContainers=0,preemptedNonAMContainers=0,preemptedResources=&lt;memory:0\, vCores:0&gt;,applicationType=SPARK 2025-09-05 19:49:11,054 INFO org.apache.hadoop.ipc.Server: IPC Server handler 35 on 8032, call org.apache.hadoop.yarn.api.ApplicationClientProtocolPB.getContainerReport from 192.200.34.42:44582 Call#44 Retry#0 org.apache.hadoop.yarn.exceptions.ContainerNotFoundException: Container with id &#39;container_1757068896457_0013_02_000001&#39; doesn&#39;t exist in RM.        at org.apache.hadoop.yarn.server.resourcemanager.ClientRMService.getContainerReport(ClientRMService.java:464)        at org.apache.hadoop.yarn.api.impl.pb.service.ApplicationClientProtocolPBServiceImpl.getContainerReport(ApplicationClientProtocolPBServiceImpl.java:394)        at org.apache.hadoop.yarn.proto.ApplicationClientProtocol$ApplicationClientProtocolService$2.callBlockingMethod(ApplicationClientProtocol.java:445)        at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:616)        at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:982)        at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2049)        at org.apache.hadoop.ipc.Server$Handler$1.run(Server.java:2045)        at java.security.AccessController.doPrivileged(Native Method)        at javax.security.auth.Subject.doAs(Subject.java:422)        at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1698)        at org.apache.hadoop.ipc.Server$Handler.run(Server.java:2043) </code> 权限信息如下 <code>[oge@spark-master ~]$ cd /data/data/hadoop_data/  dfs/ nm-local-dir/  [oge@spark-master ~]$ cd /data/data/hadoop_data/nm-local-dir/  filecache/ nmPrivate/ usercache/  [oge@spark-master ~]$ cd /data/data/hadoop_data/nm-local-dir/usercache/  [oge@spark-master usercache]$ ll  total 0  drwxr-x--- 4 oge oge 39 Sep 5 18:45 oge  [oge@spark-master usercache]$ ll oge  total 4.0K  drwx--x--- 2 oge oge 6 Sep 5 19:30 appcache  drwx--x--- 72 oge oge 4.0K Sep 5 19:30 filecache  [oge@spark-master usercache]$ ll oge/appcache/  total 0  [oge@spark-master usercache]$ ll oge/filecache/  total 0  drwxr-xr-x 3 oge oge 24 Sep 5 18:45 10 </code></p>
+<p>一直以为是权限问题排查了半天分别试了如下办法</p>
+<ol>
+<li><p>增加 yarn debug 的日志</p>
+</li>
+<li><p>查看application_1757068896457_0013 的本地日志没有设置的 30 分钟回收,使用 hdfs -logs  也没有</p>
+</li>
+<li><p>因为是 json 的问题</p>
+</li>
+<li><p>因为是权限的 jar包</p>
+<p>namei /computation_ogc.jar</p>
+<p>ls -l /computation_ogc.jar</p>
+<p>ls -l /jars 都没问题</p>
+</li>
+<li><p>最后是在 ai建议下用了个空参数来试</p>
+</li>
+</ol>
+<p><code>&#123;   &quot;file&quot;: &quot;local:/computation_ogc.jar&quot;,   &quot;className&quot;: &quot;TriggerBatch&quot;,   &quot;args&quot;: [&quot;test&quot;],   &quot;numExecutors&quot;: 1,   &quot;driverMemory&quot;: &quot;1g&quot;,   &quot;executorMemory&quot;: &quot;1g&quot;,   &quot;driverCores&quot;: 1,   &quot;executorCores&quot;: 1 &#125;</code></p>
+<p>发现是”spark.kryoserializer.buffer.max”: “5g”, 导致的,由于任务没在 yarn 上怎么运行没有显示具体的错误在 resourcemanager 和 nodemanage 上都看不出来</p>
+
+               -->
+        </div>
+        
+    
+    <div class="article-info article-info-index">
+      
+      
+
+      <!--  -->
+
+
+      
+      <div class="clearfix"></div>
+    </div>
+    
+  </div>
+  
+</article>
+
+
+
+
+
+
+
+
+
+  
+    <article id="post-spark-yarn-集群端口情况梳理" class="article article-type-post" itemscope itemprop="blogPost">
+  
+    <div class="article-meta">
+      <a href="/330c7fde.html" class="article-date">
+      <time datetime="2025-09-07T07:25:48.000Z" itemprop="datePublished">2025-09-07</time>
+</a>
+
+
+    </div>
+  
+  <div class="article-inner">
+    
+      <input type="hidden" class="isFancy" />
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/330c7fde.html">spark yarn 集群端口情况梳理</a>
+    </h1>
+  
+
+      </header>
+      
+    
+        <div class="article-entry" itemprop="articleBody">
+          
+                
+                            
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                            
+                                
+                                <p><p>如果 driver 设置用 4040那后续在对应节点有数据的时候需要注意什么</p>
+<p><a target="_blank" rel="noopener" href="https://claude.ai/chat/13ce7be9-dddb-4146-8dd4-a1239554d039">Spark YARN HDFS Firewall Configuration - Claude</a></p>
+<p>在部署了Spark、YARN和HDFS的环境中，需要开放以下关键端口来确保服务正常运行：</p>
+<p>
+                              
+                          
+                    
+              <!-- 
+              
+              <p>如果 driver 设置用 4040那后续在对应节点有数据的时候需要注意什么</p>
+<p><a target="_blank" rel="noopener" href="https://claude.ai/chat/13ce7be9-dddb-4146-8dd4-a1239554d039">Spark YARN HDFS Firewall Configuration - Claude</a></p>
+<p>在部署了Spark、YARN和HDFS的环境中，需要开放以下关键端口来确保服务正常运行：</p>
+<h2 id="HDFS相关端口"><a href="#HDFS相关端口" class="headerlink" title="HDFS相关端口"></a>HDFS相关端口</h2><ul>
+<li><strong>9000/8020</strong>: NameNode RPC端口（客户端连接）</li>
+<li><strong>9870/50070</strong>: NameNode Web UI端口</li>
+<li><strong>9864/50075</strong>: DataNode数据传输端口</li>
+<li><strong>9866/50010</strong>: DataNode RPC端口</li>
+<li><strong>9867/50020</strong>: DataNode IPC端口</li>
+<li><strong>9868/50090</strong>: Secondary NameNode HTTP端口</li>
+</ul>
+<h2 id="YARN相关端口"><a href="#YARN相关端口" class="headerlink" title="YARN相关端口"></a>YARN相关端口</h2><ul>
+<li><strong>8032</strong>: ResourceManager scheduler端口</li>
+<li><strong>8030</strong>: ResourceManager端口</li>
+<li><strong>8031</strong>: ResourceManager resource-tracker端口</li>
+<li><strong>8033</strong>: ResourceManager admin端口</li>
+<li><strong>8088</strong>: ResourceManager Web UI端口</li>
+<li><strong>8040</strong>: NodeManager localizer端口</li>
+<li><strong>8042</strong>: NodeManager Web UI端口</li>
+<li><strong>8041</strong>: NodeManager端口</li>
+<li><strong>10020</strong>: JobHistory Server RPC端口</li>
+<li><strong>19888</strong>: JobHistory Server Web UI端口</li>
+</ul>
+<h2 id="Spark相关端口"><a href="#Spark相关端口" class="headerlink" title="Spark相关端口"></a>Spark相关端口</h2><ul>
+<li><strong>7077</strong>: Spark Master端口</li>
+<li><strong>8080</strong>: Spark Master Web UI端口</li>
+<li><strong>8081</strong>: Spark Worker Web UI端口</li>
+<li><strong>4040-4044</strong>: Spark应用程序Web UI端口范围</li>
+<li><strong>18080</strong>: Spark History Server端口</li>
+<li><strong>6066</strong>: Spark Master REST端口</li>
+</ul>
+<h2 id="动态端口范围"><a href="#动态端口范围" class="headerlink" title="动态端口范围"></a>动态端口范围</h2><ul>
+<li><strong>1024-65535</strong>: 建议为YARN和Spark的动态端口分配开放一个范围，或者配置固定端口范围</li>
+</ul>
+<h2 id="安全注意事项"><a href="#安全注意事项" class="headerlink" title="安全注意事项"></a>安全注意事项</h2><ol>
+<li><strong>网络隔离</strong>: 尽量将这些端口限制在内部网络访问，避免暴露到公网</li>
+<li><strong>访问控制</strong>: 使用防火墙规则限制特定IP段访问</li>
+<li><strong>认证配置</strong>: 启用Kerberos等认证机制</li>
+<li><strong>加密传输</strong>: 配置SSL/TLS加密</li>
+<li><strong>监控日志</strong>: 定期检查访问日志和异常连接</li>
+</ol>
+<p>建议根据你的具体集群配置和网络拓扑，逐步开放必要端口并进行测试验证。</p>
+<p><a target="_blank" rel="noopener" href="https://grok.com/c/e2d9b273-ea7c-4388-9138-2fade66487a2">Spark YARN HDFS 防火墙端口配置 - Grok</a></p>
+<p>在部署了 Spark、YARN 和 HDFS 的环境中，如果防火墙需要一直开启（例如使用 firewalld 或 iptables），你需要确保集群节点之间（包括 Master 和 Slave 节点）的内部通信顺畅，同时限制外部访问。关键是根据组件的角色（如 NameNode、DataNode、ResourceManager 等）放开必要的端口。以下是主要注意事项和推荐放开的端口列表。</p>
+<h3 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h3><ul>
+<li><strong>端口类型区分</strong>：端口包括 RPC/IPC（用于内部通信）、HTTP/HTTPS（用于 Web UI 和监控）和数据传输。集群内部节点之间必须互相放开这些端口，但外部访问（如客户端）只需放开少量端口（如 NameNode 的 8020 和 ResourceManager 的 8088）。</li>
+<li><strong>Spark on YARN 的特殊性</strong>：Spark 运行在 YARN 上时，会依赖 YARN 的资源管理，但 Spark 的 Driver、Executor 和 Block Manager 默认使用随机端口（ephemeral ports）。这可能导致防火墙阻塞，建议在 spark-defaults.conf 中配置固定端口或端口范围（如 spark.driver.port=40002, spark.executor.port=40003, spark.port.maxRetries=10），然后在防火墙中放开该范围。</li>
+<li><strong>HA 配置</strong>：如果启用了 HDFS 或 YARN 的高可用（HA），需额外放开 JournalNode 或 Failover Controller 的端口。</li>
+<li><strong>安全考虑</strong>：只放开必要的端口，并使用 –zone=internal 等指定内部网络接口。定期检查日志（如 /var/log/hadoop），确保没有端口冲突。测试时，可以临时关闭防火墙验证问题。</li>
+<li><strong>版本差异</strong>：端口可能因 Hadoop/Spark 版本而异（以下基于常见默认值，如 Hadoop 3.x 和 Spark 3.x/4.x）。建议检查你的配置文件（如 core-site.xml, yarn-site.xml, spark-defaults.conf）。</li>
+<li><strong>命令示例</strong>：使用 firewalld 时，放开端口命令如 <code>sudo firewall-cmd --permanent --add-port=8020/tcp --zone=internal</code>，然后 <code>sudo firewall-cmd --reload</code>。对于范围：<code>--add-port=40000-40010/tcp</code>。</li>
+<li><strong>外部 shuffle 服务</strong>：如果启用（spark.shuffle.service.enabled=true），放开 7337 端口。</li>
+<li><strong>监控和调试</strong>：放开 Web UI 端口后，可通过浏览器访问（如 http://<resourcemanager-ip>:8088）监控。</li>
+</ul>
+<h3 id="需要放开的端口列表"><a href="#需要放开的端口列表" class="headerlink" title="需要放开的端口列表"></a>需要放开的端口列表</h3><p>以下表格总结了 HDFS、YARN 和 Spark 的关键端口（基于官方文档和常见配置）。端口分为内部通信（节点间必须开放）和外部可选（客户端访问）。</p>
+<h4 id="HDFS-端口"><a href="#HDFS-端口" class="headerlink" title="HDFS 端口"></a>HDFS 端口</h4><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>端口</th>
+<th>协议</th>
+<th>用途</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NameNode</td>
+<td>8020</td>
+<td>TCP</td>
+<td>客户端 IPC 通信（文件操作）</td>
+<td>内部/外部</td>
+</tr>
+<tr>
+<td>NameNode</td>
+<td>9870</td>
+<td>TCP</td>
+<td>HTTP Web UI</td>
+<td>外部</td>
+</tr>
+<tr>
+<td>NameNode</td>
+<td>9871</td>
+<td>TCP</td>
+<td>HTTPS Web UI</td>
+<td>外部</td>
+</tr>
+<tr>
+<td>NameNode</td>
+<td>8022</td>
+<td>TCP</td>
+<td>服务 RPC（可选，HA 时用）</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>DataNode</td>
+<td>9866</td>
+<td>TCP</td>
+<td>数据传输</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>DataNode</td>
+<td>9864</td>
+<td>TCP</td>
+<td>HTTP 地址</td>
+<td>内部/外部</td>
+</tr>
+<tr>
+<td>DataNode</td>
+<td>9865</td>
+<td>TCP</td>
+<td>HTTPS 地址</td>
+<td>内部/外部</td>
+</tr>
+<tr>
+<td>DataNode</td>
+<td>9867</td>
+<td>TCP</td>
+<td>IPC 服务器</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>Secondary NameNode</td>
+<td>9868</td>
+<td>TCP</td>
+<td>HTTP 地址</td>
+<td>内部/外部</td>
+</tr>
+<tr>
+<td>Secondary NameNode</td>
+<td>9869</td>
+<td>TCP</td>
+<td>HTTPS 地址</td>
+<td>内部/外部</td>
+</tr>
+<tr>
+<td>JournalNode (HA)</td>
+<td>8485</td>
+<td>TCP</td>
+<td>RPC 服务器</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>JournalNode (HA)</td>
+<td>8480</td>
+<td>TCP</td>
+<td>HTTP 地址</td>
+<td>内部/外部</td>
+</tr>
+<tr>
+<td>JournalNode (HA)</td>
+<td>8481</td>
+<td>TCP</td>
+<td>HTTPS 地址</td>
+<td>内部/外部</td>
+</tr>
+</tbody></table>
+<h4 id="YARN-端口"><a href="#YARN-端口" class="headerlink" title="YARN 端口"></a>YARN 端口</h4><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>端口</th>
+<th>协议</th>
+<th>用途</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ResourceManager</td>
+<td>8032</td>
+<td>TCP</td>
+<td>客户端应用程序接口</td>
+<td>内部/外部</td>
+</tr>
+<tr>
+<td>ResourceManager</td>
+<td>8088</td>
+<td>TCP</td>
+<td>Web UI</td>
+<td>外部</td>
+</tr>
+<tr>
+<td>ResourceManager</td>
+<td>8090</td>
+<td>TCP</td>
+<td>HTTPS Web UI</td>
+<td>外部</td>
+</tr>
+<tr>
+<td>ResourceManager</td>
+<td>8030</td>
+<td>TCP</td>
+<td>调度器接口</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>ResourceManager</td>
+<td>8031</td>
+<td>TCP</td>
+<td>资源跟踪器</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>ResourceManager</td>
+<td>8033</td>
+<td>TCP</td>
+<td>Admin 接口</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>NodeManager</td>
+<td>8040</td>
+<td>TCP</td>
+<td>本地化 IPC</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>NodeManager</td>
+<td>8042</td>
+<td>TCP</td>
+<td>Web UI</td>
+<td>外部</td>
+</tr>
+<tr>
+<td>NodeManager</td>
+<td>8044</td>
+<td>TCP</td>
+<td>HTTPS Web UI</td>
+<td>外部</td>
+</tr>
+<tr>
+<td>NodeManager</td>
+<td>8041</td>
+<td>TCP</td>
+<td>容器管理（默认 0，可配置）</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>Timeline Service</td>
+<td>10200</td>
+<td>TCP</td>
+<td>RPC 服务器</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>Timeline Service</td>
+<td>8188</td>
+<td>TCP</td>
+<td>Web UI</td>
+<td>外部</td>
+</tr>
+</tbody></table>
+<h4 id="Spark-端口（Spark-on-YARN-时）"><a href="#Spark-端口（Spark-on-YARN-时）" class="headerlink" title="Spark 端口（Spark on YARN 时）"></a>Spark 端口（Spark on YARN 时）</h4><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>端口</th>
+<th>协议</th>
+<th>用途</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Spark Driver/Executor</td>
+<td>随机（或配置）</td>
+<td>TCP</td>
+<td>Driver/Executor 通信。建议配置 spark.driver.port、spark.executor.port 为固定（如 40002-40010）</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>Block Manager</td>
+<td>随机（或配置）</td>
+<td>TCP</td>
+<td>块管理。配置 spark.blockManager.port（如 40000）</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>Spark UI</td>
+<td>4040</td>
+<td>TCP</td>
+<td>应用仪表盘（可配置 spark.ui.port）</td>
+<td>外部</td>
+</tr>
+<tr>
+<td>External Shuffle Service</td>
+<td>7337</td>
+<td>TCP</td>
+<td>外部 shuffle 服务（如果启用）</td>
+<td>内部</td>
+</tr>
+<tr>
+<td>History Server</td>
+<td>18080</td>
+<td>TCP</td>
+<td>历史服务器 Web UI</td>
+<td>外部</td>
+</tr>
+<tr>
+<td>Thrift Server (如果使用)</td>
+<td>2304</td>
+<td>TCP</td>
+<td>Thrift 服务器</td>
+<td>内部/外部</td>
+</tr>
+</tbody></table>
+<h4 id="Kerberos-安全环境"><a href="#Kerberos-安全环境" class="headerlink" title="Kerberos 安全环境"></a>Kerberos 安全环境</h4><ul>
+<li><strong>Kerberos KDC</strong>: <code>88</code> (TCP/UDP)。如果集群启用了 Kerberos 认证，所有节点都需要能够访问 KDC（密钥分发中心）。</li>
+<li><strong>Kerberos Admin Server</strong>: <code>749</code> (TCP)。用于 Kerberos 数据库管理</li>
+</ul>
+<p>如果你的配置不同（如自定义端口），请检查日志或配置文件调整防火墙规则。如果问题持续，建议提供更多细节如版本号或错误日志。</p>
+
+               -->
+        </div>
+        
+    
+    <div class="article-info article-info-index">
+      
+      
+
+      <!--  -->
+
+
+      
+      <div class="clearfix"></div>
+    </div>
+    
+  </div>
+  
+</article>
+
+
+
+
+
+
+
+
+
+  
+    <article id="post-CentOS-系防火墙放开端口范围限制" class="article article-type-post" itemscope itemprop="blogPost">
+  
+    <div class="article-meta">
+      <a href="/ae983347.html" class="article-date">
+      <time datetime="2025-09-07T07:21:32.000Z" itemprop="datePublished">2025-09-07</time>
+</a>
+
+
+    </div>
+  
+  <div class="article-inner">
+    
+      <input type="hidden" class="isFancy" />
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/ae983347.html">CentOS 系防火墙放开端口范围限制</a>
+    </h1>
+  
+
+      </header>
+      
+    
+        <div class="article-entry" itemprop="articleBody">
+          
+                
+                            
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                            
+                                
+                                <p><p>需要特定 ip 能被相互访问目前有两种方案</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">sudo firewall-cmd --permanent --add-rich-rule&#x3D;&#39;rule family&#x3D;&quot;ipv4&quot; source address&#x3D;&quot;192.200.34.42&quot; port port&#x3D;&quot;1000-50000&quot; protocol&#x3D;&quot;tcp&quot; accept&#39;</span><br><span class="line"></span><br><span class="line">sudo firewall-cmd --permanent --add-rich-rule&#x3D;&#39;rule family&#x3D;&quot;ipv4&quot; source address&#x3D;&quot;192.200.34.182&quot; port port&#x3D;&quot;1000-50000&quot; protocol&#x3D;&quot;tcp&quot; accept&#39;</span><br><span class="line"></span><br><span class="line">sudo firewall-cmd --permanent --add-rich-rule&#x3D;&#39;rule family&#x3D;&quot;ipv4&quot; source address&#x3D;&quot;192.200.34.51&quot; port port&#x3D;&quot;1000-50000&quot; protocol&#x3D;&quot;tcp&quot; accept&#39;</span><br><span class="line"></span><br><span class="line">sudo firewall-cmd --reload</span><br><span class="line"></span><br><span class="line">sudo firewall-cmd --list-all</span><br></pre></td></tr></table></figure>
+
+<p>
+                              
+                          
+                    
+              <!-- 
+              
+              <p>需要特定 ip 能被相互访问目前有两种方案</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">sudo firewall-cmd --permanent --add-rich-rule&#x3D;&#39;rule family&#x3D;&quot;ipv4&quot; source address&#x3D;&quot;192.200.34.42&quot; port port&#x3D;&quot;1000-50000&quot; protocol&#x3D;&quot;tcp&quot; accept&#39;</span><br><span class="line"></span><br><span class="line">sudo firewall-cmd --permanent --add-rich-rule&#x3D;&#39;rule family&#x3D;&quot;ipv4&quot; source address&#x3D;&quot;192.200.34.182&quot; port port&#x3D;&quot;1000-50000&quot; protocol&#x3D;&quot;tcp&quot; accept&#39;</span><br><span class="line"></span><br><span class="line">sudo firewall-cmd --permanent --add-rich-rule&#x3D;&#39;rule family&#x3D;&quot;ipv4&quot; source address&#x3D;&quot;192.200.34.51&quot; port port&#x3D;&quot;1000-50000&quot; protocol&#x3D;&quot;tcp&quot; accept&#39;</span><br><span class="line"></span><br><span class="line">sudo firewall-cmd --reload</span><br><span class="line"></span><br><span class="line">sudo firewall-cmd --list-all</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+
+
+<p>sudo firewall-cmd –permanent  –remove-rich-rule=’ rule family=”ipv4” source address=”203.0.113.55” port port=”22-60000” protocol=”tcp” accept’</p>
+<p>方案 二:</p>
+<p>sudo firewall-cmd –permanent –new-zone=cluster-internal</p>
+<p>sudo firewall-cmd –permanent –zone=cluster-internal –set-target=ACCEPT</p>
+<p>sudo firewall-cmd –permanent –zone=cluster-internal –add-source=203.0.113.55</p>
+<p>sudo firewall-cmd –permanent –zone=cluster-internal –add-source=203.0.113.182</p>
+<p>sudo firewall-cmd –permanent –zone=cluster-internal –add-source=203.0.113.51</p>
+<p>sudo firewall-cmd –reload</p>
+<p>sudo firewall-cmd –list-all</p>
+<p># 列出永久规则中的端口</p>
+<p>sudo firewall-cmd –permanent –list-ports</p>
+<p># 列出永久规则中的服务</p>
+<p>sudo firewall-cmd –permanent –list-services</p>
+
+               -->
+        </div>
+        
+    
+    <div class="article-info article-info-index">
+      
+      
+
+      <!--  -->
+
+
+      
+      <div class="clearfix"></div>
+    </div>
+    
+  </div>
+  
+</article>
+
+
+
+
+
+
+
+
+
+  
+    <article id="post-非-root用户-kerbos启动Hadoop集群" class="article article-type-post" itemscope itemprop="blogPost">
+  
+    <div class="article-meta">
+      <a href="/5501e4be.html" class="article-date">
+      <time datetime="2025-09-07T07:20:23.000Z" itemprop="datePublished">2025-09-07</time>
+</a>
+
+
+    </div>
+  
+  <div class="article-inner">
+    
+      <input type="hidden" class="isFancy" />
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/5501e4be.html">非 root用户 kerbos启动Hadoop集群</a>
+    </h1>
+  
+
+      </header>
+      
+    
+        <div class="article-entry" itemprop="articleBody">
+          
+                
+                            
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                            
+                                
+                                <p><h1 id="非-root用户-kerbos启动Hadoop集群"><a href="#非-root用户-kerbos启动Hadoop集群" class="headerlink" title="非 root用户 kerbos启动Hadoop集群"></a>非 root用户 kerbos启动Hadoop集群</h1><p>首先停止 hadoop 集群</p>
+<p>使用 hasdop 下 <a target="_blank" rel="noopener" href="https://stop-all.sh/">stop-all.sh</a>可能存在杀不死的情况需要手动 ps -ef|grep data,我是后面发觉有些 datanode 还是 root启动</p>
+<p>下面配置都需要同步到其他节点</p>
+<p>
+                              
+                          
+                    
+              <!-- 
+              
+              <h1 id="非-root用户-kerbos启动Hadoop集群"><a href="#非-root用户-kerbos启动Hadoop集群" class="headerlink" title="非 root用户 kerbos启动Hadoop集群"></a>非 root用户 kerbos启动Hadoop集群</h1><p>首先停止 hadoop 集群</p>
+<p>使用 hasdop 下 <a target="_blank" rel="noopener" href="https://stop-all.sh/">stop-all.sh</a>可能存在杀不死的情况需要手动 ps -ef|grep data,我是后面发觉有些 datanode 还是 root启动</p>
+<p>下面配置都需要同步到其他节点</p>
+<h2 id="oge用户环境变量修改"><a href="#oge用户环境变量修改" class="headerlink" title="oge用户环境变量修改"></a><strong>oge用户环境变量修改</strong></h2><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"># jdk</span><br><span class="line">export JAVA_HOME&#x3D;&#x2F;data&#x2F;server&#x2F;jdk</span><br><span class="line">export JRE_HOME&#x3D;$&#123;JAVA_HOME&#125;&#x2F;jre</span><br><span class="line">export CLASSPATH&#x3D;.:$&#123;JAVA_HOME&#125;&#x2F;lib:$&#123;JRE_HOME&#125;&#x2F;lib:$CLASSPATH</span><br><span class="line">export JAVA_PATH&#x3D;$&#123;JAVA_HOME&#125;&#x2F;bin:$&#123;JRE_HOME&#125;&#x2F;bin</span><br><span class="line">export PATH&#x3D;$PATH:$&#123;JAVA_PATH&#125;</span><br><span class="line"># scala</span><br><span class="line">export SCALA_HOME&#x3D;&#x2F;data&#x2F;server&#x2F;scala&#x2F;</span><br><span class="line">export PATH&#x3D;$PATH:$SCALA_HOME&#x2F;bin</span><br><span class="line"># hadoop</span><br><span class="line">export HADOOP_HOME&#x3D;&#x2F;data&#x2F;server&#x2F;hadoop-2.7.3</span><br><span class="line">export PATH&#x3D;$PATH:$HADOOP_HOME&#x2F;bin:$HADOOP_HOME&#x2F;sbin</span><br><span class="line">export HADOOP_LOG_DIR&#x3D;&#x2F;data&#x2F;server&#x2F;hadoop-2.7.3&#x2F;logs</span><br><span class="line">export YARN_LOG_DIR&#x3D;$HADOOP_LOG_DIR</span><br><span class="line">export HADOOP_PREFIX&#x3D;&#x2F;data&#x2F;server&#x2F;hadoop-2.7.3&#x2F;</span><br><span class="line"># spark</span><br><span class="line">export SPARK_HOME&#x3D;&#x2F;data&#x2F;server&#x2F;spark-3.0.0</span><br><span class="line">export PATH&#x3D;$PATH:$SPARK_HOME&#x2F;bin</span><br><span class="line"># livy</span><br><span class="line">export LIVY_HOME&#x3D;&#x2F;data&#x2F;server&#x2F;livy</span><br><span class="line">export PATH&#x3D;$PATH:$LIVY_HOME&#x2F;bin</span><br><span class="line"></span><br><span class="line"># kerberos</span><br><span class="line">export KRB5CCNAME&#x3D;FILE:&#x2F;tmp&#x2F;krb5cc_$(id -u)</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2 id="kerbos-认证"><a href="#kerbos-认证" class="headerlink" title="kerbos 认证"></a><strong>kerbos 认证</strong></h2><p> kerbos登录用户需要申请 oge这个用户</p>
+<p>docker exec krb5 kadmin.local -q “addprinc -randkey oge/spark-master.example.com@EXAMPLE.COM”</p>
+<p>docker exec krb5 kadmin.local -q “addprinc -randkey oge/spark-slave1.example.com@EXAMPLE.COM”</p>
+<p>docker exec krb5 kadmin.local -q “addprinc -randkey oge/spark-slave2.example.com@EXAMPLE.COM”</p>
+<p>docker exec krb5 kadmin.local -q “ktadd -k /etc/security/keytabs/oge.keytab oge/spark-master.example.com@EXAMPLE.COM oge/spark-slave1.example.com@EXAMPLE.COM oge/spark-slave2.example.com@EXAMPLE.COM”</p>
+<h3 id="master-节点"><a href="#master-节点" class="headerlink" title="master 节点"></a><strong>master 节点</strong></h3><p>kinit -kt   kdc/keytabs/oge.keytab     oge/spark-master.example.com@EXAMPLE.COM</p>
+<h3 id="slave1-节点"><a href="#slave1-节点" class="headerlink" title="slave1 节点"></a><strong>slave1 节点</strong></h3><p>kinit -kt   kdc/keytabs/oge.keytab     oge/spark-slave1.example.com@EXAMPLE.COM</p>
+<h2 id="slave2-节点"><a href="#slave2-节点" class="headerlink" title="slave2 节点"></a><strong>slave2 节点</strong></h2><p>kinit -kt   kdc/keytabs/oge.keytab     oge/spark-slave2.example.com@EXAMPLE.COM</p>
+<p>切换oge用户后需要删除 /tmp/krb5cc_0 否则会出现</p>
+<p>kinit: Failed to store credentials: Internal credentials cache error (filename: /tmp/krb5cc_0) while getting initial credentials</p>
+<h2 id="hadoop-spark-所有者修改-每个节点执行"><a href="#hadoop-spark-所有者修改-每个节点执行" class="headerlink" title="hadoop,spark 所有者修改(每个节点执行)"></a><strong>hadoop,spark 所有者修改(每个节点执行)</strong></h2><p>chown -R oge:oge ddd/Hadoop</p>
+<p>chown -R oge:oge ddd/spark-3.0.0</p>
+<h3 id="hdfs-site-xml"><a href="#hdfs-site-xml" class="headerlink" title="hdfs-site.xml"></a>hdfs-site.xml</h3><p>修改原有hdfs认证登录的内容</p>
+<p>下面的对应的目录需要修改</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">&lt;property&gt;</span><br><span class="line">       &lt;name&gt;dfs.namenode.name.dir&lt;&#x2F;name&gt;</span><br><span class="line">       &lt;value&gt;&#x2F;data&#x2F;data&#x2F;hadoop_data&#x2F;dfs&#x2F;name&lt;&#x2F;value&gt;</span><br><span class="line">  &lt;&#x2F;property&gt;</span><br><span class="line">  &lt;property&gt;</span><br><span class="line">       &lt;name&gt;dfs.datanode.data.dir&lt;&#x2F;name&gt;</span><br><span class="line">       &lt;value&gt;&#x2F;data&#x2F;data&#x2F;hadoop_data&#x2F;dfs&#x2F;data&lt;&#x2F;value&gt;</span><br><span class="line">  &lt;&#x2F;property&gt;</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<p> 修改权限 chmod 700</p>
+<p>namenode,Namenode每个节点存储数据</p>
+<p>chown -R oge:oge /data/data/hadoop_data</p>
+<p> chmod -R 700 /data/data/hadoop_data/dfs/name</p>
+<p> chmod -R 700 /data/data/hadoop_data/dfs/data</p>
+<h3 id="hadoop-log权限和所有者-每个节点"><a href="#hadoop-log权限和所有者-每个节点" class="headerlink" title="hadoop log权限和所有者(每个节点)"></a><strong>hadoop log权限和所有者(每个节点)</strong></h3><p>chown -R oge:oge /data/server/hadoop-2.7.3/logs</p>
+<p>chmod -R 755  /data/server/hadoop-2.7.3/logs</p>
+<h3 id="yarn-site-xml"><a href="#yarn-site-xml" class="headerlink" title="yarn-site.xml"></a><strong>yarn-site.xml</strong></h3><p>修改原有hdfs认证登录的内容</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&lt;property&gt;</span><br><span class="line">  &lt;name&gt;yarn.nodemanager.keytab&lt;&#x2F;name&gt;</span><br><span class="line">  &lt;value&gt;kdc&#x2F;keytabs&#x2F;hdfs.keytab&lt;&#x2F;value&gt;</span><br><span class="line">&lt;&#x2F;property&gt;</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+<p>修改对应路径的权限</p>
+<h2 id="livy配置修改"><a href="#livy配置修改" class="headerlink" title="livy配置修改"></a><strong>livy配置修改</strong></h2><p>也是修改登录人用的 keytable 文件和和账号</p>
+<h2 id="start-dfs-sh"><a href="#start-dfs-sh" class="headerlink" title="start-dfs,sh"></a><strong>start-dfs,sh</strong></h2><p>这个时候由于 hdfs启动,有用用户</p>
+<p>hdfs put 文件显示 name node  is in safe mode 需要怎么解决</p>
+<p>常见的配置 权限</p>
+<h4 id="文件权限和目录所有权注意事项"><a href="#文件权限和目录所有权注意事项" class="headerlink" title="文件权限和目录所有权注意事项"></a>文件权限和目录所有权注意事项</h4><p>Hadoop 目录需归属于运行服务的用户（这里为 oge），权限过松可能导致 Kerberos 认证失败或安全漏洞。以下是标准推荐的本地文件系统和 HDFS 路径权限（基于 Hadoop 文档）。使用 chown -R oge:hadoop <path> 和 chmod 调整。如果原本是 root，所有权需递归切换。</p>
+<table>
+<thead>
+<tr>
+<th><strong>路径类型</strong></th>
+<th><strong>示例路径</strong></th>
+<th><strong>所有者 (owner:group)</strong></th>
+<th><strong>权**</strong>限**</th>
+<th><strong>说明</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>本地文件系统 (Local FS)</strong></td>
+<td>dfs.namenode.name.dir (e.g., /hadoop/hdfs/name)</td>
+<td>oge:hadoop</td>
+<td>drwx—— (700)</td>
+<td>NameNode 元数据目录，需严格私有。</td>
+</tr>
+<tr>
+<td></td>
+<td>dfs.datanode.data.dir (e.g., /hadoop/hdfs/data)</td>
+<td>oge:hadoop</td>
+<td>drwx—— (700)</td>
+<td>DataNode 数据块目录，防止未授权访问。</td>
+</tr>
+<tr>
+<td></td>
+<td>$HADOOP_LOG_DIR (e.g., /var/log/hadoop)</td>
+<td>oge:hadoop</td>
+<td>drwxrwxr-x (775)</td>
+<td>日志目录，组内可写。</td>
+</tr>
+<tr>
+<td></td>
+<td>$YARN_LOG_DIR (e.g., /var/log/hadoop-yarn)</td>
+<td>oge:hadoop</td>
+<td>drwxrwxr-x (775)</td>
+<td>YARN 日志。</td>
+</tr>
+<tr>
+<td></td>
+<td>yarn.nodemanager.local-dirs (e.g., /hadoop/yarn/local)</td>
+<td>oge:hadoop</td>
+<td>drwxr-xr-x (755)</td>
+<td>YARN 临时文件。</td>
+</tr>
+<tr>
+<td></td>
+<td>yarn.nodemanager.log-dirs (e.g., /hadoop/yarn/log)</td>
+<td>oge:hadoop</td>
+<td>drwxr-xr-x (755)</td>
+<td>YARN 应用日志。</td>
+</tr>
+<tr>
+<td></td>
+<td>container-executor 二进制文件 (e.g., /opt/hadoop/bin/container-executor)</td>
+<td>root:hadoop</td>
+<td>● -Sr-s–* (4750 或类似)</td>
+<td>YARN 容器执行器，需 root 拥有，但组为 hadoop（oge 需在组内）。</td>
+</tr>
+<tr>
+<td></td>
+<td>conf/container-executor.cfg</td>
+<td>root:hadoop</td>
+<td>r——-* (400)</td>
+<td>配置需 root，只读。</td>
+</tr>
+<tr>
+<td><strong>HDFS</strong></td>
+<td>/ (根目录)</td>
+<td>oge:hadoop</td>
+<td>drwxr-xr-x (755)</td>
+<td>HDFS 根，oge 作为 superuser。</td>
+</tr>
+<tr>
+<td></td>
+<td>/tmp</td>
+<td>oge:hadoop</td>
+<td>drwxrwxrwxt (1777)</td>
+<td>临时目录，sticky bit 防止删除他人文件。</td>
+</tr>
+<tr>
+<td></td>
+<td>/user</td>
+<td>oge:hadoop</td>
+<td>drwxr-xr-x (755)</td>
+<td>用户目录父路径。</td>
+</tr>
+<tr>
+<td></td>
+<td>/user/oge</td>
+<td>oge:hadoop</td>
+<td>drwxr-xr-x (755)</td>
+<td>为 oge 创建个人目录：hdfs dfs -mkdir /user/oge &amp;&amp; hdfs dfs -chown oge:hadoop /user/oge。</td>
+</tr>
+<tr>
+<td></td>
+<td>yarn.nodemanager.remote-app-log-dir (e.g., /tmp/logs)</td>
+<td>oge:hadoop</td>
+<td>drwxrwxrwxt (1777)</td>
+<td>YARN 远程日志。</td>
+</tr>
+<tr>
+<td></td>
+<td>mapreduce.jobhistory.intermediate-done-dir (e.g., /mr-history/tmp)</td>
+<td>oge:hadoop</td>
+<td>drwxrwxrwxt (1777)</td>
+<td>MapReduce 中间结果。</td>
+</tr>
+<tr>
+<td></td>
+<td>mapreduce.jobhistory.done-dir (e.g., /mr-history/done)</td>
+<td>oge:hadoop</td>
+<td>drwxr-x— (750)</td>
+<td>完成作业历史。</td>
+</tr>
+</tbody></table>
+<p>● <strong>注意</strong>： 使用 chown -R 和 chmod -R 递归应用，但测试后避免过度权限（如 777）。</p>
+<p>○ 如果集群有多个节点，需在所有节点同步目录所有权（使用 rsync 或脚本）。</p>
+<p>○ Spark 相关目录（如 spark.local.dir）类似 YARN，设为 oge:hadoop，权限 755。</p>
+<p>○ Kerberos 启用后，HDFS 权限由 Kerberos principal 映射到 OS 用户（通过 hadoop.security.auth_to_local 配置规则，默认规则如 RULE:<a href="oge@REALM">2:$1@$0</a>s/.*/oge/）。</p>
+
+               -->
+        </div>
+        
+    
+    <div class="article-info article-info-index">
+      
+      
+
+      <!--  -->
+
+
+      
+      <div class="clearfix"></div>
+    </div>
+    
+  </div>
+  
+</article>
+
+
+
+
+
+
+
+
+
   
     <article id="oauth2.0-的几种授权流程" class="article article-type-oauth2.0" itemscope itemprop="blogPost">
   
@@ -1916,558 +2779,6 @@
 
 
   
-    <article id="post-idea-mac激活" class="article article-type-post" itemscope itemprop="blogPost">
-  
-    <div class="article-meta">
-      <a href="/63e78f83.html" class="article-date">
-      <time datetime="2025-04-09T11:07:44.000Z" itemprop="datePublished">2025-04-09</time>
-</a>
-
-
-    </div>
-  
-  <div class="article-inner">
-    
-      <input type="hidden" class="isFancy" />
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/63e78f83.html">idea-mac激活</a>
-    </h1>
-  
-
-      </header>
-      
-    
-        <div class="article-entry" itemprop="articleBody">
-          
-                
-                            
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                            
-                          
-                    
-              <!-- 
-              
-              <p><a target="_blank" rel="noopener" href="https://yby6.com/archives/ja-netfilte">https://yby6.com/archives/ja-netfilte</a></p>
-<p>Could not set environment: 150: Operation not permitted while System Integrity Protection is engaged</p>
-
-               -->
-        </div>
-        
-    
-    <div class="article-info article-info-index">
-      
-      
-
-      <!--  -->
-
-
-      
-      <div class="clearfix"></div>
-    </div>
-    
-  </div>
-  
-</article>
-
-
-
-
-
-
-
-
-
-  
-    <article id="post-promote-recommend" class="article article-type-post" itemscope itemprop="blogPost">
-  
-    <div class="article-meta">
-      <a href="/12713d51.html" class="article-date">
-      <time datetime="2025-03-13T08:19:45.000Z" itemprop="datePublished">2025-03-13</time>
-</a>
-
-
-    </div>
-  
-  <div class="article-inner">
-    
-      <input type="hidden" class="isFancy" />
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/12713d51.html">anthropic(Claude) promote 推荐</a>
-    </h1>
-  
-
-      </header>
-      
-    
-        <div class="article-entry" itemprop="articleBody">
-          
-                
-                            
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                            
-                          
-                    
-              <!-- 
-              
-              <p><a target="_blank" rel="noopener" href="https://docs.anthropic.com/zh-CN/prompt-library">https://docs.anthropic.com/zh-CN/prompt-library</a></p>
-<p>这个网站汇集了很多的promote 非常实用 </p>
-
-               -->
-        </div>
-        
-    
-    <div class="article-info article-info-index">
-      
-      
-
-      <!--  -->
-
-
-      
-      <div class="clearfix"></div>
-    </div>
-    
-  </div>
-  
-</article>
-
-
-
-
-
-
-
-
-
-  
-    <article id="post-学习的步骤讨论" class="article article-type-post" itemscope itemprop="blogPost">
-  
-    <div class="article-meta">
-      <a href="/9de51b87.html" class="article-date">
-      <time datetime="2025-03-07T02:51:01.000Z" itemprop="datePublished">2025-03-07</time>
-</a>
-
-
-    </div>
-  
-  <div class="article-inner">
-    
-      <input type="hidden" class="isFancy" />
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/9de51b87.html">学习的步骤讨论</a>
-    </h1>
-  
-
-      </header>
-      
-    
-        <div class="article-entry" itemprop="articleBody">
-          
-                
-                            
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                            
-                                
-                                <p><p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s?__biz=MzIzOTU0NTQ0MA==&mid=2247539111&idx=1&sn=ef5e1cd2237732f2af4b515dbb66e26f&">跟着ChatGPT4o学全栈，我看到未来“学习”的模样</a></p>
-<p><strong>在讨论之前，我们先了解下学习过程</strong></p>
-<h3 id=""><a href="#" class="headerlink" title=""></a></h3><p>学习是一个复杂而多阶段的过程，每个阶段都有其独特的特点和目标。我们可以将学习过程分为以下几个阶段：</p>
-<p>
-                              
-                          
-                    
-              <!-- 
-              
-              <p><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s?__biz=MzIzOTU0NTQ0MA==&mid=2247539111&idx=1&sn=ef5e1cd2237732f2af4b515dbb66e26f&">跟着ChatGPT4o学全栈，我看到未来“学习”的模样</a></p>
-<p><strong>在讨论之前，我们先了解下学习过程</strong></p>
-<h3 id=""><a href="#" class="headerlink" title=""></a></h3><p>学习是一个复杂而多阶段的过程，每个阶段都有其独特的特点和目标。我们可以将学习过程分为以下几个阶段：</p>
-<p>1.<strong>接触（Exposure）：</strong>学习的起点。首先，我们需要注意新的信息、知识或技能，并对其产生兴趣。</p>
-<p>2.<strong>收集（Gathering）：</strong>系统地广泛地获取更多相关的信息和资源，以便更全面地理解新知识或技能。</p>
-<p>3.<strong>理解（Understanding）：</strong>指将所收集的信息进行消化、分析和综合，以便形成对新知识或技能的全面认识。</p>
-<p>4.<strong>记忆（Memorization）：</strong>涉及将理解的知识或技能存储在长期记忆中，以便将来可以方便地检索和应用。知识的理解程度对记忆的影响非常大。</p>
-<p>5.<strong>应用（Application）：</strong>指将所学的知识或技能在实际情境中加以运用，以解决问题或完成任务。</p>
-<p>6.<strong>反馈（Feedback）：</strong>根据应用的结果和他人的评价，反思和改进学习方法和策略。﻿</p>
-<p><strong>失败的学习随处可见</strong></p>
-<h3 id="-1"><a href="#-1" class="headerlink" title=""></a></h3><p>众所周知，学习过程中最耗费精力的是收集资料。寻找资料源、筛选高质量资料、系统化组织资料，这些任务不仅耗时费力，而且结果往往不尽如人意。﻿</p>
-<p>在理解知识的过程中，我们需要大量的阅读、训练和思考。由于缺乏系统指导，学习者常常感到困惑和迷茫。</p>
-<p>长周期的学习需要及时反馈。比如，学习一门新的编程语言，从基本语法开始逐步掌握，可能需要一到两个月才能开始实际操作项目。这么长的学习周期可能让我们失去目标感，增加中途放弃的风险，最终可能感到挫败。﻿</p>
-<p>在学习过程中，缺乏足够的动力、信息过载、容易陷入单调重复、缺乏实践应用场景、反馈时间过长或无法得到反馈等都是障碍。这些问题都可能导致人们放弃学习。因此，我们常常看到失败的学习案例，而成功有效的学习案例则寥寥无几。﻿</p>
-<p><strong>大模型让学习更容易成功</strong></p>
-<h3 id="-2"><a href="#-2" class="headerlink" title=""></a></h3><p>通过上述演示，我们可以看到大型模型在各个学习环节中都能提供巨大的帮助，甚至在某些方面产生颠覆性的影响，这些影响能够提高学习成功的几率。</p>
-<p>在资源收集方面，传统的模式（主要是搜索）需要在许多来源中收集。</p>
-<p>﻿<img src="https://mmbiz.qpic.cn/mmbiz_jpg/Z6bicxIx5naKPoosibNYPZkOR1ko6REmAoKrum6Me7akP6VeKPn7LcDzHmUu8LebpnZtNkGic11kZm2TQe7Tn8p1w/640?wx_fmt=other&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1" alt="图片">﻿</p>
-<p>在此基础上还需要进一步做筛选和判断，这将消耗大量的精力。﻿</p>
-<p>然而，大模型在资源收集上有两个优势：</p>
-<ul>
-<li><strong>高度整合的知识：</strong>大模型拥有大量的高质量知识，尤其在编程方面；</li>
-<li><strong>按需定制：</strong>大模型可以根据个人水平实现定制化的教学课程；</li>
-</ul>
-<p>当然，GPT在这里也有一些限制：</p>
-<ul>
-<li><strong>知识更新不及时：</strong>通用的大模型不会使用未经验证的知识进行训练，虽然如此，但目前大模型的知识水平已经足够应对大部分的学习需求了。</li>
-<li><strong>知识缺乏系统化：</strong>大型模型就像一只具有优秀记忆力的鹦鹉，它本身并未形成系统化的知识，需要借助prompt（像本文中学习前端的例子）或agent来实现结构化和系统化。</li>
-</ul>
-<p>我们都知道，<strong>理解是形成长期记忆的关键，而通过知识的类比和迁移来理解新知识是一种有效的方法。</strong>﻿</p>
-<p>然而，建立类比和迁移这座连接新旧知识的桥梁并不容易。这不仅需要学习者理解新的概念，还需要将这些概念与已有的知识结构相结合，以便在新的情境中使用。如果对新概念理解不足，或者旧知识基础薄弱，就无法建立这种联系。</p>
-<p><strong>大型模型在我们理解知识的过程中带来了新的启示，它具备非常强的知识类比能力。</strong>大模型以Java工程师的角度解释了如何理解React组件生命周期。它通过类比Java类的生命周期来讲解React组件，这个方法非常有效。我相信只有既熟悉前端又熟悉后端的人才能如此解释，而GPT的回答如此自然。﻿</p>
-<p>同样，当我们尝试用类比（如将state与Java的成员变量进行比较）来理解新知识时，它会给我们提供更丰富的建议，更深入的解释，以及更多样的案例。﻿</p>
-<p>反馈对于学习的重要性，毋庸再言。在这一阶段，大模型同样展现出强大的能力。</p>
-<ul>
-<li><strong>实时反馈：</strong>大型模型能够提供即时反馈，让学习者在学习过程中随时了解自己的表现。例如，当我们完成一段代码或者一个功能时，大型模型可以立即进行审查并提供改进建议。这并不止是效率的提升，更重要的是，它可能会引发更深层的变革。</li>
-</ul>
-<p>学习是反人性的，人类也并不擅长学习，重要的原因是学习过程充满未知，可预期性差。尽管人类天生好奇，但遗憾的是这种好奇心并不能维持很长时间。聪明的教育者会运用各种技巧来提升学习的可预期性（更明确的奖赏），以尽可能地延长好奇心的持续时间。</p>
-<p><strong>提升反馈效率不仅表面上会提升效率，同时也会提升学习的可预期性，可能大模型会使学习这件事情不那么反人性。</strong></p>
-<ul>
-<li><strong>多样化的案例：</strong>大模型能够提供多种多样的案例，甚至我们可以用大模型创造案例；</li>
-</ul>
-<p>面向未来</p>
-<h2 id="-3"><a href="#-3" class="headerlink" title=""></a></h2><p><strong>既然模型“全知全能”，我们还要不要学习知识？</strong></p>
-<h3 id="-4"><a href="#-4" class="headerlink" title=""></a></h3><p>答案是肯定的：我们仍然需要学习知识。</p>
-<p>多年前就有人提出了一个类似的问题：“在现代社会，为什么我们需要记忆呢？我们可以在几秒钟内通过互联网查找到任何需要的事实性信息。”这并不是大数据模型时代特有的问题。我认为，我们仍然需要学习，并应该利用大数据模型来加速学习进程。﻿</p>
-<p>首先，<strong>知识是思考的基础，没有知识就无法谈论分析能力或批判性思维等高级能力。</strong>许多人认为思考过程类似于计算器的功能，计算器具有一系列的函数（如加法、乘法等），这些函数可以应用于任何数据。它的数据和函数是完全分开的。因此，一旦学习了新的函数，就可以处理所有的数字。</p>
-<p>然而，人类的思考方式并非如此，至少对大多数人来说，功能（模型）和数据是无法完全分离的。例如，我们能够批判性地思考欧洲地缘政治如何导致第二次世界大战，并不意味着我们也能批判性地思 考中东当前的局势。再比如，我们知道在使用金字塔模型进行分类时，应确保每个分类之间既无重叠也无遗漏。然而，即使我们在某个领域成功实现了这一点，但在仅仅理解模型的情况下，并不能保证在另一个领域也能做到无重无漏。﻿</p>
-<p>其次，<strong>通过知识的学习，可以提高我们的记忆力。</strong>我们把人脑分成工作记忆和长期记忆，<strong>工作记忆的空间是有限的，它的上限决定了我们的推理能力。</strong>这一点其实也很容易理解，当我们涉足到非常专业的领域时，会遇到大量的专有名词。例如，在营销运营领域，我们会遇到像“招选搭投”、“盘货池”这样的专有名词。这些名词都包含大量的背景知识。如果我们不清楚这些知识，我们根本是无法讨论问题（判断、推理、分析、决策等）的。</p>
-<p>让我们想象一下，在不熟悉背景知识的情况下，我们如何探讨“直接将盘货池暴露给搭建页面是否合理？”时，首先，我要解释一下什么是盘货池，它是根据特定的商品指标规则圈选的商品集合。然后，我会介绍什么是搭建，在这一通输出之后，估计大家的脑子已经炸了。可是，我们还没有开始讨论真正有意义的内容。</p>
-<p><strong>发散一下：这种情况是不是跟当今的大模型所遇到的困境非常像？</strong></p>
-<p>实际上，我们可以通过学习知识来解决这个问题。我们可以将知识压缩成一小块一小块，然后存入长期记忆中。当我们需要时，可以随时调取。例如，当我提到”盘货池”这个概念，我们的脑海中立刻会想到”按指标圈选的商品集合”。而且，我们还可以联想到更多，例如它的存储形式，它在数据流向中的位置等等。我们能联想到的内容完全取决于我们的大脑中存储了多少信息。这样，<strong>我们就大大节省了工作记忆空间，从而变相地突破了工作记忆空间的限制。</strong>另外，学习知识还能更容易地触发长期记忆，也就是说，学得越多，记忆力越好。由于篇幅原因，我就不再详细说明这一点了。﻿</p>
-<p><strong>在大模型时代，要怎么学习？</strong></p>
-<h3 id="-5"><a href="#-5" class="headerlink" title=""></a></h3><p>前面，花了大量的篇幅在论证，我们要不要学习，接下来，我们阐述一下，应该怎么学习。﻿</p>
-<h4 id="与机器赛跑，仅仅靠技能型学习是不够的"><a href="#与机器赛跑，仅仅靠技能型学习是不够的" class="headerlink" title="与机器赛跑，仅仅靠技能型学习是不够的"></a>与机器赛跑，仅仅靠技能型学习是不够的</h4><p>模型最擅长的是什么？显然，大型模型在重复型技能学习方面表现出色。无论是对某种模式的判断，还是执行某些套路化的动作，模型都能高效而准确地完成。在这些领域，人类难以与大模型竞争。</p>
-<p>令人沮丧的是，这些技能我们并不能抛弃，并且他们非常重要。就像篮球运动员必须具备扎实的基本功，才能完成复杂的动作一样，<strong>基本技能是我们掌握高级能力的基础。没有这些基本技能，任何高层次的应用和创新都无从谈起。</strong></p>
-<p>然而，在这个时代，仅仅依赖这些基本技能是不够的。面对“与机器赛跑”的挑战，我们需要培养更高等级的能力，如分析、判断、决策和创新。这些能力能够让我们在与大模型的竞争中脱颖而出。</p>
-<p>未来也不全是坏事儿，值得高兴的是，<strong>在大模型的加持下，技能型学习过程将显著加快</strong>，从而提高这一阶段的学习效率。通过高度整合的、定制化的知识，提供多样化的案例，并及时给予学习者反馈，学习者可以更快地掌握基本技能。这不仅节省了大量的时间和精力，同时也使我们能够将更多的资源投入到更高层次的分析、判断和创新中，促进整体学习效果的提升。</p>
-<h4 id="要从技能型学习到专家型学习的转变"><a href="#要从技能型学习到专家型学习的转变" class="headerlink" title="要从技能型学习到专家型学习的转变"></a>要从技能型学习到专家型学习的转变</h4><p>专家型学习这个概念不太容易定义，首先解释一下什么是专家能力，以帮助大家理解什么是专家型学习。</p>
-<p>不要误解，此专家非彼专家。</p>
-<p>首先，<strong>专家具备概念框架和分析能力。</strong></p>
-<p>当专家面对一个问题时，他们首先会运用概念框架来锚定问题的类型。例如，在处理一个需要在多个服务器之间共享数据的系统时，专家首先会锚定这是一个分布式问题，然后再进一步锚定是分布式当中数据一致性的问题，其后才会着手解决数据如何在不同节点之间实现一致。</p>
-<p>其次，<strong>专家能够清晰地识别模式、关系和差异。</strong></p>
-<p>这一点或许有些抽象。专家不仅能应用概念模型，还能在复杂情境中看清楚各方关系和角色。比如，在设计复杂的软件系统时，专家能识别核心服务和辅助服务，理解它们如何协同工作，并优化接口和数据流。他们能预见扩展系统时的挑战，并提前设计解决方案。﻿</p>
-<p>再次，<strong>专家具备扎实的基础知识，并能够顺畅地提取和运用这些知识。</strong></p>
-<p>扎实的基础是专家型学习的基石。假设一个人连基本的概念都无法理解，就无法指望他能深入分析和解决问题。﻿</p>
-<p>那么，什么是专家型学习，或者换句话说，如何通过学习达到专家能力？</p>
-<p>扎实的基础知识是专家型学习的第一步，这一步是可以通过系统的学习和反复练习来实现的。然而，令人沮丧的是，后续的高级能力——如分析能力、系统化思维、批判性思维、决策和创新等——并不能通过简单的学习获得。</p>
-<p>这些高级能力需要大量实践来培养，<strong>我相信阿里的“借事修人”的理念，但是这首先需要我们“躬身入局”</strong>。具体来说，主动承担有挑战性的任务，尝试跨领域学习和应用，迫使自己运用高级能力；持续反思和总结经验，改进策略，不断输出，寻求反馈；这样才有可能将高级能力内化为自己的技能。</p>
-<h4 id="软实力从来没有变得像今天那么重要"><a href="#软实力从来没有变得像今天那么重要" class="headerlink" title="软实力从来没有变得像今天那么重要"></a>软实力从来没有变得像今天那么重要</h4><p>在现今社会，许多技术性的任务可能被机器取代，但判断和决策仍然需要人来完成。因此，在可预见的未来，软实力（沟通能力、同理心、逆商、团队精神、领导力等）的重要性将变得更为突出，比以往任何时候都更为关键。</p>
-
-               -->
-        </div>
-        
-    
-    <div class="article-info article-info-index">
-      
-      
-
-      <!--  -->
-
-
-      
-      <div class="clearfix"></div>
-    </div>
-    
-  </div>
-  
-</article>
-
-
-
-
-
-
-
-
-
-  
-    <article id="post-mac软件汇集" class="article article-type-post" itemscope itemprop="blogPost">
-  
-    <div class="article-meta">
-      <a href="/27d3a647.html" class="article-date">
-      <time datetime="2025-03-07T02:46:10.000Z" itemprop="datePublished">2025-03-07</time>
-</a>
-
-
-    </div>
-  
-  <div class="article-inner">
-    
-      <input type="hidden" class="isFancy" />
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/27d3a647.html">mac软件汇集(转载)</a>
-    </h1>
-  
-
-      </header>
-      
-    
-        <div class="article-entry" itemprop="articleBody">
-          
-                
-                            
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                            
-                                
-                                <p><p>转载地址 <a target="_blank" rel="noopener" href="https://weekly.howie6879.com/soft/mac.html">https://weekly.howie6879.com/soft/mac.html</a></p>
-<h1 id="mac-soft"><a href="#mac-soft" class="headerlink" title="mac-soft"></a>mac-soft</h1><blockquote>
-<p>记录我在使用 <code>macOS</code> 过程中使用&amp;看到的软件项目，本文会持续更新，同时也开源在 <a target="_blank" rel="noopener" href="https://github.com/howie6879/mac-soft">GitHub</a>，欢迎 <code>Star</code> ❤️</p>
-<p>
-                              
-                          
-                    
-              <!-- 
-              
-              <p>转载地址 <a target="_blank" rel="noopener" href="https://weekly.howie6879.com/soft/mac.html">https://weekly.howie6879.com/soft/mac.html</a></p>
-<h1 id="mac-soft"><a href="#mac-soft" class="headerlink" title="mac-soft"></a>mac-soft</h1><blockquote>
-<p>记录我在使用 <code>macOS</code> 过程中使用&amp;看到的软件项目，本文会持续更新，同时也开源在 <a target="_blank" rel="noopener" href="https://github.com/howie6879/mac-soft">GitHub</a>，欢迎 <code>Star</code> ❤️</p>
-</blockquote>
-<h2 id="基础工具"><a href="#基础工具" class="headerlink" title="基础工具"></a>基础工具</h2><ul>
-<li><p>Alfred</p>
-<p>：本地搜索及应用快速启动，替代品：</p>
-<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/raycast/extensions">Raycast</a>：目前免费状态，这是其开源插件仓库</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/cerebroapp/cerebro">Cerebro</a>：开源替代品</li>
-</ul>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/kyleneideck/BackgroundMusic">BackgroundMusic</a>：音频管理工具，可以管控各个 <code>APP</code> 的音量（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://web.archive.org/web/20150322050645/http://ftnew.com/files/CatchMouse.zip">CatchMouse</a>：多显示器切换软件，根据快捷键快速切换到目标显示器（免费）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/pqrs-org/Karabiner-Elements">Karabiner-Elements</a>：键盘键位修改神器，特别针对有多款键盘的人（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/leaves615/KeyboardHolder">KeyboardHolder</a>：一款补足 <code>macOS</code> 自带有一个自动切换到文稿到输入法功能遗憾的软件（免费）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/noah-nuebling/mac-mouse-fix">mac-mouse-fix</a>：轻量级鼠标控制功能定制软件（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://mounty.app/">Mounty</a>：一款 <code>NTFS</code> 格式读写工具</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/Caldis/Mos">Mos</a>：一个平滑你的鼠标滚动效果或单独设置滚动方向的小工具，让你的滚轮爽如触控板（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://peazip.github.io/">peazip</a>：解压缩工具（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/rxhanson/Rectangle">Rectangle</a>：多窗口管理工具（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/avibrazil/RDM">RDM</a>：轻松将 <code>Mac Retina</code> 显示器设置为更高的分辨率（开源）</p>
-</li>
-</ul>
-<h2 id="系统管理"><a href="#系统管理" class="headerlink" title="系统管理"></a>系统管理</h2><ul>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/lwouis/alt-tab-macos">AltTab</a>：<code>AltTab</code> 将 <code>Windows</code> 的 <code>Alt-Tab</code> 窗口切换器带到 <code>MacOS</code>（开源）</p>
-</li>
-<li><p>Bartender</p>
-<p>：方便的状态栏管理工具，开源替代品有：</p>
-<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/Mortennn/Dozer">Dozer</a></li>
-<li><a target="_blank" rel="noopener" href="https://github.com/dwarvesf/hidden">hidden</a></li>
-</ul>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/balena-io/etcher">balenaEtcher</a>：镜像制作工具（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://www.cakebrew.com/">cakebrew</a>： 如果使用 <code>Homebrew</code> 的话，可以使用这款来进行管理（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/gao-sun/eul">eul</a>：系统状态监控工具（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://justgetflux.com/news/pages/macquickstart/">flux</a>：一款比较好的免费屏幕护眼软件</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/newmarcel/KeepingYouAwake">KeepingYouAwake</a>：根据自己的需求设置 <code>Mac</code> 多少分钟/多少小时后进入睡眠</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://maccy.app/">Maccy</a>：剪贴板管理（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/MonitorControl/MonitorControl">MonitorControl</a>：控制外部显示器的亮度和音量（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/jacklandrin/OnlySwitch">OnlySwitch</a>：系统功能快速开关工具（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://www.parallels.com/">Parallels Desktop</a>：能让您在 <code>Mac</code> 上同时使用 <code>Windows</code> 等系统</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/sbarex/SourceCodeSyntaxHighlight">SourceCodeSyntaxHighlight</a>：增强文件预览（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://tunnelblick.net/">Tunnelblick</a>：<code>OpenVPN</code> 客户端（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://lemon.qq.com/">腾讯柠檬</a>：腾讯出品的系统清理工具（开源）</p>
-</li>
-</ul>
-<h2 id="编程开发"><a href="#编程开发" class="headerlink" title="编程开发"></a>编程开发</h2><ul>
-<li><p><a target="_blank" rel="noopener" href="https://www.anaconda.com/">Anaconda</a>：数据科学常用 <code>Python</code> 环境管理程序</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/ObuchiYuki/DevToysMac">DevToysMac</a>：程序员常用工具集（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://www.docker.com/">Docker</a>：用容器化的形式使用一些常用软件，推荐使用 <a target="_blank" rel="noopener" href="https://github.com/portainer/portainer">portainer</a> 管理（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/macvim-dev/macvim">MacVim</a>：文本编辑器（开源）</p>
-</li>
-<li><p>Offset Explorer</p>
-<p>：个人免费的跨平台</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Kafka</span><br></pre></td></tr></table></figure>
-
-
-
-</li>
-</ul>
-<p>  界面管理工具，</p>
-<ul>
-<li><p><a target="_blank" rel="noopener" href="https://github.com/provectus/kafka-ui">kafka-ui</a>：<code>Web</code> 自部署，简洁好用、速度快、颜值高（开源）</p>
-</li>
-<li><p><a target="_blank" rel="noopener" href="https://code.visualstudio.com/">VSCode</a>：微软出品的免费跨平台代码编辑器（开源）</p>
-</li>
-<li><p>终端：</p>
-<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/electerm/electerm">electerm</a>：一款基于 <code>Electron</code> 开发的 <code>SSH/SFTP</code> 跨平台客户端、（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://iterm2.com/">Iterm2</a>：免费好用的终端工具，一般搭配 <code>Brew</code> 和 <code>ZSH</code> 使用</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/Eugeny/tabby">tabby</a>：一个可高度配置的终端模拟器和 <code>SSH</code> 或串口跨平台客户端（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/kingToolbox/WindTerm">WindTerm</a>：基于 <code>C</code> 语言开发的的专业级替代品（开源）</li>
-</ul>
-</li>
-<li><p>数据库：</p>
-<ul>
-<li>通用：<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/beekeeper-studio/beekeeper-studio">beekeeper-studio</a>：跨平台的 <code>SQL</code> 编辑器和数据库管理器（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/dbeaver/dbeaver">DBeaver</a>：为开发人员、<code>SQL</code> 程序员、数据库管理员和分析人员提供的免费多平台数据库工具，有 <code>JDBC</code> 驱动即可支持使用（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/dbgate/dbgate">dbgate</a>：支持 <code>Mysql、Postgresql、SQL Server、Mongodb、Redis、SQLite</code> 等数据库的管理软件，同时也满足在 <code>Windows、Linux、Mac Web</code> 下运行，还提供插件体系（开源）</li>
-</ul>
-</li>
-<li>Elasticsearch：<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/1340691923/ElasticView">ElasticView</a>：简单好用的 <code>ES</code> 可视化客户端，支持连接6，7，8版本（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://opensource.appbase.io/mirage/">appbaseio/mirage</a>：用于简化 <code>ES</code> 查询语句编写的项目，你可以用基于块的交互形式来组成 <code>Elasticsearch</code> 查询语句（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/cars10/elasticvue">elasticvue</a>：基于 <code>Vue</code> 的 <code>Elasticsearch</code> 管理客户端，支持<a target="_blank" rel="noopener" href="https://chrome.google.com/webstore/detail/elasticvue/hkedbapjpblbodpgbajblpnlpenaebaa/related?utm_source=chrome-ntp-icon">浏览器插件</a>和 <code>Docker</code> 自建（开源）</li>
-</ul>
-</li>
-<li>MongoDB：<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/mongo-express/mongo-express">mongo-express</a>：可自建的 <code>MongoDB</code> 数据库管理软件，针对线上数据库需要共享的需求，可以统一部署在一台服务器给所有员工用，然后设置只读模式，非常实用（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/Studio3T/robomongo">Robo 3T</a>：<code>MongoDB</code> 数据库管理软件（开源）</li>
-</ul>
-</li>
-<li>MySQL：<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/Sequel-Ace/Sequel-Ace">Sequel-Ace</a>：原生的 <code>MySQL/MariaDB</code> 数据库管理软件（开源）</li>
-</ul>
-</li>
-<li>Redis：<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/qishibo/AnotherRedisDesktopManager">AnotherRedisDesktopManager</a>：跨平台的 <code>Redis</code> 桌面管理客户端，性能出众（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/Kuari/RedisFish">RedisFish</a>：一款便捷、跨平台、专注于数据的 <code>Redis GUI</code> 客户端（开源）</li>
-</ul>
-</li>
-<li>PostgreSQL：<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/pgadmin-org/pgadmin4">pgadmin4</a>：跨平台的 <code>PostgreSQL</code> 数据库管理软件（开源）</li>
-</ul>
-</li>
-<li>SQLite：<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/sqlitebrowser/sqlitebrowser">sqlitebrowser</a>：<code>DB4S</code> 是一个高质量、可视化、开源的工具，用于创建、设计和编辑与 <code>SQLite</code> 兼容的数据库（开源）</li>
-</ul>
-</li>
-</ul>
-</li>
-<li><p>API 请求调试：</p>
-<ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/hoppscotch/hoppscotch">hoppscotch</a>：基于 <code>Web</code> 提供服务（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/Kong/insomnia">insomnia</a>：跨平台 （开源）</li>
-<li><a target="_blank" rel="noopener" href="https://www.postman.com/">Postman</a>：比较老牌的 <code>API</code> 接口功能测试工具</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/star7th/showdoc">showdoc</a>：一个非常适合 IT 团队的在线 <code>API</code> 文档、技术文档工具（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client">Thunder Client</a>：如果使用<a target="_blank" rel="noopener" href="https://code.visualstudio.com/">VSCode</a>，推荐使用这款插件 💡</li>
-</ul>
-</li>
-</ul>
-<h2 id="浏览娱乐"><a href="#浏览娱乐" class="headerlink" title="浏览娱乐"></a>浏览娱乐</h2><ul>
-<li><a target="_blank" rel="noopener" href="https://www.aliyundrive.com/">aliyundrive</a>：阿里云盘</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/blogwy/BilibiliVideoDownload">BilibiliVideoDownload</a>：跨平台下载 <code>bilibili</code> 视频桌面端软件（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://www.google.com/chrome/">Chrome</a>：浏览器</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/iina/iina">iina</a>：现代化的视频播放器（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/irvue/id1039633667?mt=12">Irvue</a>：基于 Unsplash 的免费壁纸切换工具</li>
-<li><a target="_blank" rel="noopener" href="https://www.mowglii.com/itsycal/">itsycal</a>：一款简单优雅的菜单栏日历（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/justinfrankel/licecap">licecap</a>：轻量小巧的录屏工具（开源）</li>
-<li>沟通：<a target="_blank" rel="noopener" href="https://weread.qq.com/">微信</a> | <a target="_blank" rel="noopener" href="https://www.dingtalk.com/">钉钉</a> | <a target="_blank" rel="noopener" href="https://telegram.org/">TG</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.stellarplayer.com/">恒星播放器</a>：一款纯粹专注的播放器</li>
-<li><a target="_blank" rel="noopener" href="https://music.163.com/">网易云音乐</a>：推荐一款开源替代品 <a target="_blank" rel="noopener" href="https://github.com/qier222/YesPlayMusic">YesPlayMusic</a></li>
-</ul>
-<h2 id="阅读写作"><a href="#阅读写作" class="headerlink" title="阅读写作"></a>阅读写作</h2><ul>
-<li><a target="_blank" rel="noopener" href="https://ripperhe.gitee.io/bob/#/">Bob</a>：翻译工具（开源，但是正式版买断收费）</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/yang991178/fluent-reader">fluent-reader</a>：<code>RSS</code> 阅读器（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://joplinapp.org/">Joplin</a>：跨平台笔记管理工具，有不错的社区支持（开源）</li>
-<li>Pngyu](<a target="_blank" rel="noopener" href="https://joplinapp.org/)%EF%BC%9A%E5%85%8D%E8%B4%B9%E7%9A%84PNG%E5%9B%BE%E7%89%87%E5%8E%8B%E7%BC%A9%E5%B7%A5%E5%85%B7%EF%BC%8C%E5%90%8C%E6%A0%B7%E5%A5%BD%E7%94%A8%E7%9A%84%E8%BF%98%E6%9C%89%EF%BC%9A">https://joplinapp.org/)：免费的PNG图片压缩工具，同样好用的还有：</a><ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/kyleduo/TinyPNG4Mac">TinyPNG4Mac</a>（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://imageoptim.com/mac">ImageOptim</a>（开源）</li>
-</ul>
-</li>
-<li><a target="_blank" rel="noopener" href="https://typora.io/releases/all">Typora</a>：比较经典的所见即所得 <code>Markdown</code> 编辑器（提供免费版）</li>
-<li><a target="_blank" rel="noopener" href="https://github.com/gee1k/uPic">uPic</a>：原生的图床管理工具（开源）</li>
-<li><a target="_blank" rel="noopener" href="https://xnipapp.com/">Xnip</a>：挺不错的截图软</li>
-</ul>
-
-               -->
-        </div>
-        
-    
-    <div class="article-info article-info-index">
-      
-      
-
-      <!--  -->
-
-
-      
-      <div class="clearfix"></div>
-    </div>
-    
-  </div>
-  
-</article>
-
-
-
-
-
-
-
-
-
-  
   
     <nav id="page-nav">
       <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><span class="space">&hellip;</span><a class="page-number" href="/page/25/">25</a><a class="extend next" rel="next" href="/page/2/">下一页 </a>
@@ -2508,7 +2819,7 @@
 </footer>
     </div>
     
-<script data-main="/js/main.js" src="//lf6-cdn-tos.bytecdntp.com/cdn/require.js/2.2.0/require.min.js"></script>
+<script data-main="/js/main.js" src="//s2.pstatp.com/cdn/require.js/2.2.0/require.min.js"></script>
 
     <script>
         $(document).ready(function() {

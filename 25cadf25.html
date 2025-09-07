@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="format-detection" content="telephone=no" />
+<meta name="author" content="leek" />
+
+
+
+<meta name="description" content="转载: ‌⁢⁤‍⁢⁢⁤⁤⁡‬⁣‍‬‌⁢﻿‍⁣⁤‬‬‍⁤⁢⁤‬⁤⁡⁢‍‬⁣‬⁢‬‍﻿‍⁢⁤聊一下，技术债务治理 在现代软件开发中，技术债务（Technical Debt）已成为一个不可忽视的重要概念。它指的是在软件开发过程中，为了追求短期目标而做出的妥协，导致未来需要付出额外成本来修复这些妥协所带来的问题。技术债务的管理不仅影响项目的质量和可维护性，还直接关系到团队的工作效率和公司的长期发展。 什么">
+<meta property="og:type" content="article">
+<meta property="og:title" content="技术债务治理(转载)">
+<meta property="og:url" content="https://imlike.cc/25cadf25.html">
+<meta property="og:site_name" content="leek 自留地">
+<meta property="og:description" content="转载: ‌⁢⁤‍⁢⁢⁤⁤⁡‬⁣‍‬‌⁢﻿‍⁣⁤‬‬‍⁤⁢⁤‬⁤⁡⁢‍‬⁣‬⁢‬‍﻿‍⁢⁤聊一下，技术债务治理 在现代软件开发中，技术债务（Technical Debt）已成为一个不可忽视的重要概念。它指的是在软件开发过程中，为了追求短期目标而做出的妥协，导致未来需要付出额外成本来修复这些妥协所带来的问题。技术债务的管理不仅影响项目的质量和可维护性，还直接关系到团队的工作效率和公司的长期发展。 什么">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MDUxY2E4NThhMDY5OGUyN2EyNmNmNmRlMmMzMmVhNjFfYjBtTWQ4b3gzZXduSHJUODhZNkhDME1hNnZUOG1oRTNfVG9rZW46TThKNGJYb3Y3bzJVbEN4Y0xmYWNBSUgzbjNkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YjNiZGRkYjc1OWM0YTYwMjI1ZjczMmRhYzJmZmZiNjBfaTZHYmhraU5MYUhzdFk1S29tUU5JN21DUWVaRUlOSDVfVG9rZW46UmdOOGJjUlJEbzVBekR4dnNjcmNNa0d4bjRiXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NmYzN2VlZjJjODIyYTgyMzk1Y2Q2ZjU1NmZlMzhjZThfQ1RkVjdOb1dZWHF3blZuR21SdEc4ZzVBeTlpN3lCZlNfVG9rZW46UGYyT2JUdVhYb3dPa254WHp3TmNTWTRlbnBmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YjE4NTQ3M2E3ZDBhMmYwODI4YTRhZjQzMGYwMjM5MDVfNjZvWnlTY0ZGck5xcU82ZWRONVBLZWRudWR3UnZURDBfVG9rZW46Qk5HRGI2ZTNGb3NrcHF4dnZ3QWNidlh6bmxnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NDk3ZGU1OWM5YzIwOTk1MmU2OTQ2NjI2MTRmM2NkZjRfWmltUG5NcmZ1SGU1WmhTMFE1WnRSeEFmTEdnT2FaN2pfVG9rZW46SGFOUmJVTUk3b1ZQaVh4cXFkVWNYdTlibkxkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MjBmYmUwYWRkNmI2MzMwN2EwNmE3ZmNlNDk2YjdkODVfWlp0WUNkcE5NNE43YTJaOFZjTUtsWHJUSENXV0dvYm9fVG9rZW46SzJYR2J6VVd5b0t2aWd4d2xCemNWV3FobjBmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NzdiYTI1ZmNmOTcxNmQ0NGNmYjg0YjI0ODlhYzViNGRfdnI5TjdRaDFXMUVEZXJvNWthWHJJMWNObmpYMmVrZlhfVG9rZW46WHdVc2JlVVFnb2xFbFJ4cVNldWNFNzh0bmdiXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OWMyODg1NDU3YzBkYmZlMmI4MTVmMTU3ZDI4OTQwZGNfaHduS2pPbnV5UVQ1OFhpTDVjN0VpM0FxcWRhemNPMklfVG9rZW46WmZpS2I2aGoyb2Q1MW54ZWpoSmNlOVZtbnpjXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ODBjNTA5YzU1MmVhMTU5M2YxNDRhNjU1NzlkNWQ0YzVfdUF1T1prWm9iTTdXNzBEb05WOVc3ZEhwUXdpN0czR0VfVG9rZW46TUQ4UGJUdjAwb0dMZkR4cTB6bGNzM1ptbmNGXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ZTc5YTg4YzQ3ZjNkMzU1ODljNWRjYWJmMWRiZDJmNDBfeFVWZGRhMXZNRDBNTU5sbHJ4TVlaVGx1WDhRc0l4WTlfVG9rZW46Sm9JeWJJcmRqb29Cd2l4STliUWNvbUZJbk9RXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=Mjg3NjYwYWQzOTc2ODBiYTQ0ZjczMDk4NTNjYTVlOTlfZERYa3NvbVJBOFRaMjZ4Qkd0dERTZGt4RldjUko5UVFfVG9rZW46RXpMMmJRaXBJb2dPMVJ4QVhrZ2NWUHVNbmdkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YWEwM2EwZDZlZWVjYzk0Y2VhOGQ0OTNhMWFiMzE2ZDVfVDVpZmMwbFZhaTdWTVkwcUFrTmV0ZktjTnBiTG9ydk1fVG9rZW46VFY4d2JGemF5b21XbGt4cGVQR2NzVGRUbk1nXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NTRjZDlkZTJkMWJhZjk3MDdjNmIwZjQ1M2MyNzEyNTFfMEFUZUw5QUpGb2xsUkx5SzVRZXFJYUtFbERUajhUNlBfVG9rZW46VWtUSGJ1WXBOb0hLZ1l4dU5uWmMwNjhobmNmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OGQ1NjZmZDMzYTFlM2EzN2ZjZTk3Y2ZhMTJhYWY5ZjVfNjhJTHdKMVRXTk8xT3lqUmNON0toUUZ3eVlTV0R2QVVfVG9rZW46U2U5OWJPaHEzb0U1dmh4MHVJZmNFUGxobm1GXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OTE0NjEwMDVjNDBjMzYwNTliZmMzM2QyMTgzNmNjNTlfM24zYzBDVHdkSGVYOTdUcENOSmt1ZDVBT0lzN0dlYTFfVG9rZW46WjJFOGJ2RThvb0ZMSmp4VjgxMWNMSWpjbmpoXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MzAxMmI4OTJjNzE1MDE1MzJmYzEyYjBjMWQ1OGNjYWVfMm1XOXZXYmZMbVhJRXl4VnU5VDk4cFNUOFlJdWNjWGJfVG9rZW46SFdQRGJKczF0b3l0NW14UnpEVWMxYTVmbmxlXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YmQ3OGY2MGMwM2Q5ZDcwYzM4YjA4YzkyZDc5ODkzNDVfM1NPOWt2Smh4ajBkcTNCSFlNSFVKRlVkUHZIWkE3SFJfVG9rZW46R0ZrUGJiODlTbzNlcXZ4WFdqNGNaRVBkblZoXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NjE5MzM0MTU3ODdkZjQ4OWUyZDVlZjcwMmYzOWJlODNfZ25JNFI2clFtS0dScmRpbzJydENzSTlzNnVDaEpudXJfVG9rZW46SDlPMmJuVmN0b1FZUTJ4dzQ1QmNzeklUbjlmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MjE1N2NhMzRjNTc4MTUwOTAyN2E5NTNiODk1NjU2NTlfeDdOajFQSk5XY3gzUm54c2FxYWw4Rm9RWFZhN1BqMzVfVG9rZW46Qzg2eWJkTDZEb0tEc1R4U3RxdGNmYzl0bmliXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NTkwZDA5YjczZjY4YWJiNzI5ZTZmNTdmYTEyMTJiNjZfbmZ1Q3N3cWRCYXppRTlSNXRwUDhnc1A3bmlUTnZUY1NfVG9rZW46UlhGWmJNZ0N2b25POHR4Nks0SmNZSkpJbjFHXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MTAxZjEyZmFiYjIwMDEzYTNjMWMxYWE5OWMxMGUxYWJfaGxlM2pZWEE4eTVVUVlZVE5iOWZBZVFGalhrSzRUbnFfVG9rZW46SzRKU2I2MEU1b05wbnZ4WmlaZ2NKVHpIbmpzXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=Y2JlNWNjMDU2NTAyYWI5NDJlZTkxN2U2NDcxYTE5ODZfbVRPRjB5UTFYbU1mejA1alFlTnNsR01oNkZTcTNET1pfVG9rZW46QUY2VGJ6bHM3b0hKRnF4YUJEeWNTOHd1bmFjXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MzE5NGJjNGFhNjg2NmU3Y2UxMDQ4NjgwY2E2MDc0NWFfSXRWNUJwZFhOV1Y4Mmp3MXM4SlpYMEI1YjZEdHV0aGxfVG9rZW46UXNBRWJPMnlsb3I5Y2F4SjJPNGM2NU1EbmhlXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YTE5ZGYxYzdiM2FjYzkxODJhYmRlNDkzYmNjZTU2NTZfVlNBTEFzeDFLUDZPR0tuY0h5U1dZZzlRY1lUcm1zUk5fVG9rZW46R2hsUGJOUjV0b3J0WjR4ZDF2RWN5QWtEbmRiXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NGMxYjBiZjA1YjZiM2Y3NGQ3Y2Y1YmYwYWU0NzUxYjZfak1WaEV3dERHa21YWnByV0lHcUVMQlBxRElMVlZuMjhfVG9rZW46R2pHWGJralNyb3NWUnd4V2hmUGNQeHhNbnpjXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OThkNTQzMmQzNTAwMDg3Yjc1OTNjMDFiNTIwNmI4ZDJfTkpNdng0SXZZOHZRYjNQaXZrMGlCRGRrZFFFcW05OTBfVG9rZW46SXEzbGI1NnMwbzZ2WlN4SVhKOWNqSE9HblFkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ZmZjOTY1YTQwNGI5OGEyY2YyMTlmNThmN2Q3YzM4NzhfT21YazdwdHdUTXYxVlZlUUVEUUNEVFhtekwwajk5Y2dfVG9rZW46RnI0NWJZU1BZb0tWYUV4SnY0c2NGdE1RbjdMXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OGRhNjliOTQyYTg4MmVjY2JjOWExZTEyNDRiODM5OTZfOXB0ano1UFNxZTZtbXNYWU9NRTJ6ZkE4dlU1em1tN2FfVG9rZW46UXVBRGJ4RkZwb2pBMkN4eHdvWWNQVVRKblllXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ZDkwYzA1NjdlNjYwNWY0NWFjZDY5MDc4MGM4NGRlZjJfYTRLeW9pVnNFbVlGY29jRUxobndTTVQza0xDZEU0NlRfVG9rZW46WE5DRWJRVlhzb0piNHJ4RnJDcGNOQXIybmxnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YWQzZWE4NjhiOWQ3YmMwMDAxZTI5MWE5YjJiYmZiYjlfZWdKQkRRZ1F1eVZqTnhxU1BydjFaWWUyU3dKcWRDWXFfVG9rZW46Rmpvb2J0UWxBb0thYnN4akk3VGNOczJYblpVXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NjU3NmY2OGQ3OTA0MGU3ZmNlYjRhMzIwNDk2Nzg2ZGFfVnd4NHlNcXZkaU01VnFiNW14OVRKS0p4UmdTT20yb29fVG9rZW46THNEQmJKQkdsb1JVa0x4VGlLMmNOQVBMbmZmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NjQ0YTkwNWYzMTZiYjU5OWUzZWQ0MGRiNzlhMDhmYTBfZkF6RlZQRTZoR1lMcWhnYVBqZVQ2WXQ2QmJmYmpGTXBfVG9rZW46QnpIWGJFd0hDbzJGdUF4eGVFUWNhVmxqbnRoXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YjhmNjI1N2RjMzFmYzViNmRjYmYwMjk0OTBkZDcyZjRfbzhDTXNwREU4dUVLTTM3Tk4wUHdQME94cVdUeGsxNnlfVG9rZW46VkxZaGIycXBob0hocFp4Yzc1VWNocXZsbnlnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OGNhNmU4ZjRkOTk2N2UyNjNhYzJjZmJjMzk1NjJhZTVfR05EbDNuRjJvdU5rUm51Y0p3N24yZnNGa01XZjJ6ZjRfVG9rZW46VUkwYWJtY3hLbzQ2NzB4QmZlU2NHM1M1blljXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NzJlMGJlYTllYmUxYzNhMjQ1M2Q5YWM4MDQ2NDE5ZDdfV2lScG9lbHhKVG51eGlqQXpFdjRnRUVZTlJydks2ZkhfVG9rZW46WDNEQmJubFBvb2lvWml4bXlWTGN5bVM3bkhkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=N2Y0OTc2NWJjNjcwMzkwYTNlYjNhNTllMzE4Yzc4NGRfT0pWYjlZdTJpd0FvN2RnMTBHTUFETVR5YXlIZ3FDWVFfVG9rZW46Q0lVZGJ4c1Job0hCWU14YUhOZmM2NUdrbjZnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="og:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NTJkM2UwZDY2NDU4MjY5OWI2YjRkNDQ2ZGIyOWQ0MjdfYmFwRWhET2luaUtHN3drcnhFd0tHREdLeE8xZUhTY0hfVG9rZW46UTlGemJRT1lJb05EMEt4SlVicGNPUlk0bkVkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+<meta property="article:published_time" content="2025-01-11T05:17:55.000Z">
+<meta property="article:modified_time" content="2025-09-07T07:49:53.195Z">
+<meta property="article:author" content="leek">
+<meta property="article:tag" content="转载">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MDUxY2E4NThhMDY5OGUyN2EyNmNmNmRlMmMzMmVhNjFfYjBtTWQ4b3gzZXduSHJUODhZNkhDME1hNnZUOG1oRTNfVG9rZW46TThKNGJYb3Y3bzJVbEN4Y0xmYWNBSUgzbjNkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA">
+
+<link rel="apple-touch-icon" href= "/apple-touch-icon.png">
+
+
+    <link rel="alternate" href="/atom.xml" title="leek 自留地" type="application/atom+xml">
+
+
+
+    <link rel="shortcut icon" href="pics/g.jpg">
+
+
+
+    <link href="//s2.pstatp.com/cdn/animate.css/3.5.1/animate.min.css" rel="stylesheet">
+
+
+
+    <link href="//s2.pstatp.com/cdn/fancybox/2.1.5/jquery.fancybox.min.css" rel="stylesheet">
+
+
+
+    <script src="//s2.pstatp.com/cdn/pace/1.0.2/pace.min.js"></script>
+    <link href="//s2.pstatp.com/cdn/pace/1.0.2/themes/blue/pace-theme-minimal.css" rel="stylesheet">
+
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+
+
+<link href="//s2.pstatp.com/cdn/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+
+
+<title>技术债务治理(转载) | leek 自留地</title>
+
+<script src="//s2.pstatp.com/cdn/jquery/2.2.4/jquery.min.js"></script>
+<script src="//s2.pstatp.com/cdn/clipboard.js/1.5.10/clipboard.min.js"></script>
+
+<script>
+    var yiliaConfig = {
+        fancybox: true,
+        animate: true,
+        isHome: false,
+        isPost: true,
+        isArchive: false,
+        isTag: false,
+        isCategory: false,
+        fancybox_js: "//s2.pstatp.com/cdn/fancybox/2.1.5/jquery.fancybox.min.js",
+        scrollreveal: "//s2.pstatp.com/cdn/scrollReveal.js/3.1.4/scrollreveal.min.js",
+        search: true
+    }
+</script>
+
+
+    <script> yiliaConfig.jquery_ui = [false]; </script>
+
+
+
+    <script> yiliaConfig.rootUrl = "\/";</script>
+
+
+
+
+
+
+<meta name="generator" content="Hexo 5.2.0"></head>
+<body>
+  <div id="container">
+    <div class="left-col">
+    <div class="overlay"></div>
+<div class="intrude-less">
+    <header id="header" class="inner">
+        <a href="/" class="profilepic">
+            <img src="https://pic.superbed.cn/item/5c9f2d213a213b04176522d4" class="animated zoomIn">
+        </a>
+        <hgroup>
+          <h1 class="header-author"><a href="/"></a></h1>
+        </hgroup>
+
+        
+
+        
+            <form id="search-form">
+            <input type="text" id="local-search-input" name="q" placeholder="search..." class="search form-control" autocomplete="off" autocorrect="off" searchonload="true" />
+            <i class="fa fa-times" onclick="resetSearch()"></i>
+            </form>
+            <div id="local-search-result"></div>
+            <p class='no-result'>No results found <i class='fa fa-spinner fa-pulse'></i></p>
+        
+
+
+        
+            <div id="switch-btn" class="switch-btn">
+                <div class="icon">
+                    <div class="icon-ctn">
+                        <div class="icon-wrap icon-house" data-idx="0">
+                            <div class="birdhouse"></div>
+                            <div class="birdhouse_holes"></div>
+                        </div>
+                        <div class="icon-wrap icon-ribbon hide" data-idx="1">
+                            <div class="ribbon"></div>
+                        </div>
+                        
+                        <div class="icon-wrap icon-link hide" data-idx="2">
+                            <div class="loopback_l"></div>
+                            <div class="loopback_r"></div>
+                        </div>
+                        
+                        
+                        <div class="icon-wrap icon-me hide" data-idx="3">
+                            <div class="user"></div>
+                            <div class="shoulder"></div>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+                <div class="tips-box hide">
+                    <div class="tips-arrow"></div>
+                    <ul class="tips-inner">
+                        <li>菜单</li>
+                        <li>标签</li>
+                        
+                        <li>友情链接</li>
+                        
+                        
+                        <li>关于我</li>
+                        
+                    </ul>
+                </div>
+            </div>
+        
+
+        <div id="switch-area" class="switch-area">
+            <div class="switch-wrap">
+                <section class="switch-part switch-part1">
+                    <nav class="header-menu">
+                        <ul>
+                        
+                            <li><a href="/">主页</a></li>
+                        
+                            <li><a href="/archives/">所有文章</a></li>
+                        
+                            <li><a href="/tags/">标签云</a></li>
+                        
+                            <li><a href="/about/">关于我</a></li>
+                        
+                        </ul>
+                    </nav>
+                    <nav class="header-nav">
+                        <ul class="social">
+                            
+                                <a class="fa Email" href="mailto:s@yandex.com" title="Email"></a>
+                            
+                                <a class="fa GitHub" target="_blank" rel="noopener" href="https://github.com/bigleek" title="GitHub"></a>
+                            
+                                <a class="fa RSS" href="/atom.xml" title="RSS"></a>
+                            
+                                <a class="fa Google" target="_blank" rel="noopener" href="https://plus.google.com/bigleekcode" title="Google"></a>
+                            
+                        </ul>
+                    </nav>
+                </section>
+                
+                
+                <section class="switch-part switch-part2">
+                    <div class="widget tagcloud" id="js-tagcloud">
+                        <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/Java/" rel="tag">Java</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Yelee/" rel="tag">Yelee</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Yilia/" rel="tag">Yilia</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/activiti/" rel="tag">activiti</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/alist/" rel="tag">alist</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/axios/" rel="tag">axios</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/binary/" rel="tag">binary</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ceph/" rel="tag">ceph</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/clickhouse/" rel="tag">clickhouse</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/cloud/" rel="tag">cloud</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/container/" rel="tag">container</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/deepin/" rel="tag">deepin</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/docker/" rel="tag">docker</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/elasticsearch/" rel="tag">elasticsearch</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/elasticsraech/" rel="tag">elasticsraech</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/es6/" rel="tag">es6</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/flyio/" rel="tag">flyio</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/gdal/" rel="tag">gdal</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/git/" rel="tag">git</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/github/" rel="tag">github</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/gitlab/" rel="tag">gitlab</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/gnome/" rel="tag">gnome</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/hexo/" rel="tag">hexo</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/hexo%E4%B8%BB%E9%A2%98/" rel="tag">hexo主题</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/intellj/" rel="tag">intellj</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/java/" rel="tag">java</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/jdk/" rel="tag">jdk</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/jenkins/" rel="tag">jenkins</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/k8s/" rel="tag">k8s</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/kibana/" rel="tag">kibana</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/kubernetes/" rel="tag">kubernetes</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/kuboard/" rel="tag">kuboard</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/linux/" rel="tag">linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/mail/" rel="tag">mail</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/maven/" rel="tag">maven</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/nas/" rel="tag">nas</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/nginx/" rel="tag">nginx</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/no-ad/" rel="tag">no_ad</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/npm/" rel="tag">npm</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/onedrive/" rel="tag">onedrive</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/orientDb/" rel="tag">orientDb</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/php/" rel="tag">php</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/post/" rel="tag">post</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/postgres/" rel="tag">postgres</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/put/" rel="tag">put</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/repost/" rel="tag">repost</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/spotify/" rel="tag">spotify</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/spring/" rel="tag">spring</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/springboot/" rel="tag">springboot</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/springcloud/" rel="tag">springcloud</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/sublime/" rel="tag">sublime</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/thunderbolt/" rel="tag">thunderbolt</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ubuntu/" rel="tag">ubuntu</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vmware/" rel="tag">vmware</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vpn/" rel="tag">vpn</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vscode/" rel="tag">vscode</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vue/" rel="tag">vue</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vue-cli/" rel="tag">vue-cli</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/webdav/" rel="tag">webdav</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/windows/" rel="tag">windows</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/wine/" rel="tag">wine</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/yandex/" rel="tag">yandex</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/zsh/" rel="tag">zsh</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%BA%91%E6%92%AD/" rel="tag">云播</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F/" rel="tag">内网穿透</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%8A%A0%E9%80%9F/" rel="tag">加速</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%9D%9A%E6%9E%9C%E4%BA%91/" rel="tag">坚果云</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%9F%9F%E5%90%8D/" rel="tag">域名</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%A4%A9%E7%BF%BC%E4%BA%91/" rel="tag">天翼云</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BC%80%E5%8F%91/" rel="tag">开发</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%8E%A8%E8%8D%90/" rel="tag">推荐</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%90%9C%E7%8B%97%E8%BE%93%E5%85%A5%E6%B3%95/" rel="tag">搜狗输入法</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%90%AC%E5%AE%B6/" rel="tag">搬家</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%A0%91%E8%8E%93%E6%B4%BE/" rel="tag">树莓派</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/" rel="tag">知识管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%BD%91%E7%AB%99/" rel="tag">网站</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%85%BE%E8%AE%AF%E4%BA%91/" rel="tag">腾讯云</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%A7%86%E9%A2%91%E6%B5%81/" rel="tag">视频流</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%B5%84%E6%BA%90/" rel="tag">资源</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%BD%AC%E8%BD%BD/" rel="tag">转载</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%BD%AF%E4%BB%B6/" rel="tag">软件</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%BD%AF%E4%BB%B6%E9%85%8D%E7%BD%AE/" rel="tag">软件配置</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E9%82%AE%E4%BB%B6%E6%9C%8D%E5%8A%A1/" rel="tag">邮件服务</a></li></ul>
+                    </div>
+                </section>
+                
+                
+                
+                <section class="switch-part switch-part3">
+                    <div id="js-friends">
+                    
+                      <a class="main-nav-link switch-friends-link" href="https://imlike.cc/page.html">镜像网站导航</a>
+                    
+                      <a class="main-nav-link switch-friends-link" target="_blank" rel="noopener" href="https://imcyc.cn/">Morty</a>
+                    
+                    </div>
+                </section>
+                
+
+                
+                
+                <section class="switch-part switch-part4">
+                
+                    <div id="js-aboutme">平时零散的知识</div>
+                </section>
+                
+            </div>
+        </div>
+    </header>                
+</div>
+    </div>
+    <div class="mid-col">
+      <nav id="mobile-nav">
+      <div class="overlay">
+          <div class="slider-trigger"></div>
+          <h1 class="header-author js-mobile-header hide"><a href="/" title="回到主页"></a></h1>
+      </div>
+    <div class="intrude-less">
+        <header id="header" class="inner">
+            <a href="/" class="profilepic">
+                <img src="https://pic.superbed.cn/item/5c9f2d213a213b04176522d4" class="animated zoomIn">
+            </a>
+            <hgroup>
+              <h1 class="header-author"><a href="/" title="回到主页"></a></h1>
+            </hgroup>
+            
+            <nav class="header-menu">
+                <ul>
+                
+                    <li><a href="/">主页</a></li>
+                
+                    <li><a href="/archives/">所有文章</a></li>
+                
+                    <li><a href="/tags/">标签云</a></li>
+                
+                    <li><a href="/about/">关于我</a></li>
+                
+                <div class="clearfix"></div>
+                </ul>
+            </nav>
+            <nav class="header-nav">
+                        <ul class="social">
+                            
+                                <a class="fa Email" target="_blank" href="mailto:s@yandex.com" title="Email"></a>
+                            
+                                <a class="fa GitHub" target="_blank" href="https://github.com/bigleek" title="GitHub"></a>
+                            
+                                <a class="fa RSS" target="_blank" href="/atom.xml" title="RSS"></a>
+                            
+                                <a class="fa Google" target="_blank" href="https://plus.google.com/bigleekcode" title="Google"></a>
+                            
+                        </ul>
+            </nav>
+        </header>                
+    </div>
+    <link class="menu-list" tags="标签" friends="友情链接" about="关于我"/>
+</nav>
+      <div class="body-wrap"><article id="post-技术债务治理" class="article article-type-post" itemscope itemprop="blogPost">
+  
+    <div class="article-meta">
+      <a href="/25cadf25.html" class="article-date">
+      <time datetime="2025-01-11T05:17:55.000Z" itemprop="datePublished">2025-01-11</time>
+</a>
+
+
+    </div>
+  
+  <div class="article-inner">
+    
+      <input type="hidden" class="isFancy" />
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="article-title" itemprop="name">
+      技术债务治理(转载)
+    </h1>
+  
+
+      </header>
+      
+      <div class="article-info article-info-post">
+        
+
+        <!-- 
+    <div class="article-tag tagcloud">
+        <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BD%AC%E8%BD%BD/" rel="tag">转载</a></li></ul>
+    </div>
+ -->
+
+
+        <div class="clearfix"></div>
+      </div>
+      
+    
+        <div class="article-entry" itemprop="articleBody">
+          
+                  
+    <div id="toc" class="toc-article">
+        <strong class="toc-title">文章目录</strong>
+        
+            
+        
+    </div>
+    <style>
+        .left-col .switch-btn,
+        .left-col .switch-area {
+            display: none;
+        }
+        .toc-level-3 i,
+        .toc-level-3 ol {
+            display: none !important;
+        }
+    </style>
+
+    <input type="button" id="tocButton" value="隐藏目录"  title="点击按钮隐藏或者显示文章目录">
+
+    <script>
+        yiliaConfig.toc = ["隐藏目录", "显示目录", !!"false"];
+    </script>
+
+                  <p>转载: <a target="_blank" rel="noopener" href="https://jbfhxmeaps.feishu.cn/docx/M8qXdYOYJoMaJbx9VK7c9dIknig">‌⁢⁤‍⁢⁢⁤⁤⁡‬⁣‍‬‌⁢﻿‍⁣⁤‬‬‍⁤⁢⁤‬⁤⁡⁢‍‬⁣‬⁢‬‍﻿‍⁢⁤<a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/l3uj5r2zWuPoJRT0fqWOrA">聊一下，技术债务治理</a></a></p>
+<p>在现代软件开发中，技术债务（Technical Debt）已成为一个不可忽视的重要概念。它指的是在软件开发过程中，为了追求短期目标而做出的妥协，导致未来需要付出额外成本来修复这些妥协所带来的问题。技术债务的管理不仅影响项目的质量和可维护性，还直接关系到团队的工作效率和公司的长期发展。</p>
+<p><strong>什么是技术债务？</strong></p>
+<p>技术债务的定义可以追溯到Ward Cunningham，他将其比喻为“借款”，即在软件开发中选择了一个较为简单的解决方案，而非最佳实践。这种选择虽然在短期内能加快开发进度，但却可能在未来导致更高的维护成本和更复杂的技术问题。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MDUxY2E4NThhMDY5OGUyN2EyNmNmNmRlMmMzMmVhNjFfYjBtTWQ4b3gzZXduSHJUODhZNkhDME1hNnZUOG1oRTNfVG9rZW46TThKNGJYb3Y3bzJVbEN4Y0xmYWNBSUgzbjNkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>为了提升需求开发速度，我们有时会在应当采纳最佳方案时作出妥协，转而选择那些短期内能迅速推进项目进程的方案。然而，这种做法往往会导致未来的错误问题增多，并给自己带来额外的开发负担。这种技术层面的抉择，犹如背负了一笔债务。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YjNiZGRkYjc1OWM0YTYwMjI1ZjczMmRhYzJmZmZiNjBfaTZHYmhraU5MYUhzdFk1S29tUU5JN21DUWVaRUlOSDVfVG9rZW46UmdOOGJjUlJEbzVBekR4dnNjcmNNa0d4bjRiXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>技术债务的分类</strong></p>
+<p>同样，技术债务也有其层次之分，通常根据其影响程度和解决的紧迫性，我们可以将其划分为四个象限，即技术债务的四象限模型。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NmYzN2VlZjJjODIyYTgyMzk1Y2Q2ZjU1NmZlMzhjZThfQ1RkVjdOb1dZWHF3blZuR21SdEc4ZzVBeTlpN3lCZlNfVG9rZW46UGYyT2JUdVhYb3dPa254WHp3TmNTWTRlbnBmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>技术债务可以根据不同的标准进行分类：</p>
+<p><strong>有意和无意两种：</strong></p>
+<ul>
+<li><strong>有意技术债务</strong> ：团队明确意识到当前的解决方案并非最佳选择，且计划在未来进行改进。</li>
+<li><strong>无意技术债务</strong> ：团队在缺乏足够信息或经验的情况下做出的选择，往往潜伏较久，难以察觉。</li>
+</ul>
+<p><strong>鲁莽型和谨慎型：</strong></p>
+<ul>
+<li><strong>鲁莽技术债务</strong> ：由于缺乏规划和规范而产生的债务，通常会导致严重的后果。</li>
+<li><strong>谨慎技术债务</strong> ：在项目进度中做出的合理妥协，虽然存在风险，但在可控范围内。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YjE4NTQ3M2E3ZDBhMmYwODI4YTRhZjQzMGYwMjM5MDVfNjZvWnlTY0ZGck5xcU82ZWRONVBLZWRudWR3UnZURDBfVG9rZW46Qk5HRGI2ZTNGb3NrcHF4dnZ3QWNidlh6bmxnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>技术债务全景图</strong></p>
+<p>根据卡内基-梅龙大学软件工程研究所（SEI）的Robert Nord在《The Future of Managing Technical Debt》中提出的“技术债务全景图”，技术债务可以从多个维度进行分析：</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NDk3ZGU1OWM5YzIwOTk1MmU2OTQ2NjI2MTRmM2NkZjRfWmltUG5NcmZ1SGU1WmhTMFE1WnRSeEFmTEdnT2FaN2pfVG9rZW46SGFOUmJVTUk3b1ZQaVh4cXFkVWNYdTlibkxkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>这张全景图清晰地展现了技术债务的多个层面，包括那些通常与架构相关联的债务、因环境变化而产生的技术差距型债务，以及主要由内部代码质量低下引起的小粒度技术债务。</p>
+<p>此外，通过这张图，我们还可以洞察到两个重要的方向。</p>
+<p><strong>可演进性</strong></p>
+<p>本质上，架构的元特征描述的是软件架构在演进过程中趋于目标的能力。这种演进目标并不仅限于支撑功能快速迭代的灵活性，同样可以涵盖其他重要的架构属性，如高可用性和可扩展性。</p>
+<p><strong>可维护性</strong></p>
+<p>狭义上的代码问题主要涉及代码的易理解性、问题的易修复性，以及在现有基础上的易扩展性。这些因素共同影响着代码的质量和可维护性。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MjBmYmUwYWRkNmI2MzMwN2EwNmE3ZmNlNDk2YjdkODVfWlp0WUNkcE5NNE43YTJaOFZjTUtsWHJUSENXV0dvYm9fVG9rZW46SzJYR2J6VVd5b0t2aWd4d2xCemNWV3FobjBmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>背景</strong></p>
+<p>当技术债务已经严重影响了公司的运作、工作的效率时，才会着手去处理这些方面的问题，可要付出的代价就太大了。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NzdiYTI1ZmNmOTcxNmQ0NGNmYjg0YjI0ODlhYzViNGRfdnI5TjdRaDFXMUVEZXJvNWthWHJJMWNObmpYMmVrZlhfVG9rZW46WHdVc2JlVVFnb2xFbFJ4cVNldWNFNzh0bmdiXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>随着滴滴国际化业务的快速发展，技术栈的多样化使得技术债务的管理变得愈发复杂。当前，研发所需的语言已不仅局限于平台原生语言，跨平台技术（如Flutter及其Dart语言）逐渐成为主流。这一转变带来了新的技术债务挑战，尤其是在代码质量和架构设计方面。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OWMyODg1NDU3YzBkYmZlMmI4MTVmMTU3ZDI4OTQwZGNfaHduS2pPbnV5UVQ1OFhpTDVjN0VpM0FxcWRhemNPMklfVG9rZW46WmZpS2I2aGoyb2Q1MW54ZWpoSmNlOVZtbnpjXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>演绎过程</strong></p>
+<p>在项目的初期阶段，我们面临着快速上线和快速迭代的压力，因此问题的积累是不可避免的。然而，随着我们的不断发展，我们意识到如果继续这种状态，将会对项目的质量和成本带来双重风险。同时，随着业务逐渐融入Flutter跨平台能力，我们在学习和研发Flutter的过程中，也遇到了诸多挑战。特别是随着Flutter SDK的不断升级，我们在这个过程中也积累了大量的技术债务，例如空安全适配问题。目前，我们的SDK版本支持2.12.0，这是一个允许空安全和非空安全混合的版本，因此存在很大的隐患。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ODBjNTA5YzU1MmVhMTU5M2YxNDRhNjU1NzlkNWQ0YzVfdUF1T1prWm9iTTdXNzBEb05WOVc3ZEhwUXdpN0czR0VfVG9rZW46TUQ4UGJUdjAwb0dMZkR4cTB6bGNzM1ptbmNGXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>影响分析</strong></p>
+<p><strong>对开发的影响</strong></p>
+<p>也许某一天我们接收了一个陌生的模块，也许是自己曾经的代码，发现如同屎山一样，如下图，自己都看不懂了，为了应付快速迭代的需求，只能不停的往这上面堆，这个屎山也会愈发庞大和混乱，如果这样继续下去，知道某一天因为一个小小的Bug，你需要花半天的时间来排查问题出在哪里，最后当你觉得问题终于改好了的时候，却不料碰了不该碰的地方，结果就是 <strong>fixing 1 bug will create 10 new bugs</strong> ，甚至程序的崩溃。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ZTc5YTg4YzQ3ZjNkMzU1ODljNWRjYWJmMWRiZDJmNDBfeFVWZGRhMXZNRDBNTU5sbHJ4TVlaVGx1WDhRc0l4WTlfVG9rZW46Sm9JeWJJcmRqb29Cd2l4STliUWNvbUZJbk9RXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>（图片由AI生成）</p>
+<p>我们需要正确面对、积极面对这个事情，它不是没有技术含量，他能给我们带来更多的技术和业务上的挑战。</p>
+<p><strong>对效率的影响</strong></p>
+<p>技术债务的治理本质上是提升效率的过程。</p>
+<p>治理不当将导致开发周期延长、资源浪费和团队士气下降。 <strong>因此，及时识别和解决技术债务是确保项目成功的关键。</strong></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=Mjg3NjYwYWQzOTc2ODBiYTQ0ZjczMDk4NTNjYTVlOTlfZERYa3NvbVJBOFRaMjZ4Qkd0dERTZGt4RldjUko5UVFfVG9rZW46RXpMMmJRaXBJb2dPMVJ4QVhrZ2NWUHVNbmdkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YWEwM2EwZDZlZWVjYzk0Y2VhOGQ0OTNhMWFiMzE2ZDVfVDVpZmMwbFZhaTdWTVkwcUFrTmV0ZktjTnBiTG9ydk1fVG9rZW46VFY4d2JGemF5b21XbGt4cGVQR2NzVGRUbk1nXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>现状梳理</strong></p>
+<p>业务发展至今，通过整理存量问题和结合监控报警沉淀的问题，可以看出目前工程存在的问题方向。 （非最全）</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NTRjZDlkZTJkMWJhZjk3MDdjNmIwZjQ1M2MyNzEyNTFfMEFUZUw5QUpGb2xsUkx5SzVRZXFJYUtFbERUajhUNlBfVG9rZW46VWtUSGJ1WXBOb0hLZ1l4dU5uWmMwNjhobmNmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>代码复杂</strong></p>
+<p>在快速迭代过程中，往往忽视了良好的代码组织与模块化设计，导致组件间出现高度耦合的现象。此外， 类 文件行数过长也是一个需要关注的问题。这些问题可能会影响代码的可读性和可维护性，进而降低开发效率。因此，我们需要重视代码结构的优化和模块化设计，以降低组件间的耦合度，并合理控制 类 文件行数，从而提高代码质量。</p>
+<p><strong>架构混乱</strong></p>
+<ul>
+<li>业务架构在从初期到后期的迭代过程中，经历了逐步分化和尝试等阶段，尚未形成统一的结构走势。</li>
+<li>目前存在新旧架构混合使用的情况。</li>
+</ul>
+<p><strong>代码风 格</strong></p>
+<p>在Flutter跨平台代码中，代码结构和规范风格的不统一是一个常见问题。这主要是由于不同IDE的使用，很容易引发代码风格上的冲突，进而带来潜在的风险。为了提高代码的可读性和可维护性，降低风险，我们需要确保在整个代码库中保持一致的代码结构和规范风格。</p>
+<p><strong>基建混乱</strong></p>
+<p>在业务组件基建和服务基建方面，由于缺乏统一的最佳实践范式，导致使用层的代码出现混乱。这一问题亟待解决，以确保代码的整洁性和可维护性。</p>
+<p><strong>工程效率</strong></p>
+<p>管理缺乏统一性，功能分散，导致功能可用性低下。</p>
+<p><strong>性能债务</strong></p>
+<ul>
+<li>解决由持续SDK升级触发的报警问题</li>
+<li>优化内存管理</li>
+<li>清理未使用的资源和已下架的代码</li>
+<li>实施lint代码质量检查与治理</li>
+<li>进行空安全适配（针对Flutter框架）</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OGQ1NjZmZDMzYTFlM2EzN2ZjZTk3Y2ZhMTJhYWY5ZjVfNjhJTHdKMVRXTk8xT3lqUmNON0toUUZ3eVlTV0R2QVVfVG9rZW46U2U5OWJPaHEzb0U1dmh4MHVJZmNFUGxobm1GXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>目标</strong></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OTE0NjEwMDVjNDBjMzYwNTliZmMzM2QyMTgzNmNjNTlfM24zYzBDVHdkSGVYOTdUcENOSmt1ZDVBT0lzN0dlYTFfVG9rZW46WjJFOGJ2RThvb0ZMSmp4VjgxMWNMSWpjbmpoXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>产物目标</strong></p>
+<p><strong>一套简易可视化运营平台</strong></p>
+<ul>
+<li>结合Lean平台，对Lean平台录入信息，通过脚本产出自定义报告。</li>
+<li>增加巡检能力，周频次跟进问题状态。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MzAxMmI4OTJjNzE1MDE1MzJmYzEyYjBjMWQ1OGNjYWVfMm1XOXZXYmZMbVhJRXl4VnU5VDk4cFNUOFlJdWNjWGJfVG9rZW46SFdQRGJKczF0b3l0NW14UnpEVWMxYTVmbmxlXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>稳定性目标</strong></p>
+<p><strong>沉淀问题，整合债务</strong></p>
+<p>通过深入剖析问题和细致整合债务，将技术债务治理提升为确保系统稳定性的关键环节。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YmQ3OGY2MGMwM2Q5ZDcwYzM4YjA4YzkyZDc5ODkzNDVfM1NPOWt2Smh4ajBkcTNCSFlNSFVKRlVkUHZIWkE3SFJfVG9rZW46R0ZrUGJiODlTbzNlcXZ4WFdqNGNaRVBkblZoXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>质量目标</strong></p>
+<p><strong>提高代码质量</strong></p>
+<ul>
+<li>提高代码质量，确保代码符合Lint标准。</li>
+<li>完成Flutter的空安全适配 。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NjE5MzM0MTU3ODdkZjQ4OWUyZDVlZjcwMmYzOWJlODNfZ25JNFI2clFtS0dScmRpbzJydENzSTlzNnVDaEpudXJfVG9rZW46SDlPMmJuVmN0b1FZUTJ4dzQ1QmNzeklUbjlmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>面对挑战</strong></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MjE1N2NhMzRjNTc4MTUwOTAyN2E5NTNiODk1NjU2NTlfeDdOajFQSk5XY3gzUm54c2FxYWw4Rm9RWFZhN1BqMzVfVG9rZW46Qzg2eWJkTDZEb0tEc1R4U3RxdGNmYzl0bmliXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>业务挑战</strong></p>
+<ul>
+<li>稳定性的设计需要针对老业务流程进行二次梳理，如何保证线上稳定性是关键。</li>
+<li>在需求中不断植入Fix的问题，确保技术债务的及时解决。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NTkwZDA5YjczZjY4YWJiNzI5ZTZmNTdmYTEyMTJiNjZfbmZ1Q3N3cWRCYXppRTlSNXRwUDhnc1A3bmlUTnZUY1NfVG9rZW46UlhGWmJNZ0N2b25POHR4Nks0SmNZSkpJbjFHXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>技术挑战</strong></p>
+<ul>
+<li>优化思路和设计需要更全面的考虑。</li>
+<li>如何通过架构设计更完美地落地修改和重构。</li>
+<li>对技术的深入理解是实现更好方案的基础。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MTAxZjEyZmFiYjIwMDEzYTNjMWMxYWE5OWMxMGUxYWJfaGxlM2pZWEE4eTVVUVlZVE5iOWZBZVFGalhrSzRUbnFfVG9rZW46SzRKU2I2MEU1b05wbnZ4WmlaZ2NKVHpIbmpzXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>治理方案</strong></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=Y2JlNWNjMDU2NTAyYWI5NDJlZTkxN2U2NDcxYTE5ODZfbVRPRjB5UTFYbU1mejA1alFlTnNsR01oNkZTcTNET1pfVG9rZW46QUY2VGJ6bHM3b0hKRnF4YUJEeWNTOHd1bmFjXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>债务整体架构</strong></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MzE5NGJjNGFhNjg2NmU3Y2UxMDQ4NjgwY2E2MDc0NWFfSXRWNUJwZFhOV1Y4Mmp3MXM4SlpYMEI1YjZEdHV0aGxfVG9rZW46UXNBRWJPMnlsb3I5Y2F4SjJPNGM2NU1EbmhlXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>方向：</strong> 通过对当前问题的归纳，合理划分技术债务的治理方向</p>
+<ul>
+<li><strong>业务架构</strong> ：主要以业务代码实现为主，最佳范式等；</li>
+<li><strong>基建</strong> ：对接底层基建能力，使用上不合理不舒服的点。</li>
+<li><strong>代码</strong> ：实施代码规范、Lint治理和代码格式化。</li>
+<li><strong>效能</strong> ：所有辅助程序运行的脚本能力。</li>
+</ul>
+<p><strong>治理运营</strong> ：一套可持续运行的方案</p>
+<p>任何人不管问题的大小，都可以畅快的提出问题（不是谁提出谁修改，你只管提），把痛点问题进行描述，通过Lean平台记录，并会有专门的人（提出人）标记方向（分类），负责的同学或者感兴趣的同学都可以进行认领，并做出合理的方案和同步进度。</p>
+<p><strong>沉淀：</strong></p>
+<p>通过这些点沉淀能力，不断的下沉能力，解耦业务。</p>
+<p><strong>建设：</strong></p>
+<ul>
+<li><strong>非开源</strong> ：可以按照产物进行成果分享。</li>
+<li><strong>开源</strong> ：是最好的状态，开源我们一些厉害的能力，无论是什么方向的结果。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YTE5ZGYxYzdiM2FjYzkxODJhYmRlNDkzYmNjZTU2NTZfVlNBTEFzeDFLUDZPR0tuY0h5U1dZZzlRY1lUcm1zUk5fVG9rZW46R2hsUGJOUjV0b3J0WjR4ZDF2RWN5QWtEbmRiXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>债务治理机制</strong></p>
+<p>为了解决这些问题，我们决定采取一系列措施来优化我们的项目和技术栈，并最终沉淀出一套我们可执行可长期运营的方案。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NGMxYjBiZjA1YjZiM2Y3NGQ3Y2Y1YmYwYWU0NzUxYjZfak1WaEV3dERHa21YWnByV0lHcUVMQlBxRElMVlZuMjhfVG9rZW46R2pHWGJralNyb3NWUnd4V2hmUGNQeHhNbnpjXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>识别</strong></p>
+<ul>
+<li>技术的持续改进离不开团队中每个人的努力，因此需要每个成员都积极参与。在日常交付中，团队成员应该持续识别和记录需要改进的问题并将其放入Lean平台中，以便在技术改进会议中与团队同步。</li>
+<li>此外，团队还可以定期组织头脑风暴，以收集技术痛点和改进建议。</li>
+</ul>
+<p><strong>可视化平台</strong></p>
+<p>通过一个共享平台，我们可以高效地录入和展示信息，从而更清晰地一览所有问题的分布情况和各类问题的占比。这样的设计不仅提升了工作效率，还使得数据分析更加直观、便捷。</p>
+<p><strong>优先级</strong></p>
+<p>我们时常会遇到的问题是，需要改进的地方太多，尤其是对于遗留系统。怎么办？先排优先级。我们可以基于价值/成本矩阵来评估改进任务的价值和成本。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OThkNTQzMmQzNTAwMDg3Yjc1OTNjMDFiNTIwNmI4ZDJfTkpNdng0SXZZOHZRYjNQaXZrMGlCRGRrZFFFcW05OTBfVG9rZW46SXEzbGI1NnMwbzZ2WlN4SVhKOWNqSE9HblFkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>基于矩阵</strong> ：</p>
+<ul>
+<li>优先解决 <strong>高价值+低成本</strong> 的技术债。</li>
+<li>尝试将 <strong>高价值+高成本</strong> 的技术债拆分为 <strong>高价值+低成本</strong> 的技术债，“尽早、频繁、小批”地进行PDCA（Plan/Do/Check/Adjust）的迭代解决。</li>
+<li>在没有 <strong>高价值+高/低成本</strong> 的技术债时，再来考虑 <strong>低价值+低成本</strong> 的技术债。</li>
+<li>最后如果只剩下 <strong>低价值+高成本</strong> 的技术债，还是先拆分，再解决，或可考虑 <strong>直接移除</strong> 。</li>
+</ul>
+<p><strong>执行</strong></p>
+<p><strong>债务问题，是无法集中清理的，每个人每天都有自己的业务需求，所以我个人认为可以存在两个进度方式：</strong></p>
+<ul>
+<li>在版本跌在中，引入20%的工作量进行技术任务的改进。</li>
+<li>在技术架构升级或者重构等方案中，评估债务任务的清理。</li>
+</ul>
+<p><strong>总结&amp;公式</strong></p>
+<ul>
+<li>每周固定时间进行报告产出。</li>
+<li>存在这个能力，就能更好的整体观测治理的大盘，有助于促进治理的节奏，不会石沉大海。</li>
+<li>让债务问题成为一个话题榜，成为一个论坛贴。从枯燥变成一种可持续输出知识点的平台。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ZmZjOTY1YTQwNGI5OGEyY2YyMTlmNThmN2Q3YzM4NzhfT21YazdwdHdUTXYxVlZlUUVEUUNEVFhtekwwajk5Y2dfVG9rZW46RnI0NWJZU1BZb0tWYUV4SnY0c2NGdE1RbjdMXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>（热门标签贴）</p>
+<p>我认为在技术债务管理中，这一步是很重要的，我们需要分享解决的思路和成果，它是具有价值的，分享的过程是信息同步也是团队认知的对齐。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OGRhNjliOTQyYTg4MmVjY2JjOWExZTEyNDRiODM5OTZfOXB0ano1UFNxZTZtbXNYWU9NRTJ6ZkE4dlU1em1tN2FfVG9rZW46UXVBRGJ4RkZwb2pBMkN4eHdvWWNQVVRKblllXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>(自定义报告生成平台)</p>
+<p><strong>总结</strong></p>
+<p>通过这套精心设计的治理机制，我们能够高效地对问题进行细致分类，并实现有条不紊的治理。结合先进的可视化平台Lean+报告产出平台，我们可以实时追踪问题的处理进度。这一机制不仅帮助我们成功解决了问题，还促进了宝贵知识的积累和共享，形成了丰富的知识库。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ZDkwYzA1NjdlNjYwNWY0NWFjZDY5MDc4MGM4NGRlZjJfYTRLeW9pVnNFbVlGY29jRUxobndTTVQza0xDZEU0NlRfVG9rZW46WE5DRWJRVlhzb0piNHJ4RnJDcGNOQXIybmxnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>稳定性方向沉淀</strong></p>
+<p>公司层面一直在推进稳定性，通过事前、事中、事后三个阶段进行预防、监控、复盘总结，形成一个闭环流程。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YWQzZWE4NjhiOWQ3YmMwMDAxZTI5MWE5YjJiYmZiYjlfZWdKQkRRZ1F1eVZqTnhxU1BydjFaWWUyU3dKcWRDWXFfVG9rZW46Rmpvb2J0UWxBb0thYnN4akk3VGNOczJYblpVXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>在技术债务治理方面，我认为它扮演着事前过滤器的重要角色。通过运用技术债务治理的手段，我们可以有效地识别并处理许多潜在隐患，从而为系统的稳定性奠定坚实基础。</p>
+<p>在整体稳定性的三个阶段中，事中和事后阶段能够持续揭露技术债务问题的多维面貌，并对其进行系统归纳与整理。这些宝贵的经验教训随后被转化为事前阶段的预防性过滤网，从而助力我们更加精准地预防和应对未来潜在的问题挑战。</p>
+<p><strong>总结</strong></p>
+<p>在事中、事后阶段，我们要能够及时发现并沉淀归纳债务问题，确保问题留痕、总结到位，并达成共识，以便更出色地完成事前规划的任务。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NjU3NmY2OGQ3OTA0MGU3ZmNlYjRhMzIwNDk2Nzg2ZGFfVnd4NHlNcXZkaU01VnFiNW14OVRKS0p4UmdTT20yb29fVG9rZW46THNEQmJKQkdsb1JVa0x4VGlLMmNOQVBMbmZmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>代码质量治理</strong></p>
+<p><strong>lint治理</strong></p>
+<p>从此时此刻起：债务问题不再新增，趋势线逐步下降；</p>
+<p>严格执行代码规范、CR机制、Dlinter统一规范，提交高质量代码。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NjQ0YTkwNWYzMTZiYjU5OWUzZWQ0MGRiNzlhMDhmYTBfZkF6RlZQRTZoR1lMcWhnYVBqZVQ2WXQ2QmJmYmpGTXBfVG9rZW46QnpIWGJFd0hDbzJGdUF4eGVFUWNhVmxqbnRoXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>工程配置规则、远程代码配置规则开启，自动reject。（Flutter 配置为主）</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YjhmNjI1N2RjMzFmYzViNmRjYmYwMjk0OTBkZDcyZjRfbzhDTXNwREU4dUVLTTM3Tk4wUHdQME94cVdUeGsxNnlfVG9rZW46VkxZaGIycXBob0hocFp4Yzc1VWNocXZsbnlnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>空安全适配（Flutter）</strong></p>
+<p>我们强烈建议你按顺序迁移代码，先迁移依赖关系中的处于最末端的依赖。例如，如果 C 依赖了 B，B 依赖了 A，那么应该按照 A -&gt; B -&gt; C 的顺序进行迁移。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OGNhNmU4ZjRkOTk2N2UyNjNhYzJjZmJjMzk1NjJhZTVfR05EbDNuRjJvdU5rUm51Y0p3N24yZnNGa01XZjJ6ZjRfVG9rZW46VUkwYWJtY3hLbzQ2NzB4QmZlU2NHM1M1blljXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>迁移时序层</p>
+<p>从底层服务类出发，逐层向上适配。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NzJlMGJlYTllYmUxYzNhMjQ1M2Q5YWM4MDQ2NDE5ZDdfV2lScG9lbHhKVG51eGlqQXpFdjRnRUVZTlJydks2ZkhfVG9rZW46WDNEQmJubFBvb2lvWml4bXlWTGN5bVM3bkhkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=N2Y0OTc2NWJjNjcwMzkwYTNlYjNhNTllMzE4Yzc4NGRfT0pWYjlZdTJpd0FvN2RnMTBHTUFETVR5YXlIZ3FDWVFfVG9rZW46Q0lVZGJ4c1Job0hCWU14YUhOZmM2NUdrbjZnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>总结</strong></p>
+<p>技术债务是项目进程中难以避免的现象，然而，如何将其控制在可管理范围内，却是我们必须深思的问题。要想有效预防和化解技术债务，离不开优秀开发人员的贡献，而团队的协同合作更是至关重要。借助这套精心设计的治理机制，我们能够对各类问题进行科学分类和有序治理。同时，结合高效的可视化平台，我们可以实时追踪问题进展，不仅及时解决现有问题，还能在此过程中积累并提炼出大量宝贵的共享知识资源。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NTJkM2UwZDY2NDU4MjY5OWI2YjRkNDQ2ZGIyOWQ0MjdfYmFwRWhET2luaUtHN3drcnhFd0tHREdLeE8xZUhTY0hfVG9rZW46UTlGemJRT1lJb05EMEt4SlVicGNPUlk0bkVkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>结论</strong></p>
+<p>技术债务在现代软件开发中屡见不鲜，然而，借助高效的治理策略与团队的协同合作，我们完全有能力将其潜在影响压缩至最小。不懈的学习与持续的改进乃是项目取得成功的基石，唯有如此，我们方能在日新月异的技术浪潮中稳立潮头，保持强劲的竞争力。</p>
+<p>技术债务是一个普遍存在的问题，它不受平台或编程语言的限制。我们应该共同努力，不断学习和提升自己，以应对这一挑战，共同推动技术进步。</p>
+
+              
+              <!-- 
+              
+              <p>转载: <a target="_blank" rel="noopener" href="https://jbfhxmeaps.feishu.cn/docx/M8qXdYOYJoMaJbx9VK7c9dIknig">‌⁢⁤‍⁢⁢⁤⁤⁡‬⁣‍‬‌⁢﻿‍⁣⁤‬‬‍⁤⁢⁤‬⁤⁡⁢‍‬⁣‬⁢‬‍﻿‍⁢⁤<a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/l3uj5r2zWuPoJRT0fqWOrA">聊一下，技术债务治理</a></a></p>
+<p>在现代软件开发中，技术债务（Technical Debt）已成为一个不可忽视的重要概念。它指的是在软件开发过程中，为了追求短期目标而做出的妥协，导致未来需要付出额外成本来修复这些妥协所带来的问题。技术债务的管理不仅影响项目的质量和可维护性，还直接关系到团队的工作效率和公司的长期发展。</p>
+<p><strong>什么是技术债务？</strong></p>
+<p>技术债务的定义可以追溯到Ward Cunningham，他将其比喻为“借款”，即在软件开发中选择了一个较为简单的解决方案，而非最佳实践。这种选择虽然在短期内能加快开发进度，但却可能在未来导致更高的维护成本和更复杂的技术问题。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MDUxY2E4NThhMDY5OGUyN2EyNmNmNmRlMmMzMmVhNjFfYjBtTWQ4b3gzZXduSHJUODhZNkhDME1hNnZUOG1oRTNfVG9rZW46TThKNGJYb3Y3bzJVbEN4Y0xmYWNBSUgzbjNkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>为了提升需求开发速度，我们有时会在应当采纳最佳方案时作出妥协，转而选择那些短期内能迅速推进项目进程的方案。然而，这种做法往往会导致未来的错误问题增多，并给自己带来额外的开发负担。这种技术层面的抉择，犹如背负了一笔债务。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YjNiZGRkYjc1OWM0YTYwMjI1ZjczMmRhYzJmZmZiNjBfaTZHYmhraU5MYUhzdFk1S29tUU5JN21DUWVaRUlOSDVfVG9rZW46UmdOOGJjUlJEbzVBekR4dnNjcmNNa0d4bjRiXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>技术债务的分类</strong></p>
+<p>同样，技术债务也有其层次之分，通常根据其影响程度和解决的紧迫性，我们可以将其划分为四个象限，即技术债务的四象限模型。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NmYzN2VlZjJjODIyYTgyMzk1Y2Q2ZjU1NmZlMzhjZThfQ1RkVjdOb1dZWHF3blZuR21SdEc4ZzVBeTlpN3lCZlNfVG9rZW46UGYyT2JUdVhYb3dPa254WHp3TmNTWTRlbnBmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>技术债务可以根据不同的标准进行分类：</p>
+<p><strong>有意和无意两种：</strong></p>
+<ul>
+<li><strong>有意技术债务</strong> ：团队明确意识到当前的解决方案并非最佳选择，且计划在未来进行改进。</li>
+<li><strong>无意技术债务</strong> ：团队在缺乏足够信息或经验的情况下做出的选择，往往潜伏较久，难以察觉。</li>
+</ul>
+<p><strong>鲁莽型和谨慎型：</strong></p>
+<ul>
+<li><strong>鲁莽技术债务</strong> ：由于缺乏规划和规范而产生的债务，通常会导致严重的后果。</li>
+<li><strong>谨慎技术债务</strong> ：在项目进度中做出的合理妥协，虽然存在风险，但在可控范围内。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YjE4NTQ3M2E3ZDBhMmYwODI4YTRhZjQzMGYwMjM5MDVfNjZvWnlTY0ZGck5xcU82ZWRONVBLZWRudWR3UnZURDBfVG9rZW46Qk5HRGI2ZTNGb3NrcHF4dnZ3QWNidlh6bmxnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>技术债务全景图</strong></p>
+<p>根据卡内基-梅龙大学软件工程研究所（SEI）的Robert Nord在《The Future of Managing Technical Debt》中提出的“技术债务全景图”，技术债务可以从多个维度进行分析：</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NDk3ZGU1OWM5YzIwOTk1MmU2OTQ2NjI2MTRmM2NkZjRfWmltUG5NcmZ1SGU1WmhTMFE1WnRSeEFmTEdnT2FaN2pfVG9rZW46SGFOUmJVTUk3b1ZQaVh4cXFkVWNYdTlibkxkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>这张全景图清晰地展现了技术债务的多个层面，包括那些通常与架构相关联的债务、因环境变化而产生的技术差距型债务，以及主要由内部代码质量低下引起的小粒度技术债务。</p>
+<p>此外，通过这张图，我们还可以洞察到两个重要的方向。</p>
+<p><strong>可演进性</strong></p>
+<p>本质上，架构的元特征描述的是软件架构在演进过程中趋于目标的能力。这种演进目标并不仅限于支撑功能快速迭代的灵活性，同样可以涵盖其他重要的架构属性，如高可用性和可扩展性。</p>
+<p><strong>可维护性</strong></p>
+<p>狭义上的代码问题主要涉及代码的易理解性、问题的易修复性，以及在现有基础上的易扩展性。这些因素共同影响着代码的质量和可维护性。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MjBmYmUwYWRkNmI2MzMwN2EwNmE3ZmNlNDk2YjdkODVfWlp0WUNkcE5NNE43YTJaOFZjTUtsWHJUSENXV0dvYm9fVG9rZW46SzJYR2J6VVd5b0t2aWd4d2xCemNWV3FobjBmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>背景</strong></p>
+<p>当技术债务已经严重影响了公司的运作、工作的效率时，才会着手去处理这些方面的问题，可要付出的代价就太大了。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NzdiYTI1ZmNmOTcxNmQ0NGNmYjg0YjI0ODlhYzViNGRfdnI5TjdRaDFXMUVEZXJvNWthWHJJMWNObmpYMmVrZlhfVG9rZW46WHdVc2JlVVFnb2xFbFJ4cVNldWNFNzh0bmdiXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>随着滴滴国际化业务的快速发展，技术栈的多样化使得技术债务的管理变得愈发复杂。当前，研发所需的语言已不仅局限于平台原生语言，跨平台技术（如Flutter及其Dart语言）逐渐成为主流。这一转变带来了新的技术债务挑战，尤其是在代码质量和架构设计方面。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OWMyODg1NDU3YzBkYmZlMmI4MTVmMTU3ZDI4OTQwZGNfaHduS2pPbnV5UVQ1OFhpTDVjN0VpM0FxcWRhemNPMklfVG9rZW46WmZpS2I2aGoyb2Q1MW54ZWpoSmNlOVZtbnpjXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>演绎过程</strong></p>
+<p>在项目的初期阶段，我们面临着快速上线和快速迭代的压力，因此问题的积累是不可避免的。然而，随着我们的不断发展，我们意识到如果继续这种状态，将会对项目的质量和成本带来双重风险。同时，随着业务逐渐融入Flutter跨平台能力，我们在学习和研发Flutter的过程中，也遇到了诸多挑战。特别是随着Flutter SDK的不断升级，我们在这个过程中也积累了大量的技术债务，例如空安全适配问题。目前，我们的SDK版本支持2.12.0，这是一个允许空安全和非空安全混合的版本，因此存在很大的隐患。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ODBjNTA5YzU1MmVhMTU5M2YxNDRhNjU1NzlkNWQ0YzVfdUF1T1prWm9iTTdXNzBEb05WOVc3ZEhwUXdpN0czR0VfVG9rZW46TUQ4UGJUdjAwb0dMZkR4cTB6bGNzM1ptbmNGXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>影响分析</strong></p>
+<p><strong>对开发的影响</strong></p>
+<p>也许某一天我们接收了一个陌生的模块，也许是自己曾经的代码，发现如同屎山一样，如下图，自己都看不懂了，为了应付快速迭代的需求，只能不停的往这上面堆，这个屎山也会愈发庞大和混乱，如果这样继续下去，知道某一天因为一个小小的Bug，你需要花半天的时间来排查问题出在哪里，最后当你觉得问题终于改好了的时候，却不料碰了不该碰的地方，结果就是 <strong>fixing 1 bug will create 10 new bugs</strong> ，甚至程序的崩溃。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ZTc5YTg4YzQ3ZjNkMzU1ODljNWRjYWJmMWRiZDJmNDBfeFVWZGRhMXZNRDBNTU5sbHJ4TVlaVGx1WDhRc0l4WTlfVG9rZW46Sm9JeWJJcmRqb29Cd2l4STliUWNvbUZJbk9RXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>（图片由AI生成）</p>
+<p>我们需要正确面对、积极面对这个事情，它不是没有技术含量，他能给我们带来更多的技术和业务上的挑战。</p>
+<p><strong>对效率的影响</strong></p>
+<p>技术债务的治理本质上是提升效率的过程。</p>
+<p>治理不当将导致开发周期延长、资源浪费和团队士气下降。 <strong>因此，及时识别和解决技术债务是确保项目成功的关键。</strong></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=Mjg3NjYwYWQzOTc2ODBiYTQ0ZjczMDk4NTNjYTVlOTlfZERYa3NvbVJBOFRaMjZ4Qkd0dERTZGt4RldjUko5UVFfVG9rZW46RXpMMmJRaXBJb2dPMVJ4QVhrZ2NWUHVNbmdkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YWEwM2EwZDZlZWVjYzk0Y2VhOGQ0OTNhMWFiMzE2ZDVfVDVpZmMwbFZhaTdWTVkwcUFrTmV0ZktjTnBiTG9ydk1fVG9rZW46VFY4d2JGemF5b21XbGt4cGVQR2NzVGRUbk1nXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>现状梳理</strong></p>
+<p>业务发展至今，通过整理存量问题和结合监控报警沉淀的问题，可以看出目前工程存在的问题方向。 （非最全）</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NTRjZDlkZTJkMWJhZjk3MDdjNmIwZjQ1M2MyNzEyNTFfMEFUZUw5QUpGb2xsUkx5SzVRZXFJYUtFbERUajhUNlBfVG9rZW46VWtUSGJ1WXBOb0hLZ1l4dU5uWmMwNjhobmNmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>代码复杂</strong></p>
+<p>在快速迭代过程中，往往忽视了良好的代码组织与模块化设计，导致组件间出现高度耦合的现象。此外， 类 文件行数过长也是一个需要关注的问题。这些问题可能会影响代码的可读性和可维护性，进而降低开发效率。因此，我们需要重视代码结构的优化和模块化设计，以降低组件间的耦合度，并合理控制 类 文件行数，从而提高代码质量。</p>
+<p><strong>架构混乱</strong></p>
+<ul>
+<li>业务架构在从初期到后期的迭代过程中，经历了逐步分化和尝试等阶段，尚未形成统一的结构走势。</li>
+<li>目前存在新旧架构混合使用的情况。</li>
+</ul>
+<p><strong>代码风 格</strong></p>
+<p>在Flutter跨平台代码中，代码结构和规范风格的不统一是一个常见问题。这主要是由于不同IDE的使用，很容易引发代码风格上的冲突，进而带来潜在的风险。为了提高代码的可读性和可维护性，降低风险，我们需要确保在整个代码库中保持一致的代码结构和规范风格。</p>
+<p><strong>基建混乱</strong></p>
+<p>在业务组件基建和服务基建方面，由于缺乏统一的最佳实践范式，导致使用层的代码出现混乱。这一问题亟待解决，以确保代码的整洁性和可维护性。</p>
+<p><strong>工程效率</strong></p>
+<p>管理缺乏统一性，功能分散，导致功能可用性低下。</p>
+<p><strong>性能债务</strong></p>
+<ul>
+<li>解决由持续SDK升级触发的报警问题</li>
+<li>优化内存管理</li>
+<li>清理未使用的资源和已下架的代码</li>
+<li>实施lint代码质量检查与治理</li>
+<li>进行空安全适配（针对Flutter框架）</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OGQ1NjZmZDMzYTFlM2EzN2ZjZTk3Y2ZhMTJhYWY5ZjVfNjhJTHdKMVRXTk8xT3lqUmNON0toUUZ3eVlTV0R2QVVfVG9rZW46U2U5OWJPaHEzb0U1dmh4MHVJZmNFUGxobm1GXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>目标</strong></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OTE0NjEwMDVjNDBjMzYwNTliZmMzM2QyMTgzNmNjNTlfM24zYzBDVHdkSGVYOTdUcENOSmt1ZDVBT0lzN0dlYTFfVG9rZW46WjJFOGJ2RThvb0ZMSmp4VjgxMWNMSWpjbmpoXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>产物目标</strong></p>
+<p><strong>一套简易可视化运营平台</strong></p>
+<ul>
+<li>结合Lean平台，对Lean平台录入信息，通过脚本产出自定义报告。</li>
+<li>增加巡检能力，周频次跟进问题状态。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MzAxMmI4OTJjNzE1MDE1MzJmYzEyYjBjMWQ1OGNjYWVfMm1XOXZXYmZMbVhJRXl4VnU5VDk4cFNUOFlJdWNjWGJfVG9rZW46SFdQRGJKczF0b3l0NW14UnpEVWMxYTVmbmxlXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>稳定性目标</strong></p>
+<p><strong>沉淀问题，整合债务</strong></p>
+<p>通过深入剖析问题和细致整合债务，将技术债务治理提升为确保系统稳定性的关键环节。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YmQ3OGY2MGMwM2Q5ZDcwYzM4YjA4YzkyZDc5ODkzNDVfM1NPOWt2Smh4ajBkcTNCSFlNSFVKRlVkUHZIWkE3SFJfVG9rZW46R0ZrUGJiODlTbzNlcXZ4WFdqNGNaRVBkblZoXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>质量目标</strong></p>
+<p><strong>提高代码质量</strong></p>
+<ul>
+<li>提高代码质量，确保代码符合Lint标准。</li>
+<li>完成Flutter的空安全适配 。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NjE5MzM0MTU3ODdkZjQ4OWUyZDVlZjcwMmYzOWJlODNfZ25JNFI2clFtS0dScmRpbzJydENzSTlzNnVDaEpudXJfVG9rZW46SDlPMmJuVmN0b1FZUTJ4dzQ1QmNzeklUbjlmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>面对挑战</strong></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MjE1N2NhMzRjNTc4MTUwOTAyN2E5NTNiODk1NjU2NTlfeDdOajFQSk5XY3gzUm54c2FxYWw4Rm9RWFZhN1BqMzVfVG9rZW46Qzg2eWJkTDZEb0tEc1R4U3RxdGNmYzl0bmliXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>业务挑战</strong></p>
+<ul>
+<li>稳定性的设计需要针对老业务流程进行二次梳理，如何保证线上稳定性是关键。</li>
+<li>在需求中不断植入Fix的问题，确保技术债务的及时解决。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NTkwZDA5YjczZjY4YWJiNzI5ZTZmNTdmYTEyMTJiNjZfbmZ1Q3N3cWRCYXppRTlSNXRwUDhnc1A3bmlUTnZUY1NfVG9rZW46UlhGWmJNZ0N2b25POHR4Nks0SmNZSkpJbjFHXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>技术挑战</strong></p>
+<ul>
+<li>优化思路和设计需要更全面的考虑。</li>
+<li>如何通过架构设计更完美地落地修改和重构。</li>
+<li>对技术的深入理解是实现更好方案的基础。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MTAxZjEyZmFiYjIwMDEzYTNjMWMxYWE5OWMxMGUxYWJfaGxlM2pZWEE4eTVVUVlZVE5iOWZBZVFGalhrSzRUbnFfVG9rZW46SzRKU2I2MEU1b05wbnZ4WmlaZ2NKVHpIbmpzXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>治理方案</strong></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=Y2JlNWNjMDU2NTAyYWI5NDJlZTkxN2U2NDcxYTE5ODZfbVRPRjB5UTFYbU1mejA1alFlTnNsR01oNkZTcTNET1pfVG9rZW46QUY2VGJ6bHM3b0hKRnF4YUJEeWNTOHd1bmFjXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>债务整体架构</strong></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=MzE5NGJjNGFhNjg2NmU3Y2UxMDQ4NjgwY2E2MDc0NWFfSXRWNUJwZFhOV1Y4Mmp3MXM4SlpYMEI1YjZEdHV0aGxfVG9rZW46UXNBRWJPMnlsb3I5Y2F4SjJPNGM2NU1EbmhlXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>方向：</strong> 通过对当前问题的归纳，合理划分技术债务的治理方向</p>
+<ul>
+<li><strong>业务架构</strong> ：主要以业务代码实现为主，最佳范式等；</li>
+<li><strong>基建</strong> ：对接底层基建能力，使用上不合理不舒服的点。</li>
+<li><strong>代码</strong> ：实施代码规范、Lint治理和代码格式化。</li>
+<li><strong>效能</strong> ：所有辅助程序运行的脚本能力。</li>
+</ul>
+<p><strong>治理运营</strong> ：一套可持续运行的方案</p>
+<p>任何人不管问题的大小，都可以畅快的提出问题（不是谁提出谁修改，你只管提），把痛点问题进行描述，通过Lean平台记录，并会有专门的人（提出人）标记方向（分类），负责的同学或者感兴趣的同学都可以进行认领，并做出合理的方案和同步进度。</p>
+<p><strong>沉淀：</strong></p>
+<p>通过这些点沉淀能力，不断的下沉能力，解耦业务。</p>
+<p><strong>建设：</strong></p>
+<ul>
+<li><strong>非开源</strong> ：可以按照产物进行成果分享。</li>
+<li><strong>开源</strong> ：是最好的状态，开源我们一些厉害的能力，无论是什么方向的结果。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YTE5ZGYxYzdiM2FjYzkxODJhYmRlNDkzYmNjZTU2NTZfVlNBTEFzeDFLUDZPR0tuY0h5U1dZZzlRY1lUcm1zUk5fVG9rZW46R2hsUGJOUjV0b3J0WjR4ZDF2RWN5QWtEbmRiXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>债务治理机制</strong></p>
+<p>为了解决这些问题，我们决定采取一系列措施来优化我们的项目和技术栈，并最终沉淀出一套我们可执行可长期运营的方案。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NGMxYjBiZjA1YjZiM2Y3NGQ3Y2Y1YmYwYWU0NzUxYjZfak1WaEV3dERHa21YWnByV0lHcUVMQlBxRElMVlZuMjhfVG9rZW46R2pHWGJralNyb3NWUnd4V2hmUGNQeHhNbnpjXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>识别</strong></p>
+<ul>
+<li>技术的持续改进离不开团队中每个人的努力，因此需要每个成员都积极参与。在日常交付中，团队成员应该持续识别和记录需要改进的问题并将其放入Lean平台中，以便在技术改进会议中与团队同步。</li>
+<li>此外，团队还可以定期组织头脑风暴，以收集技术痛点和改进建议。</li>
+</ul>
+<p><strong>可视化平台</strong></p>
+<p>通过一个共享平台，我们可以高效地录入和展示信息，从而更清晰地一览所有问题的分布情况和各类问题的占比。这样的设计不仅提升了工作效率，还使得数据分析更加直观、便捷。</p>
+<p><strong>优先级</strong></p>
+<p>我们时常会遇到的问题是，需要改进的地方太多，尤其是对于遗留系统。怎么办？先排优先级。我们可以基于价值/成本矩阵来评估改进任务的价值和成本。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OThkNTQzMmQzNTAwMDg3Yjc1OTNjMDFiNTIwNmI4ZDJfTkpNdng0SXZZOHZRYjNQaXZrMGlCRGRrZFFFcW05OTBfVG9rZW46SXEzbGI1NnMwbzZ2WlN4SVhKOWNqSE9HblFkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>基于矩阵</strong> ：</p>
+<ul>
+<li>优先解决 <strong>高价值+低成本</strong> 的技术债。</li>
+<li>尝试将 <strong>高价值+高成本</strong> 的技术债拆分为 <strong>高价值+低成本</strong> 的技术债，“尽早、频繁、小批”地进行PDCA（Plan/Do/Check/Adjust）的迭代解决。</li>
+<li>在没有 <strong>高价值+高/低成本</strong> 的技术债时，再来考虑 <strong>低价值+低成本</strong> 的技术债。</li>
+<li>最后如果只剩下 <strong>低价值+高成本</strong> 的技术债，还是先拆分，再解决，或可考虑 <strong>直接移除</strong> 。</li>
+</ul>
+<p><strong>执行</strong></p>
+<p><strong>债务问题，是无法集中清理的，每个人每天都有自己的业务需求，所以我个人认为可以存在两个进度方式：</strong></p>
+<ul>
+<li>在版本跌在中，引入20%的工作量进行技术任务的改进。</li>
+<li>在技术架构升级或者重构等方案中，评估债务任务的清理。</li>
+</ul>
+<p><strong>总结&amp;公式</strong></p>
+<ul>
+<li>每周固定时间进行报告产出。</li>
+<li>存在这个能力，就能更好的整体观测治理的大盘，有助于促进治理的节奏，不会石沉大海。</li>
+<li>让债务问题成为一个话题榜，成为一个论坛贴。从枯燥变成一种可持续输出知识点的平台。</li>
+</ul>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ZmZjOTY1YTQwNGI5OGEyY2YyMTlmNThmN2Q3YzM4NzhfT21YazdwdHdUTXYxVlZlUUVEUUNEVFhtekwwajk5Y2dfVG9rZW46RnI0NWJZU1BZb0tWYUV4SnY0c2NGdE1RbjdMXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>（热门标签贴）</p>
+<p>我认为在技术债务管理中，这一步是很重要的，我们需要分享解决的思路和成果，它是具有价值的，分享的过程是信息同步也是团队认知的对齐。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OGRhNjliOTQyYTg4MmVjY2JjOWExZTEyNDRiODM5OTZfOXB0ano1UFNxZTZtbXNYWU9NRTJ6ZkE4dlU1em1tN2FfVG9rZW46UXVBRGJ4RkZwb2pBMkN4eHdvWWNQVVRKblllXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>(自定义报告生成平台)</p>
+<p><strong>总结</strong></p>
+<p>通过这套精心设计的治理机制，我们能够高效地对问题进行细致分类，并实现有条不紊的治理。结合先进的可视化平台Lean+报告产出平台，我们可以实时追踪问题的处理进度。这一机制不仅帮助我们成功解决了问题，还促进了宝贵知识的积累和共享，形成了丰富的知识库。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=ZDkwYzA1NjdlNjYwNWY0NWFjZDY5MDc4MGM4NGRlZjJfYTRLeW9pVnNFbVlGY29jRUxobndTTVQza0xDZEU0NlRfVG9rZW46WE5DRWJRVlhzb0piNHJ4RnJDcGNOQXIybmxnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>稳定性方向沉淀</strong></p>
+<p>公司层面一直在推进稳定性，通过事前、事中、事后三个阶段进行预防、监控、复盘总结，形成一个闭环流程。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YWQzZWE4NjhiOWQ3YmMwMDAxZTI5MWE5YjJiYmZiYjlfZWdKQkRRZ1F1eVZqTnhxU1BydjFaWWUyU3dKcWRDWXFfVG9rZW46Rmpvb2J0UWxBb0thYnN4akk3VGNOczJYblpVXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>在技术债务治理方面，我认为它扮演着事前过滤器的重要角色。通过运用技术债务治理的手段，我们可以有效地识别并处理许多潜在隐患，从而为系统的稳定性奠定坚实基础。</p>
+<p>在整体稳定性的三个阶段中，事中和事后阶段能够持续揭露技术债务问题的多维面貌，并对其进行系统归纳与整理。这些宝贵的经验教训随后被转化为事前阶段的预防性过滤网，从而助力我们更加精准地预防和应对未来潜在的问题挑战。</p>
+<p><strong>总结</strong></p>
+<p>在事中、事后阶段，我们要能够及时发现并沉淀归纳债务问题，确保问题留痕、总结到位，并达成共识，以便更出色地完成事前规划的任务。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NjU3NmY2OGQ3OTA0MGU3ZmNlYjRhMzIwNDk2Nzg2ZGFfVnd4NHlNcXZkaU01VnFiNW14OVRKS0p4UmdTT20yb29fVG9rZW46THNEQmJKQkdsb1JVa0x4VGlLMmNOQVBMbmZmXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>代码质量治理</strong></p>
+<p><strong>lint治理</strong></p>
+<p>从此时此刻起：债务问题不再新增，趋势线逐步下降；</p>
+<p>严格执行代码规范、CR机制、Dlinter统一规范，提交高质量代码。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NjQ0YTkwNWYzMTZiYjU5OWUzZWQ0MGRiNzlhMDhmYTBfZkF6RlZQRTZoR1lMcWhnYVBqZVQ2WXQ2QmJmYmpGTXBfVG9rZW46QnpIWGJFd0hDbzJGdUF4eGVFUWNhVmxqbnRoXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>工程配置规则、远程代码配置规则开启，自动reject。（Flutter 配置为主）</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=YjhmNjI1N2RjMzFmYzViNmRjYmYwMjk0OTBkZDcyZjRfbzhDTXNwREU4dUVLTTM3Tk4wUHdQME94cVdUeGsxNnlfVG9rZW46VkxZaGIycXBob0hocFp4Yzc1VWNocXZsbnlnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>空安全适配（Flutter）</strong></p>
+<p>我们强烈建议你按顺序迁移代码，先迁移依赖关系中的处于最末端的依赖。例如，如果 C 依赖了 B，B 依赖了 A，那么应该按照 A -&gt; B -&gt; C 的顺序进行迁移。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=OGNhNmU4ZjRkOTk2N2UyNjNhYzJjZmJjMzk1NjJhZTVfR05EbDNuRjJvdU5rUm51Y0p3N24yZnNGa01XZjJ6ZjRfVG9rZW46VUkwYWJtY3hLbzQ2NzB4QmZlU2NHM1M1blljXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p>迁移时序层</p>
+<p>从底层服务类出发，逐层向上适配。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NzJlMGJlYTllYmUxYzNhMjQ1M2Q5YWM4MDQ2NDE5ZDdfV2lScG9lbHhKVG51eGlqQXpFdjRnRUVZTlJydks2ZkhfVG9rZW46WDNEQmJubFBvb2lvWml4bXlWTGN5bVM3bkhkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=N2Y0OTc2NWJjNjcwMzkwYTNlYjNhNTllMzE4Yzc4NGRfT0pWYjlZdTJpd0FvN2RnMTBHTUFETVR5YXlIZ3FDWVFfVG9rZW46Q0lVZGJ4c1Job0hCWU14YUhOZmM2NUdrbjZnXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>总结</strong></p>
+<p>技术债务是项目进程中难以避免的现象，然而，如何将其控制在可管理范围内，却是我们必须深思的问题。要想有效预防和化解技术债务，离不开优秀开发人员的贡献，而团队的协同合作更是至关重要。借助这套精心设计的治理机制，我们能够对各类问题进行科学分类和有序治理。同时，结合高效的可视化平台，我们可以实时追踪问题进展，不仅及时解决现有问题，还能在此过程中积累并提炼出大量宝贵的共享知识资源。</p>
+<p><img src="https://jbfhxmeaps.feishu.cn/space/api/box/stream/download/asynccode/?code=NTJkM2UwZDY2NDU4MjY5OWI2YjRkNDQ2ZGIyOWQ0MjdfYmFwRWhET2luaUtHN3drcnhFd0tHREdLeE8xZUhTY0hfVG9rZW46UTlGemJRT1lJb05EMEt4SlVicGNPUlk0bkVkXzE3MzY1NzI2OTY6MTczNjU3NjI5Nl9WNA" alt="img"></p>
+<p><strong>结论</strong></p>
+<p>技术债务在现代软件开发中屡见不鲜，然而，借助高效的治理策略与团队的协同合作，我们完全有能力将其潜在影响压缩至最小。不懈的学习与持续的改进乃是项目取得成功的基石，唯有如此，我们方能在日新月异的技术浪潮中稳立潮头，保持强劲的竞争力。</p>
+<p>技术债务是一个普遍存在的问题，它不受平台或编程语言的限制。我们应该共同努力，不断学习和提升自己，以应对这一挑战，共同推动技术进步。</p>
+
+               -->
+        </div>
+        
+    
+  </div>
+  
+    
+<link rel="stylesheet" type="text/css" href="/share/reward.css" />
+<div class="page-reward">
+    <a href="javascript:;" class="page-reward-btn tooltip-top">
+        <div class="tooltip tooltip-east">
+            <span class="tooltip-item">
+                赏
+            </span>
+            <span class="tooltip-content">
+                <span class="tooltip-text">
+                    <span class="tooltip-inner">
+                        <p class="reward-p"><i class="icon icon-quo-left"></i>加个鸡腿<i
+                                class="icon icon-quo-right"></i></p>
+                        <div class="reward-box">
+                            
+                            <div class="reward-box-item">
+                                <img class="reward-img" src="/pics/weixin.png">
+                                <span class="reward-type">支付宝</span>
+                            </div>
+                            
+                            
+                            <div class="reward-box-item">
+                                <img class="reward-img" src="/pics/alipay.jpg">
+                                <span class="reward-type">微信</span>
+                            </div>
+                            
+                        </div>
+                    </span>
+                </span>
+            </span>
+        </div>
+    </a>
+</div>
+
+
+
+
+
+<section id="comments" class="comments" style="margin:30px;padding:15px;background:#fff} ">
+    <style>
+        @media screen and (max-width:800px) {
+            .comments {
+                margin: auto;
+                padding: 10px;
+                background: #fff
+            }
+        }
+    </style>
+    <!--     <script src="//code.bdstatic.com/npm/leancloud-storage@4.12.2/dist/av-min.js"></script> -->
+    <script src='//s2.pstatp.com/cdn/valine/1.4.16/Valine.min.js'></script>
+    <div id="comment"></div>
+    <script>
+        new Valine({
+            el: '#comment',
+            notify:false,
+            verify:false,
+            appId: "g8FnO6tAlvPX9v7TDwxvcsX2-MdYXbMMI",
+            appKey: "VIMhnGvqVATcKffFS26bWRIs",
+            placeholder: "老铁 ，留下言呗",
+            path:window.location.pathname,
+            avatar:'mm'
+        });
+    </script>
+</section>
+
+
+
+    <div class="copyright">
+        <p><span>本文标题:</span><a href="/25cadf25.html">技术债务治理(转载)</a></p>
+        <p><span>文章作者:</span><a href="/" title="回到主页"></a></p>
+        <p><span>发布时间:</span>2025-01-11, 13:17:55</p>
+        <p><span>最后更新:</span>2025-09-07, 15:49:53</p>
+        <p>
+            <span>原始链接:</span><a class="post-url" href="/25cadf25.html" title="技术债务治理(转载)">https://imlike.cc/25cadf25.html</a>
+            <span class="copy-path" data-clipboard-text="原文: https://imlike.cc/25cadf25.html　　作者: " title="点击复制文章链接"><i class="fa fa-clipboard"></i></span>
+            <script> var clipboard = new Clipboard('.copy-path'); </script>
+        </p>
+        <p>
+            <span>许可协议:</span><i class="fa fa-creative-commons"></i> <a rel="license noopener" target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/" title="CC BY-NC-SA 4.0 International" target = "_blank">"署名-非商用-相同方式共享 4.0"</a> 转载请保留原文链接及作者。
+        </p>
+    </div>
+
+
+
+    <nav id="article-nav">
+        
+            <div id="article-nav-newer" class="article-nav-title">
+                <a href="/81077f05.html">
+                    quartz使用问题
+                </a>
+            </div>
+        
+        
+            <div id="article-nav-older" class="article-nav-title">
+                <a href="/afee6eb0.html">
+                    从头到尾说一说Java时间日期体系的前世今生(转载)
+                </a>
+            </div>
+        
+    </nav>
+
+  
+</article>
+
+
+
+    
+<div class="share">
+    
+
+    
+    
+    
+    <link rel="stylesheet" type="text/css" href="/share/iconfont.css">
+    <link rel='stylesheet' href='/share/spongebob.min.css' type='text/css' media='all' />
+    <div class="social_share">
+        <ul id="social_list" class="social_icon_list"></ul>
+    </div>
+    <script>
+        var shareConfig = {
+            title: '技术债务治理(转载)',
+            url: window.location.href,
+            author: 'leek',
+            img: 'https:https://pic.superbed.cn/item/5c9f2d213a213b04176522d4'
+        }
+    </script>
+    <script src="/share/qrcode.min.js"></script>
+    <script src="/share/spongebob.min.js"></script>
+    
+
+
+</div>
+
+
+
+
+
+
+
+    
+
+
+
+
+    <div class="scroll" id="post-nav-button">
+        
+            <a href="/81077f05.html" title="上一篇: quartz使用问题">
+                <i class="fa fa-angle-left"></i>
+            </a>
+        
+
+        <a title="文章列表"><i class="fa fa-bars"></i><i class="fa fa-times"></i></a>
+
+        
+            <a href="/afee6eb0.html" title="下一篇: 从头到尾说一说Java时间日期体系的前世今生(转载)">
+                <i class="fa fa-angle-right"></i>
+            </a>
+        
+    </div>
+
+    <ul class="post-list"><li class="post-list-item"><a class="post-list-link" href="/59382937.html">史诗级调试livy 传参导致 spark jar 提交 yarn显示 Exit code: 13</a></li><li class="post-list-item"><a class="post-list-link" href="/330c7fde.html">spark yarn 集群端口情况梳理</a></li><li class="post-list-item"><a class="post-list-link" href="/ae983347.html">CentOS 系防火墙放开端口范围限制</a></li><li class="post-list-item"><a class="post-list-link" href="/5501e4be.html">非 root用户 kerbos启动Hadoop集群</a></li><li class="post-list-item"><a class="post-list-link" href="/undefined.html">的几种授权流程()</a></li><li class="post-list-item"><a class="post-list-link" href="/1974fd9f.html">selfhost自部署指南</a></li><li class="post-list-item"><a class="post-list-link" href="/bf4abafd.html">并发队列实现</a></li><li class="post-list-item"><a class="post-list-link" href="/389ed4f9.html">权限系统通用的设计模型(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/e9de1b97.html">SSH配置访问</a></li><li class="post-list-item"><a class="post-list-link" href="/9bee7e85.html">计算机符号和原码和反码以及位运算</a></li><li class="post-list-item"><a class="post-list-link" href="/63e78f83.html">idea-mac激活</a></li><li class="post-list-item"><a class="post-list-link" href="/12713d51.html">anthropic(Claude) promote 推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/9de51b87.html">学习的步骤讨论</a></li><li class="post-list-item"><a class="post-list-link" href="/27d3a647.html">mac软件汇集(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/129d01fc.html">如何找出Java进程占用CPU高的元凶(转发)</a></li><li class="post-list-item"><a class="post-list-link" href="/22281c22.html">mysql连接问题</a></li><li class="post-list-item"><a class="post-list-link" href="/8a4449c5.html">java线程池注意事项</a></li><li class="post-list-item"><a class="post-list-link" href="/81077f05.html">quartz使用问题</a></li><li class="post-list-item"><a class="post-list-link" href="/25cadf25.html">技术债务治理(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/afee6eb0.html">从头到尾说一说Java时间日期体系的前世今生(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/858923fa.html">多线程下使用threadlocal隐藏问题</a></li><li class="post-list-item"><a class="post-list-link" href="/bd9e5f3c.html">数据结构算法学习</a></li><li class="post-list-item"><a class="post-list-link" href="/feb89734.html">docker构建镜像优化(转发)</a></li><li class="post-list-item"><a class="post-list-link" href="/4a4297b9.html">pg主从复制容器部署</a></li><li class="post-list-item"><a class="post-list-link" href="/98f8830a.html">docker_deploy_hive</a></li><li class="post-list-item"><a class="post-list-link" href="/e9b39bb2.html">缓存使用和角色定位</a></li><li class="post-list-item"><a class="post-list-link" href="/c65c8915.html">记录这段时间账号异常</a></li><li class="post-list-item"><a class="post-list-link" href="/a29432cf.html">Mybatis对应typehandler的操作</a></li><li class="post-list-item"><a class="post-list-link" href="/21ffe189.html">流式读取支持拓展</a></li><li class="post-list-item"><a class="post-list-link" href="/d3e6d00c.html">对象池及其学习common-pool2</a></li><li class="post-list-item"><a class="post-list-link" href="/aae323f9.html">google算法更新</a></li><li class="post-list-item"><a class="post-list-link" href="/c1b88394.html">MacBook电池管理建议(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/6cf43c3a.html">使用 cloudflare对于 WARP订阅</a></li><li class="post-list-item"><a class="post-list-link" href="/58edfabc.html">macbook软件配置(新手项)</a></li><li class="post-list-item"><a class="post-list-link" href="/bcb72f0.html">sublime优化和推荐插件</a></li><li class="post-list-item"><a class="post-list-link" href="/b99f57ba.html">Runnable、Future 和 RunnableFuture</a></li><li class="post-list-item"><a class="post-list-link" href="/ea10c0bb.html">有趣的web</a></li><li class="post-list-item"><a class="post-list-link" href="/2f16d0ef.html">stash配置和Quantumult X,suger的区别</a></li><li class="post-list-item"><a class="post-list-link" href="/c66fd762.html">代码复用逻辑和类命名</a></li><li class="post-list-item"><a class="post-list-link" href="/f7f2b553.html">appletv安装和相关软件推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/c243b492.html">空间大数据处理框架</a></li><li class="post-list-item"><a class="post-list-link" href="/3c685723.html">空间关系</a></li><li class="post-list-item"><a class="post-list-link" href="/d3bcc396.html">2023最新jd_cookie在青龙上操作</a></li><li class="post-list-item"><a class="post-list-link" href="/24b88766.html">图像相关的数据和介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/fee7f0df.html">程序员工具分享-转载</a></li><li class="post-list-item"><a class="post-list-link" href="/1a32b04.html">redis介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/7d305c2e.html">es查询和简要介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/fa86f8b.html">shade打包后对于META-INF/services数据丢失</a></li><li class="post-list-item"><a class="post-list-link" href="/201304a.html">thymeleaf渲染</a></li><li class="post-list-item"><a class="post-list-link" href="/8b149922.html">奥卡姆剃刀的谎言(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/5d8e928a.html">索引入门和常见索引介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/8c1763d5.html">modelmap的使用和部分配置介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/a337c28a.html">使用Lettuce客户端或者redis连接变化时的触发事件</a></li><li class="post-list-item"><a class="post-list-link" href="/282c310f.html">Windows下bat脚本文件编写</a></li><li class="post-list-item"><a class="post-list-link" href="/eadc1bcb.html">postgresql查询表结构和表字段已经合并多个空间类型geometry的表</a></li><li class="post-list-item"><a class="post-list-link" href="/881d194.html">删除自动添加的美式键盘</a></li><li class="post-list-item"><a class="post-list-link" href="/a0ce9eb1.html">Geotools中关于filter和ECQL的介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/416e1d94.html">SDK开发整理和接口设计</a></li><li class="post-list-item"><a class="post-list-link" href="/d31a1754.html">java中io的优化方向</a></li><li class="post-list-item"><a class="post-list-link" href="/9891105b.html">chatgpt介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/1a9fa948.html">springmvc配置gson的解析</a></li><li class="post-list-item"><a class="post-list-link" href="/cf22bc7c.html">mybatis回顾兼顾分析Invalid bound statement (not found)的问题</a></li><li class="post-list-item"><a class="post-list-link" href="/267b5788.html">windows使用vmvare创建mac-intel虚拟机</a></li><li class="post-list-item"><a class="post-list-link" href="/24cfb670.html">chatgpt关于学习英文</a></li><li class="post-list-item"><a class="post-list-link" href="/b2964425.html">java命名规则-转载</a></li><li class="post-list-item"><a class="post-list-link" href="/4071038d.html">ceph配置</a></li><li class="post-list-item"><a class="post-list-link" href="/c0bea6a0.html">chatGPT的介绍转载</a></li><li class="post-list-item"><a class="post-list-link" href="/cd8153f9.html">flyio部署alist在线服务</a></li><li class="post-list-item"><a class="post-list-link" href="/2438244e.html">webgis相关内容(转发)</a></li><li class="post-list-item"><a class="post-list-link" href="/3b9fc184.html">synchronizer_upgrade</a></li><li class="post-list-item"><a class="post-list-link" href="/b7c8f71.html">ConcurrentHashMap解析-转载</a></li><li class="post-list-item"><a class="post-list-link" href="/88809bac.html">kafka小结</a></li><li class="post-list-item"><a class="post-list-link" href="/45ca8a5d.html">springAOP和bean生命周期</a></li><li class="post-list-item"><a class="post-list-link" href="/b9faaa6a.html">集合相关总结</a></li><li class="post-list-item"><a class="post-list-link" href="/e430a961.html">jvm概念梳理</a></li><li class="post-list-item"><a class="post-list-link" href="/a87a9ae1.html">java内存和系统内存以及栈和堆</a></li><li class="post-list-item"><a class="post-list-link" href="/d573592c.html">认证和权限</a></li><li class="post-list-item"><a class="post-list-link" href="/ff3a358d.html">理解java的BIO/NIO/AIO</a></li><li class="post-list-item"><a class="post-list-link" href="/f1f7a0f1.html">github，gitlab相关的操作</a></li><li class="post-list-item"><a class="post-list-link" href="/3766dac5.html">ananotation_async介绍和使用</a></li><li class="post-list-item"><a class="post-list-link" href="/7c7b32f9.html">mysql_json函数使用</a></li><li class="post-list-item"><a class="post-list-link" href="/a0b38034.html">spring缓存管理Redis+本地</a></li><li class="post-list-item"><a class="post-list-link" href="/f3616705.html">transactionl介绍(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/a6af0ce2.html">一次单元测试优化的过程总结(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/ead6381e.html">自动化测试在美团外卖的实践与落地(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/75bc1ba6.html">Lombok注解@Data和@Builder冲突(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/ae50aff9.html">integrate_saml</a></li><li class="post-list-item"><a class="post-list-link" href="/df34252.html">2022个人博客网站搭建</a></li><li class="post-list-item"><a class="post-list-link" href="/ef9a1729.html">jackson-redis-集成</a></li><li class="post-list-item"><a class="post-list-link" href="/f0e475b6.html">mysql相关内容</a></li><li class="post-list-item"><a class="post-list-link" href="/2fd84806.html">mysql索引和锁相关的整理</a></li><li class="post-list-item"><a class="post-list-link" href="/db9f3902.html">spring-data-jap入门和测试用例以及介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/ea7eedfa.html">mac初始化环境配置加优化</a></li><li class="post-list-item"><a class="post-list-link" href="/88dbcb79.html">程序员梗百科</a></li><li class="post-list-item"><a class="post-list-link" href="/c3e283f6.html">lucene的demo使用ikAnalyzer</a></li><li class="post-list-item"><a class="post-list-link" href="/224b9f31.html">http-rpc的区别和介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/bce5fd0b.html">浅谈文件传输/共享协议(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/814126a1.html">计算机硬件相关知识</a></li><li class="post-list-item"><a class="post-list-link" href="/59cba8fc.html">gdal镜像集成和dockerfile使用</a></li><li class="post-list-item"><a class="post-list-link" href="/54871149.html">gdal使用和环境初始化在Windows和linux下的介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/329899c5.html">springsecurity入门介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/d8ed5f9d.html">spring知识回顾</a></li><li class="post-list-item"><a class="post-list-link" href="/a683129.html">这些科技将在2022年改变你的生活内容（华尔街日报转载）</a></li><li class="post-list-item"><a class="post-list-link" href="/3990369431.html">pgsql调优转载</a></li><li class="post-list-item"><a class="post-list-link" href="/1868978831.html">maven 从pom.xml 下载jar包</a></li><li class="post-list-item"><a class="post-list-link" href="/a4faf5d1.html">cloudflare的DNS解析和page服务以及转发到指定ip地址</a></li><li class="post-list-item"><a class="post-list-link" href="/514a98ba.html">安卓推送消息</a></li><li class="post-list-item"><a class="post-list-link" href="/2474801124.html">nginx详细的配置和用途</a></li><li class="post-list-item"><a class="post-list-link" href="/ce67ced3.html">分布式文件服务介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/68368fb0.html">minio的入门介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/7d4de1d4.html">aliyun的服务警告</a></li><li class="post-list-item"><a class="post-list-link" href="/d40194d4.html">使用curl命令来下载页面中连接</a></li><li class="post-list-item"><a class="post-list-link" href="/8d977941.html">java线程</a></li><li class="post-list-item"><a class="post-list-link" href="/f7af877b.html">spotify_windows_no_ad</a></li><li class="post-list-item"><a class="post-list-link" href="/ae4f29ca.html">Linux下使用docker搭建ue流的环境</a></li><li class="post-list-item"><a class="post-list-link" href="/b592fe66.html">kubernetes部署ceph</a></li><li class="post-list-item"><a class="post-list-link" href="/dce64a3e.html">nvidia-jetson-nano-use</a></li><li class="post-list-item"><a class="post-list-link" href="/16f52beb.html">k8s_init_and_deploy_sample_service</a></li><li class="post-list-item"><a class="post-list-link" href="/1128ed08.html">分布式文件存储</a></li><li class="post-list-item"><a class="post-list-link" href="/dda6ae1a.html">docker容器简化运行jdk镜像</a></li><li class="post-list-item"><a class="post-list-link" href="/2aff3a72.html">打包linux的bin二进制包</a></li><li class="post-list-item"><a class="post-list-link" href="/132c3fd6.html">nginx的深度调优</a></li><li class="post-list-item"><a class="post-list-link" href="/1661309199.html">树莓派使用cloudreve搭建nas和离线下载</a></li><li class="post-list-item"><a class="post-list-link" href="/284f509c.html">VMware虚拟机添加磁盘格式化ext后挂载</a></li><li class="post-list-item"><a class="post-list-link" href="/412589e1.html">docker运行hbase</a></li><li class="post-list-item"><a class="post-list-link" href="/3b2506a.html">clickhouse的简单教程</a></li><li class="post-list-item"><a class="post-list-link" href="/4d0383ea.html">hadoop-hbase的概览</a></li><li class="post-list-item"><a class="post-list-link" href="/26c9c081.html">RESTful 资源命名最佳实践</a></li><li class="post-list-item"><a class="post-list-link" href="/bf7d2fd3.html">why-mongodb-use-b-tree</a></li><li class="post-list-item"><a class="post-list-link" href="/2525ce5c.html">think-about-cluster</a></li><li class="post-list-item"><a class="post-list-link" href="/b760fb1a.html">think-about-data-structure</a></li><li class="post-list-item"><a class="post-list-link" href="/c1c66eff.html">k8s-deploy-geoserver-activemq</a></li><li class="post-list-item"><a class="post-list-link" href="/8070f974.html">geoserver-high-version-some-scale-lose-layer</a></li><li class="post-list-item"><a class="post-list-link" href="/71a7527e.html">ue4-linux-running-webrtc</a></li><li class="post-list-item"><a class="post-list-link" href="/8707cf2d.html">gis-coordinate</a></li><li class="post-list-item"><a class="post-list-link" href="/12016e7b.html">启动的时候复制jar包里面的文件出来，给jvm调用</a></li><li class="post-list-item"><a class="post-list-link" href="/8ad614a9.html">sso-auth2-jwt</a></li><li class="post-list-item"><a class="post-list-link" href="/bec1def7.html">ue4_linux_runing</a></li><li class="post-list-item"><a class="post-list-link" href="/18d2c52b.html">googlevoice保号，订阅广告短信和公共电话</a></li><li class="post-list-item"><a class="post-list-link" href="/fd4a70cc.html">常见的postgresql的函数</a></li><li class="post-list-item"><a class="post-list-link" href="/54f728db.html">ue4安卓打包</a></li><li class="post-list-item"><a class="post-list-link" href="/29702c78.html">sublime_shortcut</a></li><li class="post-list-item"><a class="post-list-link" href="/1a58ae58.html">python下载离线的网页以 gitbook上的某个页面</a></li><li class="post-list-item"><a class="post-list-link" href="/null.html">geomesa-input-error</a></li><li class="post-list-item"><a class="post-list-link" href="/6e6bd3bb.html">netty的简单上手使用</a></li><li class="post-list-item"><a class="post-list-link" href="/8cefd92d.html">使用青龙并添加jd的脚本</a></li><li class="post-list-item"><a class="post-list-link" href="/77e0f92d.html">hadoop_windows</a></li><li class="post-list-item"><a class="post-list-link" href="/47eff7d.html">idea2020.1.3</a></li><li class="post-list-item"><a class="post-list-link" href="/c66a3331.html">Linux常用命令参考手册</a></li><li class="post-list-item"><a class="post-list-link" href="/f85e694a.html">log-drive一次 java.io.IOException Connection reset by peer 故障排查</a></li><li class="post-list-item"><a class="post-list-link" href="/466081a0.html">ambari-server中postgress启动</a></li><li class="post-list-item"><a class="post-list-link" href="/4225d45e.html">docker搭建单机kafka</a></li><li class="post-list-item"><a class="post-list-link" href="/50c36cff.html">github的action上实例操作</a></li><li class="post-list-item"><a class="post-list-link" href="/cdcc4eae.html">分布式事务</a></li><li class="post-list-item"><a class="post-list-link" href="/d4fc710d.html">浏览器插件推荐(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/839087f3.html">windows 上的工具清单</a></li><li class="post-list-item"><a class="post-list-link" href="/e29592b7.html">ambari</a></li><li class="post-list-item"><a class="post-list-link" href="/cadd68a.html">书写技术文档的规范结合阮一峰的博客介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/ca3ef640.html">Linux使用fdisk挂载和初始化磁盘以华为云服务器为例</a></li><li class="post-list-item"><a class="post-list-link" href="/aba1fef8.html">docker容器导入导出和配置</a></li><li class="post-list-item"><a class="post-list-link" href="/6a9c1835.html">gis初入门</a></li><li class="post-list-item"><a class="post-list-link" href="/2ba9cf6c.html">dockerfile使用</a></li><li class="post-list-item"><a class="post-list-link" href="/3e75944c.html">编写Linux启动文件并设置为自启动使用systemctl</a></li><li class="post-list-item"><a class="post-list-link" href="/245877594.html">pgsql重要视图转载</a></li><li class="post-list-item"><a class="post-list-link" href="/3192111075.html">pgsql和mysql的对比和特性</a></li><li class="post-list-item"><a class="post-list-link" href="/3414469055.html">（转载）经验：什么影响了数据库查询速度、什么影响了MySQL性能</a></li><li class="post-list-item"><a class="post-list-link" href="/2302551430.html">es索引生命周期维护</a></li><li class="post-list-item"><a class="post-list-link" href="/2232115083.html">Ubuntu给外接设备修改分辨率</a></li><li class="post-list-item"><a class="post-list-link" href="/1581320389.html">Jenkins的遇到的坑</a></li><li class="post-list-item"><a class="post-list-link" href="/1327663525.html">树莓派下面搭建pgsql</a></li><li class="post-list-item"><a class="post-list-link" href="/803410763.html">知识管理工具</a></li><li class="post-list-item"><a class="post-list-link" href="/3468817301.html">ubuntu输出的分辨率</a></li><li class="post-list-item"><a class="post-list-link" href="/19126373.html">Git/GitHub 中文术语表</a></li><li class="post-list-item"><a class="post-list-link" href="/1341101137.html">将博客搬至CSDN</a></li><li class="post-list-item"><a class="post-list-link" href="/3807663978.html">activiti零零碎碎的记录</a></li><li class="post-list-item"><a class="post-list-link" href="/3494110652.html">ubuntu软件的配置</a></li><li class="post-list-item"><a class="post-list-link" href="/2974411664.html">网站推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/2572672426.html">acitiviti的NativeQuery</a></li><li class="post-list-item"><a class="post-list-link" href="/1501012444.html">ubuntu目前经常用到的命令</a></li><li class="post-list-item"><a class="post-list-link" href="/759123676.html">树莓派天翼云盘目录索引</a></li><li class="post-list-item"><a class="post-list-link" href="/552952049.html">vue中axios中post跨域SpringBoot获取不到RequestBody数据</a></li><li class="post-list-item"><a class="post-list-link" href="/1815339691.html">hexo的next主题换到Yelee(Yilia)</a></li><li class="post-list-item"><a class="post-list-link" href="/2045142583.html">使用yandex搭建自定义域名的邮件服务</a></li><li class="post-list-item"><a class="post-list-link" href="/1520204912.html">ubuntu进程(daemon)管理,启动和停止</a></li><li class="post-list-item"><a class="post-list-link" href="/2070834639.html">树莓派内网穿透</a></li><li class="post-list-item"><a class="post-list-link" href="/981520166.html">树莓派nginx代理转发到本机端口</a></li><li class="post-list-item"><a class="post-list-link" href="/1469044090.html">树莓派docker搭建配置</a></li><li class="post-list-item"><a class="post-list-link" href="/2385605860.html">树莓派设置用户和ssh,VN连接</a></li><li class="post-list-item"><a class="post-list-link" href="/3181160514.html">vue和element-ui初步使用</a></li><li class="post-list-item"><a class="post-list-link" href="/1664911364.html">VUE初级教程</a></li><li class="post-list-item"><a class="post-list-link" href="/2425517015.html">VScode优化和插件推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/3693735390.html">Linux下搭建vue环境以及出现No command 'vue'found</a></li><li class="post-list-item"><a class="post-list-link" href="/3269460028.html">提交文件MultipartFile后ZipEntry.size一直为-1</a></li><li class="post-list-item"><a class="post-list-link" href="/3534202997.html">ubuntu导致不能复制剪切板</a></li><li class="post-list-item"><a class="post-list-link" href="/745403789.html">activiti用法和结构</a></li><li class="post-list-item"><a class="post-list-link" href="/2197510555.html">activiti数据库的分类</a></li><li class="post-list-item"><a class="post-list-link" href="/571302738.html">虚拟机内部连vpn</a></li><li class="post-list-item"><a class="post-list-link" href="/5713027382.html">异步开发和事件总线开发的区别</a></li><li class="post-list-item"><a class="post-list-link" href="/230759535.html">ZUUL转发后导致文件乱码</a></li><li class="post-list-item"><a class="post-list-link" href="/1470057129.html">springboot 读取外部文件</a></li><li class="post-list-item"><a class="post-list-link" href="/18764620.html">申请教育邮箱和使用微软 OneDrive API 和腾讯云 SCF 免费搭建个人网盘</a></li><li class="post-list-item"><a class="post-list-link" href="/2127448358.html">Gnome插件安装和优化</a></li><li class="post-list-item"><a class="post-list-link" href="/18764621.html">Ubuntu下安装和初始化postgres</a></li><li class="post-list-item"><a class="post-list-link" href="/3861112470.html">aria2使用rpc下载百度云</a></li><li class="post-list-item"><a class="post-list-link" href="/4202359184.html">floccus利用坚果云WebDAV跨浏览器同步数据</a></li><li class="post-list-item"><a class="post-list-link" href="/4265857413.html">POST与PUT区别RESTFUL风格中</a></li><li class="post-list-item"><a class="post-list-link" href="/124395117.html">免费短信接码网站</a></li><li class="post-list-item"><a class="post-list-link" href="/1625103035.html">Ubuntu开发软件安装</a></li><li class="post-list-item"><a class="post-list-link" href="/3423376587.html">Hexo提交百度和Google收录站点</a></li><li class="post-list-item"><a class="post-list-link" href="/2125313135.html">Linux命令记录</a></li><li class="post-list-item"><a class="post-list-link" href="/1352061511.html">搭建云播基于cloud-torrent</a></li><li class="post-list-item"><a class="post-list-link" href="/2702077458.html">搭建orientDB</a></li><li class="post-list-item"><a class="post-list-link" href="/3716506550.html">折腾几个小时的Ubuntu启动出错</a></li><li class="post-list-item"><a class="post-list-link" href="/878762119.html">hexo优化</a></li><li class="post-list-item"><a class="post-list-link" href="/2802364883.html">检查Ubuntu开机的相关操作</a></li><li class="post-list-item"><a class="post-list-link" href="/7f98c9f2.html">搜狗输入法linux版  两个图标在托盘 tray</a></li><li class="post-list-item"><a class="post-list-link" href="/835633961.html">解决deepin-wine 下微信黑窗口问题</a></li><li class="post-list-item"><a class="post-list-link" href="/4262021452.html">docker 简单使用</a></li><li class="post-list-item"><a class="post-list-link" href="/1439793898.html">PHP学习笔记</a></li><li class="post-list-item"><a class="post-list-link" href="/78752914.html">我目前的Ubuntu软件</a></li><li class="post-list-item"><a class="post-list-link" href="/1097254589.html">ubuntu优化－onedrive</a></li><li class="post-list-item"><a class="post-list-link" href="/37058318.html">配置on-my-zsh</a></li><li class="post-list-item"><a class="post-list-link" href="/3350959125.html">Ubuntu下 intellj idea maven下载</a></li><li class="post-list-item"><a class="post-list-link" href="/3173742102.html">hexo常见命令</a></li><li class="post-list-item"><a class="post-list-link" href="/2693474031.html">Ubuntu优化--smb局域网分享</a></li><li class="post-list-item"><a class="post-list-link" href="/3419088444.html">Ubuntu折腾--优化wine 微信小黑框处理</a></li><li class="post-list-item"><a class="post-list-link" href="/3632233999.html">java实现图片压缩</a></li><li class="post-list-item"><a class="post-list-link" href="/6f432c85.html">Ajax运用的归纳整理</a></li><li class="post-list-item"><a class="post-list-link" href="/4288700677.html">S6新特性 和VUE的个人理解</a></li><li class="post-list-item"><a class="post-list-link" href="/2527336709.html">SpringCloud</a></li><li class="post-list-item"><a class="post-list-link" href="/2878480242.html">Ubuntu优化-输入中文和deepin-Win</a></li><li class="post-list-item"><a class="post-list-link" href="/2690029183.html">Ubuntu安装软件部分</a></li><li class="post-list-item"><a class="post-list-link" href="/4293079570.html">idea配置同步</a></li><li class="post-list-item"><a class="post-list-link" href="/9bad30c2.html">kibana完成的对Elasticsraech的处理</a></li><li class="post-list-item"><a class="post-list-link" href="/857262000000000.html">spring 整合回顾</a></li><li class="post-list-item"><a class="post-list-link" href="/2810139133.html">springAOP使用动态代理的简单实现</a></li><li class="post-list-item"><a class="post-list-link" href="/1278275595.html">springboot搭建</a></li><li class="post-list-item"><a class="post-list-link" href="/3343205230.html">spring处理响应的过程</a></li><li class="post-list-item"><a class="post-list-link" href="/1312199450.html">ubuntu优化-修改软件权限挂着磁盘</a></li><li class="post-list-item"><a class="post-list-link" href="/7e2892da.html">使用fileupload</a></li><li class="post-list-item"><a class="post-list-link" href="/1573622544.html">使用hexo搭建个人静态博客</a></li><li class="post-list-item"><a class="post-list-link" href="/46994988.html">使用vue-cli脚手架</a></li><li class="post-list-item"><a class="post-list-link" href="/fd8471fb.html">网上收集的关于spring特点的总结和spring介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/3642578636.html">最近折腾Ubuntu16的过程记录</a></li><li class="post-list-item"><a class="post-list-link" href="/3632233998.html">ES相关的知识总结一</a></li><li class="post-list-item"><a class="post-list-link" href="/3632233997.html">ES相关的知识总结二</a></li><li class="post-list-item"><a class="post-list-link" href="/1075226630.html">Spring定时任务</a></li><li class="post-list-item"><a class="post-list-link" href="/4d077bfe.html">关于泛型和Java的伪泛型</a></li></ul>
+
+
+
+
+    <script>
+        
+    </script>
+</div>
+      <footer id="footer">
+    <div class="outer">
+        <div id="footer-info">
+            <div class="footer-left">
+                <i class="fa fa-copyright"></i> 
+                2016-2025 leek
+            </div>
+            <div class="footer-right">
+                <a href="http://hexo.io/" target="_blank" title="快速、简洁且高效的博客框架">Hexo</a>  Theme <a href="https://github.com/MOxFIVE/hexo-theme-yelee" target="_blank" title="简而不减 Hexo 双栏博客主题  v3.5">Yelee</a> by leek <i class="fa fa-heart animated infinite pulse"></i>
+            </div>
+        </div>
+        
+            <div class="visit">
+                
+                    <span id="busuanzi_container_site_pv" style='display:none'>
+                        <span id="site-visit" title="本站到访数"><i class="fa fa-user" aria-hidden="true"></i><span id="busuanzi_value_site_uv"></span>
+                        </span>
+                    </span>
+                
+                
+                    <span>| </span>
+                
+                
+                    <span id="busuanzi_container_page_pv" style='display:none'>
+                        <span id="page-visit"  title="本页阅读量"><i class="fa fa-eye animated infinite pulse" aria-hidden="true"></i><span id="busuanzi_value_page_pv"></span>
+                        </span>
+                    </span>
+                
+            </div>
+        
+    </div>
+</footer>
+    </div>
+    
+<script data-main="/js/main.js" src="//s2.pstatp.com/cdn/require.js/2.2.0/require.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            var iPad = window.navigator.userAgent.indexOf('iPad');
+            if (iPad > -1 || $(".left-col").css("display") === "none") {
+                var bgColorList = ["#9db3f4", "#414141", "#e5a859", "#f5dfc6", "#c084a0", "#847e72", "#cd8390", "#996731"];
+                var bgColor = Math.ceil(Math.random() * (bgColorList.length - 1));
+                $("body").css({"background-color": bgColorList[bgColor], "background-size": "cover"});
+            }
+            else {
+                var backgroundnum = 5;
+                var backgroundimg = "url(/background/bg-x.jpg)".replace(/x/gi, Math.ceil(Math.random() * backgroundnum));
+                $("body").css({"background": backgroundimg, "background-attachment": "fixed", "background-size": "cover"});
+            }
+        })
+    </script>
+
+
+
+<!-- Google Analytics -->
+<script type="text/javascript">
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+ga('create', 'UA-144246563-1', 'auto');
+ga('send', 'pageview');
+
+</script>
+<!-- End Google Analytics -->
+
+
+
+<div class="scroll" id="scroll">
+    <a href="#" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    <a href="#comments" onclick="load$hide();" title="查看评论"><i class="fa fa-comments-o"></i></a>
+    <a href="#footer" title="转到底部"><i class="fa fa-arrow-down"></i></a>
+</div>
+<script>
+    // Open in New Window
+    
+        var oOpenInNew = {
+            
+            
+            
+             tags: ".article-tag a", 
+             categories: ".article-category a, a.tag-list-link", 
+            
+            
+            
+            
+             friends: "#js-friends a", 
+             socail: ".social a" 
+        }
+        for (var x in oOpenInNew) {
+            $(oOpenInNew[x]).attr("target", "_blank");
+        }
+    
+</script>
+
+    <script>
+        var originTitle = document.title;
+        var titleTime;
+        document.addEventListener("visibilitychange", function() {
+            if (document.hidden) {
+                document.title = "(つェ⊂) 我藏好了哦~ " + originTitle;
+                clearTimeout(titleTime);
+            }
+            else {
+                document.title = "(*´∇｀*) 被你发现啦~ " + originTitle;
+                titleTime = setTimeout(function() {
+                    document.title = originTitle;
+                }, 2000);
+            }
+        })
+    </script>
+
+<script async src="https://cdn.jsdelivr.net/gh/xaoxuu/cdn-busuanzi@2.3/js/busuanzi.pure.mini.js">
+</script>
+  </div>
+</body>
+</html>
