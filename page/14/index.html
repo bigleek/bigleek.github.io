@@ -269,6 +269,145 @@
 </nav>
       <div class="body-wrap">
   
+    <article id="post-think-about-cluster" class="article article-type-post" itemscope itemprop="blogPost">
+  
+    <div class="article-meta">
+      <a href="/2525ce5c.html" class="article-date">
+      <time datetime="2021-10-15T02:33:48.000Z" itemprop="datePublished">2021-10-15</time>
+</a>
+
+
+    </div>
+  
+  <div class="article-inner">
+    
+      <input type="hidden" class="isFancy" />
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2525ce5c.html">think-about-cluster</a>
+    </h1>
+  
+
+      </header>
+      
+    
+        <div class="article-entry" itemprop="articleBody">
+          
+                
+                            
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                                  
+                            
+                                
+                                <p><p>分布式集群</p>
+<p>分布式: 即拆分原有的功能,避免冗余和服务的耦合</p>
+<p>集群: 提供多台服务避免单点故障</p>
+<p>
+                              
+                          
+                    
+              <!-- 
+              
+              <p>分布式集群</p>
+<p>分布式: 即拆分原有的功能,避免冗余和服务的耦合</p>
+<p>集群: 提供多台服务避免单点故障</p>
+<p>使用分布式集群好处很多 避免某个服务出问题服务不受影响,同时提供多台性能没那么强的数据也成本更低,数据的分块和副本也能最大程度减少数据的丢失,<strong>单机io瓶颈</strong></p>
+<p>坏处就是: 开发成本 超时等待,不同节点数据的同步,分布式事务,grpc接口的各种可能情况</p>
+<p>通常会有3个以上的节点,数据过来会被分块和创建副本,同时会有选取机制或者是专门的服务负责协调数据的同步和客户端访问具体的数据节点</p>
+<p>下面举出比较有特点的分布式服务</p>
+<table>
+<thead>
+<tr>
+<th><strong>elasticsearch</strong></th>
+<th><strong>kafka</strong></th>
+<th><strong>hbase</strong></th>
+<th><strong>zookeeper</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>节点 datandoe coordinate数据 doc数据集 index数据分块 shard</td>
+<td>节点 broke数据 message数据集 topic数据集分块 partition replica例外消费者comsumer生产者 producter消费者组 comsumer-group元数据保存在zookeeper上</td>
+<td>节点 datanode数据</td>
+<td>节点 node选举半数以上有个master,存储元数据leaderfollower</td>
+</tr>
+<tr>
+<td>index：对外暴露的搜索单元，由一系列的shard组成。shard：es实际执行的单元，开始针对索引的写入和查询，都会拆分为segment：es里面完整的索引集合，由document和索引文件document：对应一天天数据translog: 事务日志</td>
+<td></td>
+<td>table：由多行数据组成region：由很多store组成，有多少个列族就有多少个storeStore: 由Memstore和StoreFile组成，一个列簇对应一个Store，包含在内存中的Memstore以及持久化到hdfs里的多个HFile，StoreFile的底层就是HFile，它是HFile的一个轻量级封装row, column, cell: 一个row由rowKey和多个column及其对应值组成，一张表的所有row都按rowkey的字典序由小到大排序，column由columnFamily和Qualifier组成，cell是row, column, timestamp, type, value等组成。HLog: 类似于ES的Translog，主要也是用于数据的恢复。</td>
+<td></td>
+</tr>
+<tr>
+<td>merge 索引 merge 分块</td>
+<td>rebalance 消费者rebalance topic 的推送</td>
+<td>为什么hbase会有列族 可以没有严格限定列的格式就是因为 hbase的</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>下面是补充</p>
+<h2 id="分布式系统常见异常问题"><a href="#分布式系统常见异常问题" class="headerlink" title="分布式系统常见异常问题"></a>分布式系统常见异常问题</h2><ul>
+<li><p>通信异常：网络不可用（消息延迟或者丢失），会导致分布式系统内部无法顺利进行一次网络通信进行沟通协调，所以可能造成多节点数据丢失和 状态不一致，还有可能造成数据乱序。解决方案：重试机制</p>
+</li>
+<li><p>网络分区：网络不连通，但各个子网络的内部网络是正常的，从而导致整个系统的网络环境被切分成了若干个孤立的区域，分布式系统就会出现局 部小集群造成数据不一致。解决方案：把数据状态不是最新的给下线掉</p>
+</li>
+<li><p>节点故障/机器宕机：服务器节点出现的宕机或”僵死”现象，这是常态，而不是异常。解决方案：数据副本协议，异步复制</p>
+</li>
+<li><p>分布式三态：即成功、失败和超时，分布式环境中的网络通信请求发送和结果响应都有可能丢失，所以请求发起方无法确定消息是否处理成功。分 布式系统的可用性：在用户能忍受的时间范围内，一定给出响应！解决方案：超时处理</p>
+</li>
+<li><p>存储数据丢失：对于有状态节点来说，数据丢失意味着状态丢失，通常只能从其他节点读取、恢复存储的状态。解决方案：副本协议</p>
+</li>
+</ul>
+<h2 id="2-3-分布式系统性能指标"><a href="#2-3-分布式系统性能指标" class="headerlink" title="2.3 分布式系统性能指标"></a>2.3 分布式系统性能指标</h2><ul>
+<li><p><strong>性能</strong>：下面三个性能指标（吞吐，延迟，并发）往往会相互制约，追求高吞吐的系统，往往很难做到低延迟；系统平均响应时间较长时，也很难提高 QPS。<em>系统的吞吐能力，指系统在某一时间可以处理的数据/请求总量，通常可以用系统每秒处理的总数据/总请求量来衡量； 系统的响应延迟，指系统完成某一功能需要使用的时间； 系统的并发能力，指系统可以同时完成某一功能的能力，通常也用QPS(query per second)来衡量。</em></p>
+</li>
+<li><p><strong>可用性</strong>：系统的可用性（availability）指系统在面对各种异常时可以正确提供服务的能力。系统的可用性可以用系统停服务的时间与正常服务的时间 的比例来衡量，也可以用某功能的失败次数与成功次数的比例来衡量。可用性是分布式的重要指标，衡量了系统的鲁棒性，是系统容错能力的体现。（5 个 9 的可靠性：一年只有 5 分钟的宕机时间！6 个 9 的可靠性，也就是 31 秒，99.9999%）</p>
+</li>
+<li><p><strong>可扩展性</strong>：系统的可扩展性（scalability）指分布式系统通过扩展集群机器规模提高系统性能（吞吐、延迟、并发）、存储容量、计算能力的特性。好 的分布式系统总在追求 “线性扩展性”，也就是使得系统的某一指标可以随着集群中的机器数量线性增长。最期望的情况：动态热部署</p>
+</li>
+<li><p><strong>一致性</strong>：分布式系统为了提高可用性，总是不可避免的使用副本的机制，从而引发副本一致性的问题。越是强的一致性的模型，对于用户使用来说使 用起来越简单。</p>
+</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="http://luochong.online/2021/06/11/ZooKeeper%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E5%88%86%E6%9E%90/">ZooKeeper架构设计分析/</a></p>
+
+               -->
+        </div>
+        
+    
+    <div class="article-info article-info-index">
+      
+      
+
+      <!--  -->
+
+
+      
+      <div class="clearfix"></div>
+    </div>
+    
+  </div>
+  
+</article>
+
+
+
+
+
+
+
+
+
+  
     <article id="post-think-about-data-structure" class="article article-type-post" itemscope itemprop="blogPost">
   
     <div class="article-meta">
@@ -1351,97 +1490,6 @@
 
 
   
-    <article id="post-pgsql-json-function" class="article article-type-post" itemscope itemprop="blogPost">
-  
-    <div class="article-meta">
-      <a href="/fd4a70cc.html" class="article-date">
-      <time datetime="2021-07-08T07:41:36.000Z" itemprop="datePublished">2021-07-08</time>
-</a>
-
-
-    </div>
-  
-  <div class="article-inner">
-    
-      <input type="hidden" class="isFancy" />
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/fd4a70cc.html">常见的postgresql的函数</a>
-    </h1>
-  
-
-      </header>
-      
-    
-        <div class="article-entry" itemprop="articleBody">
-          
-                
-                            
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  
-                            
-                                
-                                <p><p><a target="_blank" rel="noopener" href="http://www.postgres.cn/docs/10/functions-json.html">http://www.postgres.cn/docs/10/functions-json.html</a>   命令</p>
- <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">// 通过 数据函数来操作 字符串属性</span><br><span class="line"><span class="keyword">SELECT</span> jsonb_set(<span class="string">&#x27;&#123;&quot;rtime&quot;:&quot;2021-6-15 08:59:44&quot;,&quot;objid&quot;:&quot;001&quot;,&quot;addition&quot;:&#123;&quot;x&quot;:114.5379008,&quot;y&quot;:30.4835323,&quot;z&quot;:0&#125;&#125;&#x27;</span>,<span class="string">&#x27;&#123;addition,z&#125;&#x27;</span>,<span class="string">&#x27;12&#x27;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"> <span class="keyword">UPDATE</span> snspdw_position <span class="keyword">SET</span> <span class="keyword">content</span>= (jsonb_set(<span class="keyword">content</span>::jsonb,<span class="string">&#x27;&#123;directorytypecode&#125;&#x27;</span>,<span class="string">&#x27;&quot;947998009457774691&quot;&#x27;</span>::jsonb))</span><br><span class="line"></span><br><span class="line">//updata 字符串数据</span><br><span class="line"><span class="keyword">UPDATE</span> biz_object <span class="keyword">set</span> confjson = (jsonb_set(confjson::jsonb,<span class="string">&#x27;&#123;directorytypecode&#125;&#x27;</span>,<span class="string">&#x27;&quot;947998009457774691&quot;&#x27;</span>::jsonb)),directorytypecode = <span class="string">&#x27;947998009457774691&#x27;</span></span><br><span class="line">	<span class="keyword">where</span> modelcode = <span class="string">&#x27;829609839767532682&#x27;</span> <span class="keyword">and</span> objectcode = <span class="string">&#x27;948118654552248419&#x27;</span>;</span><br><span class="line">	</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">// 根据 官网提供的实例测试</span><br><span class="line"><span class="keyword">SELECT</span> jsonb_set(<span class="string">&#x27;&#123;&quot;a&quot;:[null,&#123;&quot;b&quot;:[1,2]&#125;]&#125;&#x27;</span>, <span class="string">&#x27;&#123;a,1,b,1000&#125;&#x27;</span>, jsonb <span class="string">&#x27;3&#x27;</span>, <span class="literal">true</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">select</span> <span class="keyword">version</span>()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">SELECT</span> jsonb_set(<span class="string">&#x27;&#123;&quot;rtime&quot;:&quot;2021-6-15 08:59:44&quot;,&quot;objid&quot;:&quot;001&quot;,&quot;addition&quot;:&#123;&quot;x&quot;:114.5379008,&quot;y&quot;:30.4835323,&quot;z&quot;:0&#125;&#125;&#x27;</span>, <span class="string">&#x27;$.payFundAcc.addition.z&#x27;</span>, <span class="string">&#x27;3&#x27;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"> &#123;<span class="string">&quot;tel&quot;</span>: <span class="number">13249872314</span>, <span class="string">&quot;name&quot;</span>: <span class="string">&quot;Mike&quot;</span>, <span class="string">&quot;address&quot;</span>: <span class="string">&quot;Guangzhou&quot;</span>&#125;  json_set(<span class="keyword">data</span>,<span class="string">&quot;&#123;address&#125;&quot;</span>,<span class="string">&quot;Guangzhou&quot;</span>) </span><br><span class="line"> <span class="keyword">SELECT</span> jsonb_set(<span class="string">&#x27;&#123;&quot;tel&quot;: 13249872314, &quot;name&quot;: &quot;Mike&quot;, &quot;address&quot;: &quot;Guangzhou&quot;&#125;&#x27;</span>,<span class="string">&#x27;&#123;address&#125;&#x27;</span>,<span class="string">&#x27;&quot;hahah&quot;&#x27;</span>)</span><br><span class="line"></span><br><span class="line"> <span class="keyword">SELECT</span> jsonb_set(<span class="string">&#x27;&#123;&quot;rtime&quot;:&quot;2021-6-15 08:59:44&quot;,&quot;objid&quot;:&quot;001&quot;,&quot;addition&quot;:&#123;&quot;x&quot;:114.5379008,&quot;y&quot;:30.4835323,&quot;z&quot;:0&#125;&#125;&#x27;</span>,<span class="string">&#x27;&#123;addition,z&#125;&#x27;</span>,<span class="string">&#x27;12&#x27;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"> <span class="keyword">SELECT</span> <span class="string">&#x27;&#123;&quot;tel&quot;: 13249872314, &quot;name&quot;: &quot;Mike&quot;, &quot;address&quot;: &quot;Guangzhou&quot;&#125;&#x27;</span>::jsonb</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<p>
-                              
-                          
-                    
-              <!-- 
-              
-              <p><a target="_blank" rel="noopener" href="http://www.postgres.cn/docs/10/functions-json.html">http://www.postgres.cn/docs/10/functions-json.html</a>   命令</p>
- <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">// 通过 数据函数来操作 字符串属性</span><br><span class="line"><span class="keyword">SELECT</span> jsonb_set(<span class="string">&#x27;&#123;&quot;rtime&quot;:&quot;2021-6-15 08:59:44&quot;,&quot;objid&quot;:&quot;001&quot;,&quot;addition&quot;:&#123;&quot;x&quot;:114.5379008,&quot;y&quot;:30.4835323,&quot;z&quot;:0&#125;&#125;&#x27;</span>,<span class="string">&#x27;&#123;addition,z&#125;&#x27;</span>,<span class="string">&#x27;12&#x27;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"> <span class="keyword">UPDATE</span> snspdw_position <span class="keyword">SET</span> <span class="keyword">content</span>= (jsonb_set(<span class="keyword">content</span>::jsonb,<span class="string">&#x27;&#123;directorytypecode&#125;&#x27;</span>,<span class="string">&#x27;&quot;947998009457774691&quot;&#x27;</span>::jsonb))</span><br><span class="line"></span><br><span class="line">//updata 字符串数据</span><br><span class="line"><span class="keyword">UPDATE</span> biz_object <span class="keyword">set</span> confjson = (jsonb_set(confjson::jsonb,<span class="string">&#x27;&#123;directorytypecode&#125;&#x27;</span>,<span class="string">&#x27;&quot;947998009457774691&quot;&#x27;</span>::jsonb)),directorytypecode = <span class="string">&#x27;947998009457774691&#x27;</span></span><br><span class="line">	<span class="keyword">where</span> modelcode = <span class="string">&#x27;829609839767532682&#x27;</span> <span class="keyword">and</span> objectcode = <span class="string">&#x27;948118654552248419&#x27;</span>;</span><br><span class="line">	</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">// 根据 官网提供的实例测试</span><br><span class="line"><span class="keyword">SELECT</span> jsonb_set(<span class="string">&#x27;&#123;&quot;a&quot;:[null,&#123;&quot;b&quot;:[1,2]&#125;]&#125;&#x27;</span>, <span class="string">&#x27;&#123;a,1,b,1000&#125;&#x27;</span>, jsonb <span class="string">&#x27;3&#x27;</span>, <span class="literal">true</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">select</span> <span class="keyword">version</span>()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">SELECT</span> jsonb_set(<span class="string">&#x27;&#123;&quot;rtime&quot;:&quot;2021-6-15 08:59:44&quot;,&quot;objid&quot;:&quot;001&quot;,&quot;addition&quot;:&#123;&quot;x&quot;:114.5379008,&quot;y&quot;:30.4835323,&quot;z&quot;:0&#125;&#125;&#x27;</span>, <span class="string">&#x27;$.payFundAcc.addition.z&#x27;</span>, <span class="string">&#x27;3&#x27;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"> &#123;<span class="string">&quot;tel&quot;</span>: <span class="number">13249872314</span>, <span class="string">&quot;name&quot;</span>: <span class="string">&quot;Mike&quot;</span>, <span class="string">&quot;address&quot;</span>: <span class="string">&quot;Guangzhou&quot;</span>&#125;  json_set(<span class="keyword">data</span>,<span class="string">&quot;&#123;address&#125;&quot;</span>,<span class="string">&quot;Guangzhou&quot;</span>) </span><br><span class="line"> <span class="keyword">SELECT</span> jsonb_set(<span class="string">&#x27;&#123;&quot;tel&quot;: 13249872314, &quot;name&quot;: &quot;Mike&quot;, &quot;address&quot;: &quot;Guangzhou&quot;&#125;&#x27;</span>,<span class="string">&#x27;&#123;address&#125;&#x27;</span>,<span class="string">&#x27;&quot;hahah&quot;&#x27;</span>)</span><br><span class="line"></span><br><span class="line"> <span class="keyword">SELECT</span> jsonb_set(<span class="string">&#x27;&#123;&quot;rtime&quot;:&quot;2021-6-15 08:59:44&quot;,&quot;objid&quot;:&quot;001&quot;,&quot;addition&quot;:&#123;&quot;x&quot;:114.5379008,&quot;y&quot;:30.4835323,&quot;z&quot;:0&#125;&#125;&#x27;</span>,<span class="string">&#x27;&#123;addition,z&#125;&#x27;</span>,<span class="string">&#x27;12&#x27;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"> <span class="keyword">SELECT</span> <span class="string">&#x27;&#123;&quot;tel&quot;: 13249872314, &quot;name&quot;: &quot;Mike&quot;, &quot;address&quot;: &quot;Guangzhou&quot;&#125;&#x27;</span>::jsonb</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-
-
-
-
-
-
-
-
-
-               -->
-        </div>
-        
-    
-    <div class="article-info article-info-index">
-      
-      
-
-      <!--  -->
-
-
-      
-      <div class="clearfix"></div>
-    </div>
-    
-  </div>
-  
-</article>
-
-
-
-
-
-
-
-
-
-  
   
     <nav id="page-nav">
       <a class="extend prev" rel="prev" href="/page/13/"> 上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/12/">12</a><a class="page-number" href="/page/13/">13</a><span class="page-number current">14</span><a class="page-number" href="/page/15/">15</a><a class="page-number" href="/page/16/">16</a><span class="space">&hellip;</span><a class="page-number" href="/page/25/">25</a><a class="extend next" rel="next" href="/page/15/">下一页 </a>
@@ -1453,7 +1501,7 @@
         <div id="footer-info">
             <div class="footer-left">
                 <i class="fa fa-copyright"></i> 
-                2016-2025 leek
+                2016-2026 leek
             </div>
             <div class="footer-right">
                 <a href="http://hexo.io/" target="_blank" title="快速、简洁且高效的博客框架">Hexo</a>  Theme <a href="https://github.com/MOxFIVE/hexo-theme-yelee" target="_blank" title="简而不减 Hexo 双栏博客主题  v3.5">Yelee</a> by leek <i class="fa fa-heart animated infinite pulse"></i>

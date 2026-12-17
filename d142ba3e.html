@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="format-detection" content="telephone=no" />
+<meta name="author" content="leek" />
+
+
+
+<meta name="description" content="飞樰 阿里云 AgentCore 2026年12月15日 16:31 原文地址: RSI 时代下 Agent 架构选型与调优的思考、经验、方法论 本文已收录至开源项目 Agent Handbook，文末点击阅读原文，收藏为您的 Agent 知识库。 时间过得真快啊，转眼已经来到了 2026 年的最后一个月，今年真的是 开了加速键 的一年，也是各类 AI 技术 和 Agent 应用爆发 的一年。 时">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RSI 时代下 Agent 架构选型与调优的思考、经验、方法论(转载)">
+<meta property="og:url" content="https://imlike.cc/d142ba3e.html">
+<meta property="og:site_name" content="leek 自留地">
+<meta property="og:description" content="飞樰 阿里云 AgentCore 2026年12月15日 16:31 原文地址: RSI 时代下 Agent 架构选型与调优的思考、经验、方法论 本文已收录至开源项目 Agent Handbook，文末点击阅读原文，收藏为您的 Agent 知识库。 时间过得真快啊，转眼已经来到了 2026 年的最后一个月，今年真的是 开了加速键 的一年，也是各类 AI 技术 和 Agent 应用爆发 的一年。 时">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://imlike.cc/img/640.png">
+<meta property="og:image" content="https://imlike.cc/img/img_1.png">
+<meta property="og:image" content="https://imlike.cc/img/img_2.png">
+<meta property="og:image" content="https://imlike.cc/img/img_3.png">
+<meta property="og:image" content="https://imlike.cc/img/img_4.png">
+<meta property="og:image" content="https://imlike.cc/img/img_5.png">
+<meta property="og:image" content="https://imlike.cc/img/img_6.png">
+<meta property="og:image" content="https://imlike.cc/img/img_7.png">
+<meta property="og:image" content="https://imlike.cc/img/img_8.png">
+<meta property="article:published_time" content="2026-12-17T09:56:27.000Z">
+<meta property="article:modified_time" content="2026-12-17T10:12:00.712Z">
+<meta property="article:author" content="leek">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://imlike.cc/img/640.png">
+
+<link rel="apple-touch-icon" href= "/apple-touch-icon.png">
+
+
+    <link rel="alternate" href="/atom.xml" title="leek 自留地" type="application/atom+xml">
+
+
+
+    <link rel="shortcut icon" href="pics/g.jpg">
+
+
+
+    <link href="//s2.pstatp.com/cdn/animate.css/3.5.1/animate.min.css" rel="stylesheet">
+
+
+
+    <link href="//s2.pstatp.com/cdn/fancybox/2.1.5/jquery.fancybox.min.css" rel="stylesheet">
+
+
+
+    <script src="//s2.pstatp.com/cdn/pace/1.0.2/pace.min.js"></script>
+    <link href="//s2.pstatp.com/cdn/pace/1.0.2/themes/blue/pace-theme-minimal.css" rel="stylesheet">
+
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+
+
+<link href="//s2.pstatp.com/cdn/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+
+
+<title>RSI 时代下 Agent 架构选型与调优的思考、经验、方法论(转载) | leek 自留地</title>
+
+<script src="//s2.pstatp.com/cdn/jquery/2.2.4/jquery.min.js"></script>
+<script src="//s2.pstatp.com/cdn/clipboard.js/1.5.10/clipboard.min.js"></script>
+
+<script>
+    var yiliaConfig = {
+        fancybox: true,
+        animate: true,
+        isHome: false,
+        isPost: true,
+        isArchive: false,
+        isTag: false,
+        isCategory: false,
+        fancybox_js: "//s2.pstatp.com/cdn/fancybox/2.1.5/jquery.fancybox.min.js",
+        scrollreveal: "//s2.pstatp.com/cdn/scrollReveal.js/3.1.4/scrollreveal.min.js",
+        search: true
+    }
+</script>
+
+
+    <script> yiliaConfig.jquery_ui = [false]; </script>
+
+
+
+    <script> yiliaConfig.rootUrl = "\/";</script>
+
+
+
+
+
+
+<meta name="generator" content="Hexo 5.2.0"></head>
+<body>
+  <div id="container">
+    <div class="left-col">
+    <div class="overlay"></div>
+<div class="intrude-less">
+    <header id="header" class="inner">
+        <a href="/" class="profilepic">
+            <img src="https://pic.superbed.cn/item/5c9f2d213a213b04176522d4" class="animated zoomIn">
+        </a>
+        <hgroup>
+          <h1 class="header-author"><a href="/"></a></h1>
+        </hgroup>
+
+        
+
+        
+            <form id="search-form">
+            <input type="text" id="local-search-input" name="q" placeholder="search..." class="search form-control" autocomplete="off" autocorrect="off" searchonload="true" />
+            <i class="fa fa-times" onclick="resetSearch()"></i>
+            </form>
+            <div id="local-search-result"></div>
+            <p class='no-result'>No results found <i class='fa fa-spinner fa-pulse'></i></p>
+        
+
+
+        
+            <div id="switch-btn" class="switch-btn">
+                <div class="icon">
+                    <div class="icon-ctn">
+                        <div class="icon-wrap icon-house" data-idx="0">
+                            <div class="birdhouse"></div>
+                            <div class="birdhouse_holes"></div>
+                        </div>
+                        <div class="icon-wrap icon-ribbon hide" data-idx="1">
+                            <div class="ribbon"></div>
+                        </div>
+                        
+                        <div class="icon-wrap icon-link hide" data-idx="2">
+                            <div class="loopback_l"></div>
+                            <div class="loopback_r"></div>
+                        </div>
+                        
+                        
+                        <div class="icon-wrap icon-me hide" data-idx="3">
+                            <div class="user"></div>
+                            <div class="shoulder"></div>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+                <div class="tips-box hide">
+                    <div class="tips-arrow"></div>
+                    <ul class="tips-inner">
+                        <li>菜单</li>
+                        <li>标签</li>
+                        
+                        <li>友情链接</li>
+                        
+                        
+                        <li>关于我</li>
+                        
+                    </ul>
+                </div>
+            </div>
+        
+
+        <div id="switch-area" class="switch-area">
+            <div class="switch-wrap">
+                <section class="switch-part switch-part1">
+                    <nav class="header-menu">
+                        <ul>
+                        
+                            <li><a href="/">主页</a></li>
+                        
+                            <li><a href="/archives/">所有文章</a></li>
+                        
+                            <li><a href="/tags/">标签云</a></li>
+                        
+                            <li><a href="/about/">关于我</a></li>
+                        
+                        </ul>
+                    </nav>
+                    <nav class="header-nav">
+                        <ul class="social">
+                            
+                                <a class="fa Email" href="mailto:s@yandex.com" title="Email"></a>
+                            
+                                <a class="fa GitHub" target="_blank" rel="noopener" href="https://github.com/bigleek" title="GitHub"></a>
+                            
+                                <a class="fa RSS" href="/atom.xml" title="RSS"></a>
+                            
+                                <a class="fa Google" target="_blank" rel="noopener" href="https://plus.google.com/bigleekcode" title="Google"></a>
+                            
+                        </ul>
+                    </nav>
+                </section>
+                
+                
+                <section class="switch-part switch-part2">
+                    <div class="widget tagcloud" id="js-tagcloud">
+                        <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/Java/" rel="tag">Java</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Yelee/" rel="tag">Yelee</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Yilia/" rel="tag">Yilia</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/activiti/" rel="tag">activiti</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/alist/" rel="tag">alist</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/axios/" rel="tag">axios</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/binary/" rel="tag">binary</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ceph/" rel="tag">ceph</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/clickhouse/" rel="tag">clickhouse</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/cloud/" rel="tag">cloud</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/container/" rel="tag">container</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/deepin/" rel="tag">deepin</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/docker/" rel="tag">docker</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/elasticsearch/" rel="tag">elasticsearch</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/elasticsraech/" rel="tag">elasticsraech</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/es6/" rel="tag">es6</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/flyio/" rel="tag">flyio</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/gdal/" rel="tag">gdal</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/git/" rel="tag">git</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/github/" rel="tag">github</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/gitlab/" rel="tag">gitlab</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/gnome/" rel="tag">gnome</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/hexo/" rel="tag">hexo</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/hexo%E4%B8%BB%E9%A2%98/" rel="tag">hexo主题</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/intellj/" rel="tag">intellj</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/java/" rel="tag">java</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/jdk/" rel="tag">jdk</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/jenkins/" rel="tag">jenkins</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/k8s/" rel="tag">k8s</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/kibana/" rel="tag">kibana</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/kubernetes/" rel="tag">kubernetes</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/kuboard/" rel="tag">kuboard</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/linux/" rel="tag">linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/mail/" rel="tag">mail</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/maven/" rel="tag">maven</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/nas/" rel="tag">nas</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/nginx/" rel="tag">nginx</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/no-ad/" rel="tag">no_ad</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/npm/" rel="tag">npm</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/onedrive/" rel="tag">onedrive</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/orientDb/" rel="tag">orientDb</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/php/" rel="tag">php</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/post/" rel="tag">post</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/postgres/" rel="tag">postgres</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/put/" rel="tag">put</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/repost/" rel="tag">repost</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/spotify/" rel="tag">spotify</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/spring/" rel="tag">spring</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/springboot/" rel="tag">springboot</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/springcloud/" rel="tag">springcloud</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/sublime/" rel="tag">sublime</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/thunderbolt/" rel="tag">thunderbolt</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ubuntu/" rel="tag">ubuntu</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vmware/" rel="tag">vmware</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vpn/" rel="tag">vpn</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vscode/" rel="tag">vscode</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vue/" rel="tag">vue</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vue-cli/" rel="tag">vue-cli</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/webdav/" rel="tag">webdav</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/windows/" rel="tag">windows</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/wine/" rel="tag">wine</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/yandex/" rel="tag">yandex</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/zsh/" rel="tag">zsh</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%BA%91%E6%92%AD/" rel="tag">云播</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F/" rel="tag">内网穿透</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%8A%A0%E9%80%9F/" rel="tag">加速</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%9D%9A%E6%9E%9C%E4%BA%91/" rel="tag">坚果云</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%9F%9F%E5%90%8D/" rel="tag">域名</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%A4%A9%E7%BF%BC%E4%BA%91/" rel="tag">天翼云</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BC%80%E5%8F%91/" rel="tag">开发</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%8E%A8%E8%8D%90/" rel="tag">推荐</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%90%9C%E7%8B%97%E8%BE%93%E5%85%A5%E6%B3%95/" rel="tag">搜狗输入法</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%90%AC%E5%AE%B6/" rel="tag">搬家</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%A0%91%E8%8E%93%E6%B4%BE/" rel="tag">树莓派</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/" rel="tag">知识管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%BD%91%E7%AB%99/" rel="tag">网站</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%85%BE%E8%AE%AF%E4%BA%91/" rel="tag">腾讯云</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%A7%86%E9%A2%91%E6%B5%81/" rel="tag">视频流</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%B5%84%E6%BA%90/" rel="tag">资源</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%BD%AC%E8%BD%BD/" rel="tag">转载</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%BD%AF%E4%BB%B6/" rel="tag">软件</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%BD%AF%E4%BB%B6%E9%85%8D%E7%BD%AE/" rel="tag">软件配置</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E9%82%AE%E4%BB%B6%E6%9C%8D%E5%8A%A1/" rel="tag">邮件服务</a></li></ul>
+                    </div>
+                </section>
+                
+                
+                
+                <section class="switch-part switch-part3">
+                    <div id="js-friends">
+                    
+                      <a class="main-nav-link switch-friends-link" href="https://imlike.cc/page.html">镜像网站导航</a>
+                    
+                      <a class="main-nav-link switch-friends-link" target="_blank" rel="noopener" href="https://imcyc.cn/">Morty</a>
+                    
+                    </div>
+                </section>
+                
+
+                
+                
+                <section class="switch-part switch-part4">
+                
+                    <div id="js-aboutme">平时零散的知识</div>
+                </section>
+                
+            </div>
+        </div>
+    </header>                
+</div>
+    </div>
+    <div class="mid-col">
+      <nav id="mobile-nav">
+      <div class="overlay">
+          <div class="slider-trigger"></div>
+          <h1 class="header-author js-mobile-header hide"><a href="/" title="回到主页"></a></h1>
+      </div>
+    <div class="intrude-less">
+        <header id="header" class="inner">
+            <a href="/" class="profilepic">
+                <img src="https://pic.superbed.cn/item/5c9f2d213a213b04176522d4" class="animated zoomIn">
+            </a>
+            <hgroup>
+              <h1 class="header-author"><a href="/" title="回到主页"></a></h1>
+            </hgroup>
+            
+            <nav class="header-menu">
+                <ul>
+                
+                    <li><a href="/">主页</a></li>
+                
+                    <li><a href="/archives/">所有文章</a></li>
+                
+                    <li><a href="/tags/">标签云</a></li>
+                
+                    <li><a href="/about/">关于我</a></li>
+                
+                <div class="clearfix"></div>
+                </ul>
+            </nav>
+            <nav class="header-nav">
+                        <ul class="social">
+                            
+                                <a class="fa Email" target="_blank" href="mailto:s@yandex.com" title="Email"></a>
+                            
+                                <a class="fa GitHub" target="_blank" href="https://github.com/bigleek" title="GitHub"></a>
+                            
+                                <a class="fa RSS" target="_blank" href="/atom.xml" title="RSS"></a>
+                            
+                                <a class="fa Google" target="_blank" href="https://plus.google.com/bigleekcode" title="Google"></a>
+                            
+                        </ul>
+            </nav>
+        </header>                
+    </div>
+    <link class="menu-list" tags="标签" friends="友情链接" about="关于我"/>
+</nav>
+      <div class="body-wrap"><article id="post-RSI-时代下-Agent-架构选型与调优的思考、经验、方法论" class="article article-type-post" itemscope itemprop="blogPost">
+  
+    <div class="article-meta">
+      <a href="/d142ba3e.html" class="article-date">
+      <time datetime="2026-12-17T09:56:27.000Z" itemprop="datePublished">2026-12-17</time>
+</a>
+
+
+    </div>
+  
+  <div class="article-inner">
+    
+      <input type="hidden" class="isFancy" />
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="article-title" itemprop="name">
+      RSI 时代下 Agent 架构选型与调优的思考、经验、方法论(转载)
+    </h1>
+  
+
+      </header>
+      
+      <div class="article-info article-info-post">
+        
+
+        <!--  -->
+
+
+        <div class="clearfix"></div>
+      </div>
+      
+    
+        <div class="article-entry" itemprop="articleBody">
+          
+                  
+    <div id="toc" class="toc-article">
+        <strong class="toc-title">文章目录</strong>
+        
+            <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%83%BDRSI%E6%97%B6%E4%BB%A3%E4%BA%86%EF%BC%8C%E8%BF%98%E9%9C%80%E8%A6%81%E5%AD%A6%E4%B9%A0%E8%B0%83%E4%BC%98%E6%96%B9%E6%B3%95%E8%AE%BA%E5%90%97%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">都RSI时代了，还需要学习调优方法论吗？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Prompt%E3%80%81Skill%E3%80%81Knowledge%E3%80%81Memory%EF%BC%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%80%8E%E4%B9%88%E6%94%BE%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">Prompt、Skill、Knowledge、Memory：提示词怎么放？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Skill-%E4%B8%AD%E7%9A%84-Prompt%EF%BC%9A%E5%8F%AF%E5%A4%8D%E7%94%A8%E6%B5%81%E7%A8%8B%E7%9A%84%E6%A0%87%E5%87%86%E5%8C%96%E5%B0%81%E8%A3%85"><span class="toc-number">3.</span> <span class="toc-text">Skill 中的 Prompt：可复用流程的标准化封装</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#API%E3%80%81MCP%E3%80%81Script%E3%80%81CLI%EF%BC%9A%E5%B7%A5%E5%85%B7%E6%80%8E%E4%B9%88%E9%80%89%E5%9E%8B"><span class="toc-number">4.</span> <span class="toc-text">API、MCP、Script、CLI：工具怎么选型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Skill-vs-Multi-Agent-vs-Sub-Agent%EF%BC%9A%E5%A4%9A%E6%96%B9%E5%A6%82%E4%BD%95%E5%8D%8F%E5%90%8C"><span class="toc-number">5.</span> <span class="toc-text">Skill vs Multi-Agent vs Sub-Agent：多方如何协同</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%AA%8C%E8%AF%81%E8%AF%84%E6%B5%8B%EF%BC%9A%E4%B8%80%E5%88%87%E6%9E%B6%E6%9E%84%E9%80%89%E5%9E%8B%E6%9C%80%E7%BB%88%E9%83%BD%E8%A6%81%E5%9B%9E%E5%BD%92%E6%95%88%E6%9E%9C"><span class="toc-number">6.</span> <span class="toc-text">验证评测：一切架构选型最终都要回归效果</span></a></li></ol>
+        
+    </div>
+    <style>
+        .left-col .switch-btn,
+        .left-col .switch-area {
+            display: none;
+        }
+        .toc-level-3 i,
+        .toc-level-3 ol {
+            display: none !important;
+        }
+    </style>
+
+    <input type="button" id="tocButton" value="隐藏目录"  title="点击按钮隐藏或者显示文章目录">
+
+    <script>
+        yiliaConfig.toc = ["隐藏目录", "显示目录", !!"false"];
+    </script>
+
+                  <p>飞樰 阿里云 AgentCore <em>2026年12月15日 16:31</em></p>
+<p>原文地址: <a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517795&idx=1&sn=29bf7bb8d61d3a78780c68a5567b5995&poc_token=HOW0I2uj5mu_AnGD_NjzoF1g4rnCuMHmkx0HEwOF">RSI 时代下 Agent 架构选型与调优的思考、经验、方法论</a></p>
+<p>本文已收录至开源项目 Agent Handbook，文末点击阅读原文，收藏为您的 Agent 知识库。</p>
+<p>时间过得真快啊，转眼已经来到了 2026 年的最后一个月，今年真的是 <strong>开了加速键</strong> 的一年，也是各类 <strong>AI 技术</strong> 和 <strong>Agent 应用爆发</strong> 的一年。</p>
+<p>时至今日，Agent 的各类基础设施和技术组件已经比较丰富了，而且技术范式也在日渐成熟，LangChain 的一篇文章《The Anatomy of an Agent Harness》<sup>&#91;1&#93;</sup>里概括成了一个公式，叫“<strong>Agent = Model + Harness</strong>”。这里的 Harness 就包括了 Prompt、Skill、Tool、沙箱（Sandbox）、文件系统（File System）、Sub-Agent等等。即使是 <strong>同一个模型，换一种 Harness 的组合方式，效果就很可能完全不一样</strong> 。</p>
+<p>他们在《Improving Deep Agents with Harness Engineering》<sup>&#91;2&#93;</sup>这篇文章里做过一次对比：把模型始终固定为 GPT-5.2-Codex，但是调整了提示词、工具、中间件和推理预算后，在 Terminal-Bench 2.0 上的得分就从 52.8% 提到了 66.5%，直接 <strong>提高了 13.7 个百分点</strong> 。这说明 <strong>对 Agent Harness 的优化 ROI 还是很高的</strong> 。</p>
+<p>然而，也正是因为 Agent Harness 中的组件太多，所以变量也太多，优化空间虽然大，但同样地，也 <strong>把 Agent 效果调优的复杂度也大大增加了</strong> 。想要从这些错综复杂的排列组合中找到影响效果的 <strong>关键因素</strong> ，并且把它调整成一个更好的排列组合，确实是一件比较难的事，甚至还很容易出现 <strong>越优化效果越差</strong> 的情况。</p>
+<p>因此，在2026年最后一个月的这个时间节点，再次 <strong>总结一下现阶段 Agent 调优的方法论、思考以及踩坑经验</strong> 。</p>
+<h2 id="都RSI时代了，还需要学习调优方法论吗？"><a href="#都RSI时代了，还需要学习调优方法论吗？" class="headerlink" title="都RSI时代了，还需要学习调优方法论吗？"></a>都RSI时代了，还需要学习调优方法论吗？</h2><p>看到这里，肯定会有人说：“都 RSI 时代了，还需要学什么调优？”、“直接让 AI 一把梭”、“AI时代，只要你学得够慢，你就不用学了”等等。我知道你很急，但你先别急，听我给你细细讲来。</p>
+<p>前两年的时候，Agent的技术范式相对来讲还比较简单，基本上就是 <strong>大模型的 Prompt + 工具调用</strong> 。无非工具调用的方式有 API、MCP，或者有一些是 Workflow 等等。但现在呢，除了这些基本的调用方式之外，还多了非常多的概念，比如说 <strong>Skill、Memory、Context、SubAgent、Knowledge、LLM-Wiki</strong> 等等，还包括一些 <strong>Sandbox</strong> 沙箱环境、文件系统。工具的类型也从原来的 API、MCP，到 Skill 里的脚本、CLI 等等，让大家有点挑花了眼。</p>
+<p>在这种状态之下，在用 Agent 的过程中就很自然而然的出现一个问题： <strong>搞不清哪些内容更适合放在什么地方，也就是技术选型成了一个痛点</strong> ，而且选择了错误的技术选型，就很容易陷入 <strong>调不到最优解</strong> 的状态。也就是说，这些技术本身是没问题的，内容本身也是没问题的，但是 <strong>放错了位置、出现了“错配”</strong> ，就可能导致 Agent 效果并没有那么出彩。也有的同学，可能花了很大的精力去做了一些技术方案，但效果并不是很好，这也并不是说没有真正下功夫去做，也不一定是写的经验、流程有问题，而是 <strong>可能努力错了方向，没有抓到重点上去</strong> 。</p>
+<p>讲到开头那个问题，既然人工调优调不上去，那就用 <strong>RSI 自进化</strong> 啊，“让 AI 优化 AI”。但是呢，根据我的观察，大多数使用 “AI 优化 AI ”，都是快速的构建了一批 <strong>60 分的、可以跑通的、看起来像那么回事</strong> 的 Agent，然后很快就优化不上去了，然后出现“<strong>一顿优化猛如虎，最后效果原地杵</strong>”的情况。这是为啥呢？</p>
+<p><img src="../img/640.png" alt="图片"></p>
+<p>这是因为基于 LLM 的这种 <strong>RSI 自进化</strong> 跟 <strong>模型训练</strong> 其实还有点 <strong>本质差异</strong> 。模型训练是通过梯度下降的方式去调优的，它先把所有的文本都转成了可计算的向量，然后在向量空间去寻找最优值。它是可计算、可导的，所以模型训练能够相对精确地去调整参数里面的权重，来实现一个相对可控的收敛优化。但是现在的 RSI 或者自进化，都是围绕着文本空间去进行优化。 <strong>文本就是字符串，是不可计算的</strong> ，完全是靠大模型类似于 <strong>“抽卡”</strong> 的方式，不停地去产出各种各样的“变种”，然后从中找到哪些可能更好的版本，这就是纯抽“盲盒”了，而且还挺大概率抽出不好的版本。所以，完全交给 AI 自己去抽卡肯定就“<strong>不现实”</strong> 了。</p>
+<p>因此，要想做好 RSI，除了要能够拿到 Agent 运行过程的 Trace<sup>&#91;16&#93;</sup>，从中去挖掘到一些可优化、迭代的点，以及设计一套好的 RSI 自进化框架之外，非常重要的一点是： <strong>AI 需要知道在什么场景下应该如何去优化</strong> ，也就是 AI 缺少一些“最佳实践”。其实怎么去写提示词、怎么去写一个Skill、怎么去构建一个 Workflow，这对模型来说都是不难的，并且是轻而易举的。但问题是， <strong>怎么调出一个“好的提示词”或者生成的 Skill 效果好，以及“哪些内容”应该放在“什么地方”里，这一点模型是缺少最佳实践的</strong> ，或者说相关最佳实践的数据还并没有回流训练到模型里面去。所以，模型就开始随机优化，这里加一点，哪里改一点，最后改的 Agent 面目全非、内容抽象，效果也没提上去。</p>
+<p>因此，即使要用 RSI 自进化，让 AI 辅助人来调优 Agent， <strong>依然需要我们给它提供一些最佳实践的视角</strong> ，让模型能够学会这些最佳实践，才能从某种意义上探索出一个更好的优化方向来。当然，这依然避免不了大模型“抽卡”的本质，但是至少可以有方向的“抽卡”， <strong>提升“抽出好卡”的概率</strong> 。</p>
+<p>所以呢，我正好趁这个时间点总结一下， <strong>我会结合我自己的一些踩坑经验，以及业界的一些优质文章和论文</strong> ，来给大家解读一下：这些 Agent 技术范式究竟适合什么场景？哪一类内容最适合哪个技术选型，才能让 Agent 调出尽量好的效果？</p>
+<p>当然，这里先提前叠个甲声明一下： <strong>这篇文章只是基于我个人的经验、相关技术论文、博客文章总结出来的经验之作，比较主观，非权威指南</strong> 。而且，Agent 的效果本身也跟各种场景、业务的需求有关，所以大家可以参考我的文章，同时还是要具体情况具体分析，结合你自身的场景情况去进行效果调优。我这边只是给出一些建议，或者踩坑之后的一些思考。</p>
+<h2 id="Prompt、Skill、Knowledge、Memory：提示词怎么放？"><a href="#Prompt、Skill、Knowledge、Memory：提示词怎么放？" class="headerlink" title="Prompt、Skill、Knowledge、Memory：提示词怎么放？"></a>Prompt、Skill、Knowledge、Memory：提示词怎么放？</h2><p>首先，第一部分，我想讲的还是大厦的根基 —— “<strong>提示词”的问题</strong> 。</p>
+<p>在现在的Agent架构下，提示词有挺多地方可以放的。一个就是 LLM 的 Prompt 字段本身，还分为 <strong>System Prompt 和 User Prompt</strong> 。然后，还有一个非常重要的组件就是 <strong>Skill</strong> 。这个 Skill 本身其实是一个 <strong>文本文件 + Script文件 的结合体</strong> ，但是它的文本部分本质上就是一种 Prompt 的形式，只不过我们不一定把它都写在 System Prompt 里面，而是写在一个 Skill 里面做“渐进式加载”。除此之外，我们还有一些地方可以去写 Prompt，比如写在像 LLM-Wiki 这样的 <strong>知识库</strong> ，或者 <strong>Memory</strong> 里面。</p>
+<p>所以总结下来，现在的Prompt大概有四个存放位置： <strong>Prompt、Skill 的文本部分，以及 Memory、Knowledge Base</strong> 。那么这四个部分分别应该去存放或者组织什么内容呢？我们一起看一下。</p>
+<p>Prompt：分层组装与 KV Cache 优化策略</p>
+<p>Prompt 里面最重要的部分就是 <strong>System Prompt</strong> 。</p>
+<p>我之前深度解析过 Codex、Claude Code、OpenClaw 和 Hermes Agent 这四个非常优秀的 Harness，每个我都写过文章来介绍过它们，而且大部分我也都把它们的 System Prompt 贴出来了，大家可以去翻翻我之前的文章看看，这里篇幅有限我就不再贴一遍了。同时，在 OpenAI 的文章《Unrolling the Codex Agent Loop》<sup>&#91;3&#93;</sup>里，Codex 第一次发给LLM的内容也拆开给大家看了：在加入用户当轮提问之前，Codex就已经准备好了“<strong>沙箱权限、项目约定、可用Skill的简介和使用方法</strong>”，还有当前“<strong>工作目录和Shell</strong>”。这些信息是分层组装进去的。同样的，NVIDIA文章《Mastering Agentic Techniques: AI Agent Customization》<sup>&#91;4&#93;</sup>里，把System Prompt的职责概括成四项：“<strong>角色、可用工具、输出格式和行为约束</strong>”。</p>
+<p><img src="img/img_1.png" alt="图片"></p>
+<p>那么，结合这些高质量 Harness 的提示词设计来看，System Prompt 里面主要写什么呢？</p>
+<ul>
+<li><strong>身份人设</strong> ：Agent 总体定位是什么身份、要做什么事、核心任务或目标是什么，这个必须设定好。</li>
+<li><strong>基础行为与任务要求</strong> ：主要是做哪些事，这里需要定义一些抽象的、High Level 的概念，不应该是非常具体做的操作。比如，如果是 Coding Agent，那么这里就要明确要做的核心事项：就是写代码、完成用户需求等宏观层面的要求。</li>
+<li><strong>约束条件与权限边界</strong> ：不可以做哪些事、不可以访问哪些东西，也必须要明确约束出来，相当于禁止条件。</li>
+<li><strong>工作模式</strong> ：可以使用的组件，比如，是否可以使用 Skill、是否可以使用 Sub-Agent、是否可以使用 Workflow，这些系统级调用的组件要提前明确写进去，让模型知道有哪些组件可用，而不是直接在后面的 Runtime 里直接塞给它，它就知道用。你还要写清楚什么情况下调 Skill、什么情况下触发 Sub-Agent 等等，也同样需要一个 High Level 的描述。</li>
+<li><strong>Skill 的使用方法</strong> ：Agent默认情况下，其实是没有Skill的，默认就只调工具，Skill本质也是通过工具读取实现的。所以，你要写清楚 Skill 的目录在哪、读取逻辑是怎样的、Available Skill 有哪些。 <strong>如果场景固定，Skill 比较有限，那可以把 Available Skill 固定写死在 System Prompt 里</strong> ；如果 Skill 很多并且需要检索召回，那这里就要做成动态槽位，根据具体应用情况来填槽。但这里需要注意的是， <strong>为了保证 Prefix KV Cache 不失效，Available Skill 最好仅加载初始化时所需的那些 Skill 到System Prompt 里，而后续新增的需要放在 User Prompt 里</strong> 。</li>
+<li><strong>Memory 的读取逻辑</strong> ：如果开启 Memory，就要告诉模型记忆读取的逻辑：什么情况读、在哪里读、是主动调用 Memory 工具读，还是等待 Memory 模块自动注入、用什么标识表明它是 Memory，比如是否需要加标签或特殊 Token。</li>
+<li><strong>内置工具与环境信息</strong> ：如果有重要的内置工具定义，也可以在里面描述（当然如果能写在 Tool 字段里也可以不在 System Prompt 描述）。还有环境信息，如 Workspace、Git 仓库版本、提交情况、操作系统版本等也可以写入。</li>
+<li><strong>安全与Guardrail</strong> ：要求模型的安全边界、哪些事不该做、哪些要被拦截，可以提前描述。虽然在很多 Harness 中 Guardrail 更多是额外的门禁模块，但在 System Prompt 约束一下也是可以降低安全风险的。</li>
+</ul>
+<p><strong>User Prompt</strong> 就相对简单多了。主要还是当前的 <strong>用户问句、需求</strong> 。同时，也可以把一些要 <strong>更新的信息</strong> 注入进去，比如根据用户的对话发展情况，需要新增一批 Available Skill、工具要求、环境变化信息，根据场景往后面 Append 就可以了。以前的时候，我们经常会在 System Prompt 里动态修改内容，但现在为了追求速度和效果， <strong>在需要提高 KV Cache 缓存命中率的大背景下，一般不应该再去动 System Prompt，所有需要追加的信息都往User Prompt 里加</strong> 。OpenAI 在今年 7 月的一篇文章《How GPT-5.6 Fuses Frontier Intelligence with Frontier Efficiency》<sup>&#91;5&#93;</sup>里专门讲了怎么去保住 KV Cache 前缀缓存： <strong>新消息、工具结果、环境变化都追加到末尾</strong> 。缓存看的是前面那段内容能不能精确匹配，追加在后面的工具结果仍然可以保留自己的消息角色。</p>
+<h2 id="Skill-中的-Prompt：可复用流程的标准化封装"><a href="#Skill-中的-Prompt：可复用流程的标准化封装" class="headerlink" title="Skill 中的 Prompt：可复用流程的标准化封装"></a>Skill 中的 Prompt：可复用流程的标准化封装</h2><p>下一部分，再谈谈 <strong>Skill</strong> 。Skill里面的文本部分，本质也是一种Prompt。那这一部分是用来写什么呢？</p>
+<p>主要还是要写 <strong>某一类问题的处理方法</strong> ，而且这一类处理方法 <strong>一定是可复用的</strong> 。如果某个处理方法只在单轮生效，完全可以就在 User Prompt 里直接写。但如果是一个可以长期复用的逻辑，比如， <strong>企业里某个领域的固定处理流程</strong> ，并且经常被 Agent 复用，就可以通过 Skill 的方式去写。</p>
+<p>在Skill里面，你可以写清楚： <strong>处理某件事的逻辑步骤（第1、2、3步…）、需要调用的工具列表、注意事项以及领域定义</strong> 。这些都是高度被复用的内容，写完以后很长一段时间都会经常用到，那么就可以把它沉淀成一个 Skill。</p>
+<p><img src="img/img_2.png" alt="图片"></p>
+<p>Anthropic 在《Skills Explained: How Skills Compares to Prompts, Projects, MCP, and Subagents》<sup>&#91;6&#93;</sup>里举了两个很容易区分的例子：临时让 Claude 总结一篇文章，直接在对话中提要求就行；但要是公司每次写文档、做 PPT 都得用同一套品牌色、字体和版式，就可以把这套规范做成一个 Skill。</p>
+<p>另外还有一点需要注意： <strong>Skill的更新频率可以不那么高</strong> 。因为它经常被 <strong>复用</strong> ，所以尽量不要太频繁的更新， <strong>你的流程在设计上就应该尽可能保持相对固定</strong> 。</p>
+<p>知识、Memory 与 Skill：按更新频率分层管理</p>
+<p>那么，如果你有一些信息，要经常更新，该怎么处理？放在哪里合适呢？这里主要涉及两类高频变化的内容： <strong>知识</strong> 和 <strong>Memory</strong> 。</p>
+<p>知识，通俗点来理解，其实就是我们的一些 <strong>文档、介绍类</strong> 或者 <strong>FAQ类</strong> 的内容。比如，在企业领域内经常答疑的问题、FAQ，或者文档、操作手册。这类内容基本上就可以归到“知识”的范畴，因为它们可 <strong>能经常会变</strong> ：今天介绍某个产品的功能是这些，过两天功能列表就可能会增加，过两天又有某些功能要下线，甚至出现了新的产品。这些东西很多时候都应该作为知识写到知识库里面去，因为无论是 LLM-Wiki 这类 AI 知识库，还是通过 RAG 的方式，一般都是经过检索、召回的形式去 <strong>加载知识片段</strong> 到 Agent 里面，因此增加、修改、删除一些信息不会对全局产生较大的影响。但 <strong>不建议在 Skill 里写太多这样的知识</strong> ，否则会导致 Skill 更新频率过高，尤其是对 Skill 的描述、SKILL.md 内容的修改，就很容易直接影响到 Agent 效果稳定性。 <strong>Skill 里面应该更多写读取知识的逻辑</strong> 。比如，遇到什么情况才应该去检索知识库、调用 RAG 工具，或者引导到知识库路径让沙箱命令去访问。</p>
+<p><img src="img/img_3.png" alt="图片"></p>
+<p>总之， <strong>Skill更多是写经验、写处理某一类问题的流程</strong> ；而具体的文档、FAQ 细则，则写到知识库里，不要都塞在Skill里。这是我的一个经验吧： <strong>“动静分离”，尽量在一个地方维护高频变化的东西，在另一个地方维护低频变化的东西</strong> 。如果所有地方都高频变化，那就很容易维护出问题。当处理事情的逻辑或经验发生大变化时，才去改Skill；如果只是知识变了，动知识库就可以了。</p>
+<p>另一类高频变化的东西就是 <strong>Memory</strong> 。我们可以把知识库和 Skill 理解为 <strong>长期的持久化记忆</strong> ，比如 Skill 存的是领域 Know-how 经验，知识库存的是细节的文档、FAQ 信息，它们都是长期保存、随用随取的。而一般来讲的 <strong>Memory 更多是一种短期记忆，是可遗忘的</strong> 。比如，Session 内的对话是一种像 RAM 内存一样的短期记忆，断电就没了。但是要记下来这些 Session 中的内容，并且实现 <strong>跨 Session 的短期记忆</strong> ，那就应该使用 Memory 技术了。</p>
+<p>Memory 的好处是可以记下每天都做了什么事，为了什么问题，也可以记录偏好或未完成任务的状态，下次继续时能快速拉起当时的细节，不会马上忘掉。 <strong>Memory 本质上也是高频变化的</strong> ，因为每天发生的事都可以算作 Memory，只是有的记下来了、有的没记下来。所以它更适合存在专门的 Memory 库里，而不是知识库或 Skill 里。</p>
+<p>Memory 库的召回逻辑也有很多方式，比如可以按照 <strong>记忆调取次数</strong> 或 <strong>时间衰减</strong> 来遗忘：用得越多记得越清楚，时间越久记得越模糊。比如，AWS 在 2026 年 9 月的一篇文章《Designing Lifecycle Policies for AgentCore Memory》<sup>&#91;7&#93;</sup>里给过一套具体的记忆遗忘打分办法： <strong>一条记忆的产生时间、上次使用时间、总使用次数这三个因素都会影响它的分数</strong> 。这种逻辑能以更像人的方式来管理 Memory，是一个比较合理的方案。</p>
+<h2 id="API、MCP、Script、CLI：工具怎么选型"><a href="#API、MCP、Script、CLI：工具怎么选型" class="headerlink" title="API、MCP、Script、CLI：工具怎么选型"></a>API、MCP、Script、CLI：工具怎么选型</h2><p>第二个话题，我们来讨论一下 <strong>工具</strong> 。现在的工具种类也确实是越来越多了。</p>
+<p>第一种，最简单的 <strong>API 工具</strong> ，可它能是一个 HTTP 接口、SDK、函数计算或其他类型接口。我们统统把它定义为API 工具。它的调用最简单：只要 Agent 系统能调通这个 API，就可以把它内化为 Agent 的内置工具中，但是要额外写一下工具描述和入参定义。模型输出了 Tool Call 的 JSON 之后，系统解析对应的 JSON 然后去执行这个工具就可以了。这也是最基本的一种工具类型。如果你现有系统里已经有大量包装好的API，那就用最天然的内置 API 方式调用最合适。相当于把现成接口直接接入Agent即可。</p>
+<p>第二种，是 <strong>MCP</strong> 。它背后虽然也是API，但是单独包装成了一种 MCP 协议。这种协议天然就是 Agent 友好的，可以直接通过协议读取相应 Agent 工具列表、以及每个工具的描述定义和入参。 <strong>如果只给你自己的某一个 Agent 调，真的没必要包成MCP</strong> ，除非为了后续快速迁移，用 MCP 作为最标准协议。</p>
+<p><strong>MCP 工具</strong> 非常适合需要跨多个Agent或外部多方共享的场景。比如，AWS在《Transforming Renewable Asset Development Using Agentic AI》<sup>&#91;8&#93;</sup>里有个案例：做风电场设计时，负责风机布局的Agent和负责仿真的Agent都要查风况，他们就把已有的风况API包成一个MCP工具让两个Agent共用。它比API更标准化，比CLI更通用，因为 MCP 不依赖沙箱。当你的工具要给全世界很多地方的人用时，一定要发布成对外的MCP，让外部用户都能注册安装。</p>
+<p><img src="img/img_4.png" alt="图片"></p>
+<p>第三种，是 <strong>Skill里面的 Script</strong> 。之前说过，Skill 是一个复合体，除了上文讲到的文本 Prompt 之外，还有一个很重要的部分就是 Script。这个 Script 可以是任何一种语言，大部分是 Python，也可以是 Shell 命令、TypeScript、JavaScript 等等。比如，NVIDIA在《Mastering Agentic Techniques: AI Agent Customization》<sup>&#91;4&#93;</sup>里展示了一个排查故障的 Skill，目录里既有说明怎么排查的<code>SKILL.md</code>，也有负责采集日志的 Shell 脚本、解析日志和汇总结果的 Python 脚本。 <strong>哪些事需要模型判断、哪些事交给程序跑，就比较直观</strong> 。</p>
+<p>当你在里面写脚本时，脚本需要在运行时环境里跑，这就要求 <strong>必须配套沙箱和文件系统</strong> 。如果没有沙箱，就跑不了脚本，就只能支持纯文本的 Skill，甚至支持不了 Skill。如果有沙箱和文件系统，你的Agent就需要提供一个脚本执行工具（比如 Bash 或 Python 工具）。让模型调用 Bash 工具直接运行代码、安装环境、跑复杂脚本，就可以实现各种需求。 <strong>相当于用一个工具就扩展了各种边界</strong> ，用 Skill 里的 Script 来实现 Skill 想要达到的工具能力。</p>
+<p><strong>Skill 里面的 Script</strong> 适合 <strong>仅在这个 Skill 下运行的逻辑</strong> 。比如你有一个视频剪辑 Skill，写了如何剪视频的流程。但只写文字模型剪不了视频，必须配套视频剪辑工具。很多剪辑逻辑通过 Bash 或 Python 脚本就能实现，那就把相关逻辑写成脚本放在 Skill 里。加载Skill时同时加载这段脚本去做剪辑，而其他 Skill 或场景用不上这个能力，就不需要共享，放在 Skill 里最合适。</p>
+<p>最后一种，就是 <strong>CLI</strong> 。因为 Script 的引入，你会发现有些脚本需要被多个 Skill 复用，甚至在某个 Agent 里高频使用。当 <strong>多个 Skill 需要调同一组工具时，写在一个 Script 里就不合适了</strong> ，需要把 Script 共享出来。最好的办法是把 Script 注册成 CLI 工具（比如，安装到沙箱环境的 Bash 命令），这样多个 Skill 就可以通过 CLI 命令的方式调用这堆脚本和工具。现在的工具也比较泛化了，除了脚本之外，API 或 MCP类型的工具本质很多也是 HTTP/HTTPS 的，也可以把这些 HTTP 工具注册成 CLI，就有了远程 CLI 工具。CLI 相比 MCP 的好处是： <strong>不仅可以在Agent里用，也可以在终端命令行里人工手动调</strong> 。</p>
+<p>但 CLI 有个坏处： <strong>必须依赖终端和沙箱</strong> 。如果你的Agent环境没有沙箱和文件系统，就装不了 CLI，只能装 MCP。比如，Google Cloud在《Empower Your Agents with the Google Cloud CLI Remote MCP Server》<sup>&#91;9&#93;</sup>里有个例子：把终端里用的<code>gcloud</code>和<code>bq</code>这些 CLI 命令包装成了远程 MCP 服务，这样即使 Agent 所在的网页环境装不了 CLI，也能用上这些命令。所以 <strong>CLI 更适合有终端的环境，MCP 更通用，适合大部分 Agent 运行环境</strong> 。</p>
+<p>总结下来，工具选型跟下面这三点有关，根据这三个维度，你就可以判断到底应该选哪一种工具：</p>
+<ol>
+<li><p><strong>现有能力形态</strong></p>
+<p> ：你现有的接口是什么形态？如果改造成本高，最好以兼容现有形态为主。</p>
+</li>
+<li><p><strong>使用环境支持</strong></p>
+<p> ：你的环境支不支持MCP协议？支不支持沙箱和文件系统？这直接影响选型。</p>
+</li>
+<li><p><strong>使用范围与场景</strong></p>
+<p> ：如果范围局限（只在某些Agent或某个Skill里用），用API或Skill Script就够了；如果需要跨多个Agent或Skill共享，可能要包装成MCP或CLI发布，甚至也可以让外部用户都能注册安装。  </p>
+<p> Skill vs Workflow：流程编排如何选型</p>
+</li>
+</ol>
+<p>说完工具，我们再来说 <strong>流程</strong> 。其实在讲工具的时候可能就有同学问：Workflow这类编排后的流程不也是一种工具吗？Workflow 比较特殊，其实是在 Agent 发展早期的一种特殊产物，它是一种低代码编排框架。所以，我把它定义为一种 <strong>介于 Skill 和工具之间的形态</strong> 。</p>
+<p>以现有的 Agent 能力来讲，你已经可以把流程和业务逻辑都写在 Skill 里了，通过文本描述、脚本执行，绝大多数场景是没问题的。但是吧，有些工具并不是脚本形态，而是 API 形式，Skill 与API 其实并没有强绑定关系。你还是要把 API 注册集成到 Agent 里，然后在 Skill 里写文本逻辑说明什么情况下调哪个工具。而且 Skill <strong>是文本驱动的，由大模型来执行流程</strong> 。比如，你的 Skill 有第1、2、3、4、5 共五步，大模型在轮次多的情况下有一定概率会跳步，比如1、2、3、5，第4步跳过了，那如果你的期望是必须全都执行，这时候你会发现 Skill 的稳定性比较弱，而且每次调一遍这 5 步的耗时也比较长。</p>
+<p>那怎么办呢？ <strong>Workflow 就是一种很好的解决方案</strong> 。你可以把它理解为一个 <strong>集合了工具、脚本与大模型的编排</strong> ：基于已有的 API 工具、脚本编排出一个流程，流程里甚至可以引入 <strong>LLM 或 Jev 决策模型</strong> 。这样就能实现非常灵活的流程编排，而且 <strong>整个过程是确定性的</strong> ，不像 Skill 那样通过自然语言描述存在不确定性。所以 Workflow 是很多企业很喜欢的技术范式。而且它是低代码的，非技术人员也能看懂，可读性比脚本好。当然，Workflow 和 Skill 还是各有优劣势，我的建议是从下面这三点来判断如何选型。</p>
+<p><img src="img/img_5.png" alt="图片"></p>
+<p><strong>第一，看面向人群</strong> 。如果面向管理和运营团队等非技术人员，Workflow 的可读性和可维护性更高。它就是一个低代码拖拽画布，把需要的工具、模型和流程串起来就能 Work。而且在现在的 AI 时代，AI 直接生成和编辑 Workflow 的成本变得非常非常低。以前人拖拽节点流转还比较麻烦，现在一个Coding 或者办公 Agent 里接入 Workflow 的 CLI 工具之后就可以很快构建出一个能运行的 Workflow。</p>
+<p><strong>第二，看确定性程度</strong> 。如果流程确定性很高（比如，第1到第5步，必须全部执行一遍，不允许跳步），就非常适合用 Workflow，因为它一定是确定性执行完的。但如果场景里的 5 步不是硬性走完，可能有时走1、3、5，有时走2、4或1、3、4 等等，那用 Workflow 编排就非常困难了，因为排列组合太多，每种情况都要写一大堆 if-else，而且很难维护。而且如果 if 要由模型决策就更难了：每个 if 配一个模型（哪怕是 Jev 模型）都要大量调试提示词，还可能调出奇怪的情况，比如上一步错了下一步错误累计导致全乱掉，显得非常机械。 <strong>这种情况下就不适合用 Workflow 了，可以拆解成子 Workflow 或者直接用 Skill 编排</strong> 。Skill 就比较灵活，是可以做到跳步的。所以 <strong>Workflow 适合确定性很强、无法再拆解的操作步骤；可拆解、可跳步、模糊、需要模型决策的，适合用 Skill 来描述流程</strong> 。</p>
+<p><strong>第三，看是否需要人工审核</strong> 。很多 Workflow 中加入了人工审核节点，运行到了这一步一定会 block 住，等待人反馈、审核或审批，这是一种强校验。比如，Dify在《The Human Input Node: Bringing Human Judgment into Automated Workflows》<sup>&#91;10&#93;</sup>里介绍了一类人工输入节点：流程跑到人工输入节点就暂停，把表单送到指定人手里，审核人选了哪个操作，流程才沿对应分支继续走。 <strong>等待审批是工作流本身的一个状态</strong> 。比如一些高风险操作，Workflow 可以通过阻断功能，卡在那儿等待人进来审批。如果用 Skill，虽然也可以写逻辑说“到这一步必须要反问用户、确认后再执行”，但毕竟是 LLM 控制，有一定风险会跳过。 <strong>所以涉及风险审批或人工干预的场景，建议用 Workflow 的人工节点来阻断流程</strong> 。</p>
+<p>综上所述， <strong>看你的面向人群、确定性程度，以及需不需要人工干预</strong> ，这三点是可以帮助你判断什么情况下适合 Workflow、什么情况下适合 Skill。</p>
+<h2 id="Skill-vs-Multi-Agent-vs-Sub-Agent：多方如何协同"><a href="#Skill-vs-Multi-Agent-vs-Sub-Agent：多方如何协同" class="headerlink" title="Skill vs Multi-Agent vs Sub-Agent：多方如何协同"></a>Skill vs Multi-Agent vs Sub-Agent：多方如何协同</h2><p>还有一个非常重要、也很难权衡的技术选型： <strong>Skill、Multi-Agent 和 Sub-Agent 的选型</strong> 。</p>
+<p>这里经常会有两派争论。一派非常喜欢 Multi-Agent、Sub-Agent 协同，认为把一个问题拆给多个 Agent 完成是一件很酷的事。很多营销号和媒体也经常喜欢报道“某某人带着多少个 Agent 完成了多么复杂的问题”，给人一种 Multi-Agent、Sub-Agent 协同非常黑科技、效果非常好、非常前卫的感觉。另外一派人就认为，不需要搞太多 Agent，给一个单 Agent 作为最强大脑就足够了，然后给它提供多个 Skill，就能让这个 Agent 很出色的完成复杂任务。</p>
+<p>实际上，Multi-Agent、Sub-Agent 协同有好处也有负面性，同样地，单 Agent + 多个 Skill 这种方式也有强项和劣势。那什么情况下多个 Agent 协同更好？什么情况下单个 Agent 加多个 Sub-Agent 更合适？什么情况下单 Agent +多个 Skill 效果更好？应该怎么取舍？我建议从下面三个角度来出发考虑。</p>
+<p><img src="img/img_6.png" alt="图片"></p>
+<p><strong>第一点，</strong> 就是看这个场景 <strong>需不需要隔离上下文？</strong> 你要执行的任务需不需要主 Agent 关心所有细节？</p>
+<p>比如做视频剪辑，有三个相关 Skill：剪辑、加字幕、配音。它们之间是有关系的：剪辑完要配音，要根据剪辑的内容加字幕，又要根据字幕内容来配音，如果用户提出了修改方案，又要在配了音的基础上去剪辑，那剪辑的时候就要考虑到配音的音轨对齐问题。如果你希望这个过程更丝滑，那 <strong>这种情况下单个 Agent + Skill 的效果会更好</strong> ，因为执行者都是主 Agent，只是加载不同的 Skill 作为操作手册来完成任务。整个过程中单个 Agent 会非常高效，它知道上下文前因后果，剪辑的每个时间点以及对应字幕和配音要如何配，每一步需要干什么都很清楚，这样剪出来的视频里画面、文字、配音的一致性就会很高。 <strong>这也是目前主流 Agent Harness 的做法</strong> ：上下文都有，执行效果也比较流畅。</p>
+<p>但如果你的场景需要上下文隔离呢？比如，我有个任务要分析 100 家公司的财报。用一个主 Agent + Skill 串行一个个读能不能做到？能做，现在模型上下文也比较长了。但问题是：就算上下文再长，读到第100 家时上下文也一定炸了。而且主 Agent 其实并不应该关心每个公司拉取财报的中间细节，比如访问官网、下载PDF、解析文件这些过程，它其实不 care，它只 care 最终结果：拿到100份财报后应该重点分析什么。 <strong>这种情况就非常适合用主 Agent + Sub-Agent</strong> 。子 Agent 内部怎么拿 PDF 我主 Agent 并不关心，只看内容；甚至只看结果 100 份 PDF 内容都拿过来也都太多了，所以子 Agent 还应该帮我把每份PDF 做成精简摘要，主 Agent 只看重点内容即可。 <strong>这就是上下文需要隔离的场景</strong> ：当主 Agent 不需要关心细节时，交给 Sub-Agent；当主 Agent 需要关心所有细节、过程连贯效果才更好时，主 Agent + Skill 更合适。</p>
+<p>Anthropic 在《Steering Claude Code: When to Use CLAUDE.md, Skills, Hooks, and Subagents》<sup>&#91;11&#93;</sup>里给了一个很实用的判断办法： <strong>如果你希望在主对话里看到每一步、随时调整做法，就用Skill；如果中间要翻很多文件、查很多日志，最后只需要一个结论，就把这部分交给有独立上下文的子 Agent</strong> 。</p>
+<p><strong>第二点：你是串行还是并行？</strong> Skill 加载一定是串行的：加载第一个 Skill 完成后再加载第二个。如果是并行任务，通过 Sub-Agent 更合适，因为它可以一下子创建很多子 Agent 去异步执行，最终汇总到主Agent。比如 LangChain 在《Building Multi-Agent Applications with Deep Agents》<sup>&#91;12&#93;</sup>里的案例：子 Agent在自己上下文里做了 20 次工具调用，主Agent只需看到最后结果。这样的子任务可以并行跑，还能各自指定模型。还是用刚刚的查 100 家公司财报的场景为例，一方面每家公司的检索过程留在各自子任务里，无需主 Agent 关心，另一方面并行查询的速度更快，如果分 10 个子 Agent，相当于平均只要等待 10个 公司数据处理的时间就可以获得 100 个公司的财报结论。</p>
+<p><strong>第三点：是否需要多个不同模型参与，甚至互相博弈？</strong> 单个 Agent 加载多个 Skill 只能用一个模型，没法切换。但用多个 Agent 协同就可以换多种模型或者多组Prompt配置。你还可以利用多模型、多 Prompt 之间的博弈和合作解决复杂问题。比如用 GPT 写代码，用 Gemini 做 Code Review。 <strong>这种场景下， Multi-Agent 协同效果会比较好</strong> ，因为如果都用一个Agent，Agent 很容易过度自信。Anthropic在《Harness Design for Long-Running Application Development》<sup>&#91;13&#93;</sup>里记录了一个现象：让生成页面的 Agent 给自己的作品打分，很容易给出过高评价；而把生成和评审拆开后，可以单独调整评审标准，让评审者更严格地找问题。</p>
+<p>另外一个场景是脑暴，需要多种不同类型模型、不同类型的 Prompt 帮忙找不同思路，也非常适合 Multi-Agent 来做。在 2026 年来自新加坡国立大学和香港中文大学的 ACL 论文《Diversity Collapse in Multi-Agent LLM Systems: Structural Coupling and Collective Failure in Open-Ended Idea Generation》<sup>&#91;14&#93;</sup>中有个有意思的发现： <strong>多个Agent之间交流得太密，反而可能让不同想法过早趋同</strong> 。所以做这类创意时，可以先让大家各自想一轮，再把方案放到一起讨论，避免提前降低多样性，效果会更好。</p>
+<p>所以说，这些技术都有各自的优劣势。很多时候大家仅仅是为了追求高大上而选择 Multi-Agent，结果发现调优的时候 hold 不住，在各种 Agent 之间产生了混乱。 <strong>如果你的场景本身通过单 Agent + 多 Skill 就能解决问题且效果比较好，转成 Multi-Agent 效果反而可能出问题</strong> ：因为上下文被强行隔离，彼此不知道内部思考过程，出现对不上的 gap 和奇怪结论，因为互相不了解反而拖后腿。</p>
+<p>所以，这些技术选型各有各的利弊，我们要发扬好处、避免短处，根据实际场景理性取舍。</p>
+<h2 id="验证评测：一切架构选型最终都要回归效果"><a href="#验证评测：一切架构选型最终都要回归效果" class="headerlink" title="验证评测：一切架构选型最终都要回归效果"></a>验证评测：一切架构选型最终都要回归效果</h2><p>当然，涉及到 Agent 效果调优就一定绕不过的，也是很重要的一点，就是 <strong>验证和评测</strong> 。</p>
+<p>当你 Agent 里的 Skill、Workflow 等一堆架构调优方法论都用完之后，最重要的就是看效果。上面讲的方法论也都是经验之谈，只是最佳实践、可能的调优路径，这样做“大概率”会更好，但事实无绝对，不一定在所有场景下都生效，所以 <strong>最终还是效果说了算</strong> 。</p>
+<p><img src="img/img_7.png" alt="图片"></p>
+<p>评测是个老生常谈的话题了，因为篇幅原因我在这里就不讲太多了，大家可以去看看我之前写的《 <a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s?__biz=MzA3NjgwMTY4Mw==&mid=2456753017&idx=1&sn=c63fe432401ab8204b83780528b36db0&scene=21#wechat_redirect">Agent到底如何评测？基本概念与经典方法</a> 》。这里我主要还是想说一下 <strong>验证和评测</strong> 分两种视角。</p>
+<p><strong>第一种是验证视角</strong> 。通过构造测试用例来验证架构设计或效果是否合适，更多是验证 <strong>工程架构、整个 Harness 设计的健壮性和可靠性</strong> ，以及 <strong>每个分支下是否都能正确运行</strong> 。比如 OpenAI 在《Testing Agent Skills Systematically with Evals》<sup>&#91;17&#93;</sup>里，拿一个创建演示应用的 Skill 做测试：第一条用例直接点名让它用这个 Skill；第二条只描述需求，看它会不会自己选对；还有一条是给已有应用加样式，这时候反而要检查它有没有误触发创建新应用的流程。</p>
+<p><strong>第二种是评测视角</strong> 。这个更多看的是端到端总体效果：在Agent Skill、工具、Script 都能跑通的前提下，看这种 Harness 架构 + 模型，最终的准确率或执行完成率大概是多少。这就需要根据你的场景构建评测集和Benchmark，跑出具体量化指标，基于指标好坏判定当前技术选型是否有效。比如我把流程都放在Workflow里，跑出来端到端准确率是 70%；放到 Skill 里发现到了 75%；再把 Skill 和 Workflow 做个权衡，一部分放Skill、一部分放Workflow，发现能跑到80%，那就说明这个混合方案效果最好，那就用这一版。 <strong>一切都是评测和验证的效果来决定最终选型</strong> 。</p>
+<p>当然，前面的方法论在一定程度上能够尽可能缩短我们走弯路的可能性。因为如果你盲目尝试 Multi-Agent、纯 Workflow 或者纯 Skill，很可能出现比较明显问题，比如 Multi-Agent 协同过程中一定会出现很多 Gap，准确性变差；纯 Workflow 太僵化，灵活性不够强；纯 Skill 执行太冗长，稳定性又不好。</p>
+<p>所以， <strong>根据你的场景和选型，最后通过评测结果来决定应该选择哪种架构</strong> ，是最重要的一步。</p>
+<p>模型升级 ≠ Agent 变强：Harness与Model的适配陷阱</p>
+<p>最后，还有一个 <strong>非常隐蔽、难发现但又很普遍的问题</strong> 。随着 SOTA 模型不断出现，很容易会想到的一个思路是在同一个 Harness 上更换不同模型。因为按照公式“ Agent = Harness + Model”，大家都期望在 Harness 不变的前提下， Model 一旦变强，Agent自然就会变强，这不是很对吗？</p>
+<p><strong>实际上并不一定是，</strong> 而且这个逻辑非常有迷惑性。听起来很像是“控制变量法”：Harness不变，改Model，理论上 Model 强了整体就应该变强。但这里忽略了一个关键点： <strong>Harness 是根据特定 Model 定制出来的，</strong> Harness跟Model之间是有依赖关系的，虽然公式没问题，但这个 Harness 是 Model Specific的，是一种“模型定制款”，因此这 <strong>并不是一个真正科学的控制变量法</strong> 。</p>
+<p>为什么呢？因为，你一定是在某个版本的 Model 上去打磨了一套 Harness，这样做很容易让这套 Harness 适配当前模型的。因为 Harness 本身就是根据模型经常犯的错误情况来兜底的：比如模型调用入参经常出错，你就会加一些 Prompt的约束，甚至通过引入 Hook 来校正；模型在某些情况下会出现幻觉，你会考虑接入 <strong>后置处理模块</strong> 或 <strong>校验模块</strong> 来校验。而 <strong>一旦突然换了另一个模型，这些问题可能就变了</strong> ，老模型的问题可能不存在了，你加的额外校验一方面费时费力，还很有可能把 <strong>正确的东西改成错误的</strong> ，或者出现很机械、很奇怪的结果。同时，新模型一定会出现新的错误或者不符合预期的地方，而这些地方你又没有提前适配好对应策略，因此有可能评测下来是 Agent 效果反而是下降的。</p>
+<p><img src="img/img_8.png" alt="图片"></p>
+<p>这种情况，做一个比喻，就相当于 <strong>一匹马（Model）的马鞍（Harness）给到另外一匹马去适配</strong> ，你会发现好像不太能对得上。这并不是因为新的一匹马不好，而是马鞍跟新马不配套。 <strong>Harness 跟新 Model 可能就是不配套的</strong> 。所以在更换Model之后，如果评测发现有所下降， <strong>不要着急去否定新Model</strong> ，而是应该根据情况调整优化 Harness：把之前的 <strong>已经变成过度设计的部分</strong> 该删减的删减、针对 <strong>新模型的兜底</strong> 该新增的新增，再去评测新 Harness + Model 的效果，才能科学的看出来是不是有在变更好。</p>
+<p>Anthropic 在《Harness Design for Long-Running Application Development》<sup>&#91;13&#93;</sup>里就讲过这样一个案例：在用 Opus 4.5 时，他们把开发任务拆成了一轮一轮，每轮做完都要评审；后来换成 Opus 4.6 以后，这样效果反而不好，他们尝试去掉在 Opus4.5 上的分轮执行，把评审放到最后，结果发现模型可以更连贯地工作两个多小时，效果更好于之前的版本。因此， <strong>今天在 Harness 上的一些设计可能是“帮了大忙”，但等模型升级之后可能就变成“拖后腿”</strong> ，值得再进行相应调整，这个问题还是“很隐蔽”的。</p>
+<p>总结</p>
+<p>以上就是在当下这个时间点（2026年12月），我看到比较常见的一些在构建Agent过程中所遇到的问题和所想到的点，大家无论是“<strong>人工古法”</strong> 调优 Agent，还是使用 <strong>“RSI 自进化”</strong> 去让 AI 调优 Agent，我都建议大家把上面的这些方法论吸纳进去，或者转成一个 AGENTS.md 给到 AI，让它更好的帮你去做技术架构设计和选型。</p>
+<p>References:</p>
+<p>[1] LangChain - 《The Anatomy of an Agent Harness》</p>
+<p>[2] LangChain - 《Improving Deep Agents with harness engineering》</p>
+<p>[3] OpenAI - 《Unrolling the Codex agent loop》</p>
+<p>[4] Nvidia - 《Mastering Agentic Techniques: AI Agent Customization》</p>
+<p>[5] OpenAI - 《How GPT-5.6 fuses frontier intelligence with frontier efficiency》</p>
+<p>[6] Anthropic - 《Skills explained: How Skills compares to prompts, Projects, MCP, and subagents</p>
+<p>[7] AWS -《Designing lifecycle policies for AgentCore memory》</p>
+<p>[8] AWS -《Transforming renewable asset development using Agentic AI》</p>
+<p>[9] Google Cloud -《Empower your agents with the Google Cloud CLI remote MCP server》</p>
+<p>[10] Dify - 《The Human Input Node: Bringing Human Judgment into Automated Workflows》</p>
+<p>[11] Anthropic - 《Steering Claude Code: when to use CLAUDE.md, skills, hooks, and subagents》</p>
+<p>[12] LangChain -《Building Multi-Agent Applications with Deep Agents》</p>
+<p>[13] Anthropic -《Harness design for long-running application development》</p>
+<p>阅读原文</p>
+
+              
+              <!-- 
+              
+              <p>飞樰 阿里云 AgentCore <em>2026年12月15日 16:31</em></p>
+<p>原文地址: <a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA==&mid=2247517795&idx=1&sn=29bf7bb8d61d3a78780c68a5567b5995&poc_token=HOW0I2uj5mu_AnGD_NjzoF1g4rnCuMHmkx0HEwOF">RSI 时代下 Agent 架构选型与调优的思考、经验、方法论</a></p>
+<p>本文已收录至开源项目 Agent Handbook，文末点击阅读原文，收藏为您的 Agent 知识库。</p>
+<p>时间过得真快啊，转眼已经来到了 2026 年的最后一个月，今年真的是 <strong>开了加速键</strong> 的一年，也是各类 <strong>AI 技术</strong> 和 <strong>Agent 应用爆发</strong> 的一年。</p>
+<p>时至今日，Agent 的各类基础设施和技术组件已经比较丰富了，而且技术范式也在日渐成熟，LangChain 的一篇文章《The Anatomy of an Agent Harness》<sup>&#91;1&#93;</sup>里概括成了一个公式，叫“<strong>Agent = Model + Harness</strong>”。这里的 Harness 就包括了 Prompt、Skill、Tool、沙箱（Sandbox）、文件系统（File System）、Sub-Agent等等。即使是 <strong>同一个模型，换一种 Harness 的组合方式，效果就很可能完全不一样</strong> 。</p>
+<p>他们在《Improving Deep Agents with Harness Engineering》<sup>&#91;2&#93;</sup>这篇文章里做过一次对比：把模型始终固定为 GPT-5.2-Codex，但是调整了提示词、工具、中间件和推理预算后，在 Terminal-Bench 2.0 上的得分就从 52.8% 提到了 66.5%，直接 <strong>提高了 13.7 个百分点</strong> 。这说明 <strong>对 Agent Harness 的优化 ROI 还是很高的</strong> 。</p>
+<p>然而，也正是因为 Agent Harness 中的组件太多，所以变量也太多，优化空间虽然大，但同样地，也 <strong>把 Agent 效果调优的复杂度也大大增加了</strong> 。想要从这些错综复杂的排列组合中找到影响效果的 <strong>关键因素</strong> ，并且把它调整成一个更好的排列组合，确实是一件比较难的事，甚至还很容易出现 <strong>越优化效果越差</strong> 的情况。</p>
+<p>因此，在2026年最后一个月的这个时间节点，再次 <strong>总结一下现阶段 Agent 调优的方法论、思考以及踩坑经验</strong> 。</p>
+<h2 id="都RSI时代了，还需要学习调优方法论吗？"><a href="#都RSI时代了，还需要学习调优方法论吗？" class="headerlink" title="都RSI时代了，还需要学习调优方法论吗？"></a>都RSI时代了，还需要学习调优方法论吗？</h2><p>看到这里，肯定会有人说：“都 RSI 时代了，还需要学什么调优？”、“直接让 AI 一把梭”、“AI时代，只要你学得够慢，你就不用学了”等等。我知道你很急，但你先别急，听我给你细细讲来。</p>
+<p>前两年的时候，Agent的技术范式相对来讲还比较简单，基本上就是 <strong>大模型的 Prompt + 工具调用</strong> 。无非工具调用的方式有 API、MCP，或者有一些是 Workflow 等等。但现在呢，除了这些基本的调用方式之外，还多了非常多的概念，比如说 <strong>Skill、Memory、Context、SubAgent、Knowledge、LLM-Wiki</strong> 等等，还包括一些 <strong>Sandbox</strong> 沙箱环境、文件系统。工具的类型也从原来的 API、MCP，到 Skill 里的脚本、CLI 等等，让大家有点挑花了眼。</p>
+<p>在这种状态之下，在用 Agent 的过程中就很自然而然的出现一个问题： <strong>搞不清哪些内容更适合放在什么地方，也就是技术选型成了一个痛点</strong> ，而且选择了错误的技术选型，就很容易陷入 <strong>调不到最优解</strong> 的状态。也就是说，这些技术本身是没问题的，内容本身也是没问题的，但是 <strong>放错了位置、出现了“错配”</strong> ，就可能导致 Agent 效果并没有那么出彩。也有的同学，可能花了很大的精力去做了一些技术方案，但效果并不是很好，这也并不是说没有真正下功夫去做，也不一定是写的经验、流程有问题，而是 <strong>可能努力错了方向，没有抓到重点上去</strong> 。</p>
+<p>讲到开头那个问题，既然人工调优调不上去，那就用 <strong>RSI 自进化</strong> 啊，“让 AI 优化 AI”。但是呢，根据我的观察，大多数使用 “AI 优化 AI ”，都是快速的构建了一批 <strong>60 分的、可以跑通的、看起来像那么回事</strong> 的 Agent，然后很快就优化不上去了，然后出现“<strong>一顿优化猛如虎，最后效果原地杵</strong>”的情况。这是为啥呢？</p>
+<p><img src="../img/640.png" alt="图片"></p>
+<p>这是因为基于 LLM 的这种 <strong>RSI 自进化</strong> 跟 <strong>模型训练</strong> 其实还有点 <strong>本质差异</strong> 。模型训练是通过梯度下降的方式去调优的，它先把所有的文本都转成了可计算的向量，然后在向量空间去寻找最优值。它是可计算、可导的，所以模型训练能够相对精确地去调整参数里面的权重，来实现一个相对可控的收敛优化。但是现在的 RSI 或者自进化，都是围绕着文本空间去进行优化。 <strong>文本就是字符串，是不可计算的</strong> ，完全是靠大模型类似于 <strong>“抽卡”</strong> 的方式，不停地去产出各种各样的“变种”，然后从中找到哪些可能更好的版本，这就是纯抽“盲盒”了，而且还挺大概率抽出不好的版本。所以，完全交给 AI 自己去抽卡肯定就“<strong>不现实”</strong> 了。</p>
+<p>因此，要想做好 RSI，除了要能够拿到 Agent 运行过程的 Trace<sup>&#91;16&#93;</sup>，从中去挖掘到一些可优化、迭代的点，以及设计一套好的 RSI 自进化框架之外，非常重要的一点是： <strong>AI 需要知道在什么场景下应该如何去优化</strong> ，也就是 AI 缺少一些“最佳实践”。其实怎么去写提示词、怎么去写一个Skill、怎么去构建一个 Workflow，这对模型来说都是不难的，并且是轻而易举的。但问题是， <strong>怎么调出一个“好的提示词”或者生成的 Skill 效果好，以及“哪些内容”应该放在“什么地方”里，这一点模型是缺少最佳实践的</strong> ，或者说相关最佳实践的数据还并没有回流训练到模型里面去。所以，模型就开始随机优化，这里加一点，哪里改一点，最后改的 Agent 面目全非、内容抽象，效果也没提上去。</p>
+<p>因此，即使要用 RSI 自进化，让 AI 辅助人来调优 Agent， <strong>依然需要我们给它提供一些最佳实践的视角</strong> ，让模型能够学会这些最佳实践，才能从某种意义上探索出一个更好的优化方向来。当然，这依然避免不了大模型“抽卡”的本质，但是至少可以有方向的“抽卡”， <strong>提升“抽出好卡”的概率</strong> 。</p>
+<p>所以呢，我正好趁这个时间点总结一下， <strong>我会结合我自己的一些踩坑经验，以及业界的一些优质文章和论文</strong> ，来给大家解读一下：这些 Agent 技术范式究竟适合什么场景？哪一类内容最适合哪个技术选型，才能让 Agent 调出尽量好的效果？</p>
+<p>当然，这里先提前叠个甲声明一下： <strong>这篇文章只是基于我个人的经验、相关技术论文、博客文章总结出来的经验之作，比较主观，非权威指南</strong> 。而且，Agent 的效果本身也跟各种场景、业务的需求有关，所以大家可以参考我的文章，同时还是要具体情况具体分析，结合你自身的场景情况去进行效果调优。我这边只是给出一些建议，或者踩坑之后的一些思考。</p>
+<h2 id="Prompt、Skill、Knowledge、Memory：提示词怎么放？"><a href="#Prompt、Skill、Knowledge、Memory：提示词怎么放？" class="headerlink" title="Prompt、Skill、Knowledge、Memory：提示词怎么放？"></a>Prompt、Skill、Knowledge、Memory：提示词怎么放？</h2><p>首先，第一部分，我想讲的还是大厦的根基 —— “<strong>提示词”的问题</strong> 。</p>
+<p>在现在的Agent架构下，提示词有挺多地方可以放的。一个就是 LLM 的 Prompt 字段本身，还分为 <strong>System Prompt 和 User Prompt</strong> 。然后，还有一个非常重要的组件就是 <strong>Skill</strong> 。这个 Skill 本身其实是一个 <strong>文本文件 + Script文件 的结合体</strong> ，但是它的文本部分本质上就是一种 Prompt 的形式，只不过我们不一定把它都写在 System Prompt 里面，而是写在一个 Skill 里面做“渐进式加载”。除此之外，我们还有一些地方可以去写 Prompt，比如写在像 LLM-Wiki 这样的 <strong>知识库</strong> ，或者 <strong>Memory</strong> 里面。</p>
+<p>所以总结下来，现在的Prompt大概有四个存放位置： <strong>Prompt、Skill 的文本部分，以及 Memory、Knowledge Base</strong> 。那么这四个部分分别应该去存放或者组织什么内容呢？我们一起看一下。</p>
+<p>Prompt：分层组装与 KV Cache 优化策略</p>
+<p>Prompt 里面最重要的部分就是 <strong>System Prompt</strong> 。</p>
+<p>我之前深度解析过 Codex、Claude Code、OpenClaw 和 Hermes Agent 这四个非常优秀的 Harness，每个我都写过文章来介绍过它们，而且大部分我也都把它们的 System Prompt 贴出来了，大家可以去翻翻我之前的文章看看，这里篇幅有限我就不再贴一遍了。同时，在 OpenAI 的文章《Unrolling the Codex Agent Loop》<sup>&#91;3&#93;</sup>里，Codex 第一次发给LLM的内容也拆开给大家看了：在加入用户当轮提问之前，Codex就已经准备好了“<strong>沙箱权限、项目约定、可用Skill的简介和使用方法</strong>”，还有当前“<strong>工作目录和Shell</strong>”。这些信息是分层组装进去的。同样的，NVIDIA文章《Mastering Agentic Techniques: AI Agent Customization》<sup>&#91;4&#93;</sup>里，把System Prompt的职责概括成四项：“<strong>角色、可用工具、输出格式和行为约束</strong>”。</p>
+<p><img src="img/img_1.png" alt="图片"></p>
+<p>那么，结合这些高质量 Harness 的提示词设计来看，System Prompt 里面主要写什么呢？</p>
+<ul>
+<li><strong>身份人设</strong> ：Agent 总体定位是什么身份、要做什么事、核心任务或目标是什么，这个必须设定好。</li>
+<li><strong>基础行为与任务要求</strong> ：主要是做哪些事，这里需要定义一些抽象的、High Level 的概念，不应该是非常具体做的操作。比如，如果是 Coding Agent，那么这里就要明确要做的核心事项：就是写代码、完成用户需求等宏观层面的要求。</li>
+<li><strong>约束条件与权限边界</strong> ：不可以做哪些事、不可以访问哪些东西，也必须要明确约束出来，相当于禁止条件。</li>
+<li><strong>工作模式</strong> ：可以使用的组件，比如，是否可以使用 Skill、是否可以使用 Sub-Agent、是否可以使用 Workflow，这些系统级调用的组件要提前明确写进去，让模型知道有哪些组件可用，而不是直接在后面的 Runtime 里直接塞给它，它就知道用。你还要写清楚什么情况下调 Skill、什么情况下触发 Sub-Agent 等等，也同样需要一个 High Level 的描述。</li>
+<li><strong>Skill 的使用方法</strong> ：Agent默认情况下，其实是没有Skill的，默认就只调工具，Skill本质也是通过工具读取实现的。所以，你要写清楚 Skill 的目录在哪、读取逻辑是怎样的、Available Skill 有哪些。 <strong>如果场景固定，Skill 比较有限，那可以把 Available Skill 固定写死在 System Prompt 里</strong> ；如果 Skill 很多并且需要检索召回，那这里就要做成动态槽位，根据具体应用情况来填槽。但这里需要注意的是， <strong>为了保证 Prefix KV Cache 不失效，Available Skill 最好仅加载初始化时所需的那些 Skill 到System Prompt 里，而后续新增的需要放在 User Prompt 里</strong> 。</li>
+<li><strong>Memory 的读取逻辑</strong> ：如果开启 Memory，就要告诉模型记忆读取的逻辑：什么情况读、在哪里读、是主动调用 Memory 工具读，还是等待 Memory 模块自动注入、用什么标识表明它是 Memory，比如是否需要加标签或特殊 Token。</li>
+<li><strong>内置工具与环境信息</strong> ：如果有重要的内置工具定义，也可以在里面描述（当然如果能写在 Tool 字段里也可以不在 System Prompt 描述）。还有环境信息，如 Workspace、Git 仓库版本、提交情况、操作系统版本等也可以写入。</li>
+<li><strong>安全与Guardrail</strong> ：要求模型的安全边界、哪些事不该做、哪些要被拦截，可以提前描述。虽然在很多 Harness 中 Guardrail 更多是额外的门禁模块，但在 System Prompt 约束一下也是可以降低安全风险的。</li>
+</ul>
+<p><strong>User Prompt</strong> 就相对简单多了。主要还是当前的 <strong>用户问句、需求</strong> 。同时，也可以把一些要 <strong>更新的信息</strong> 注入进去，比如根据用户的对话发展情况，需要新增一批 Available Skill、工具要求、环境变化信息，根据场景往后面 Append 就可以了。以前的时候，我们经常会在 System Prompt 里动态修改内容，但现在为了追求速度和效果， <strong>在需要提高 KV Cache 缓存命中率的大背景下，一般不应该再去动 System Prompt，所有需要追加的信息都往User Prompt 里加</strong> 。OpenAI 在今年 7 月的一篇文章《How GPT-5.6 Fuses Frontier Intelligence with Frontier Efficiency》<sup>&#91;5&#93;</sup>里专门讲了怎么去保住 KV Cache 前缀缓存： <strong>新消息、工具结果、环境变化都追加到末尾</strong> 。缓存看的是前面那段内容能不能精确匹配，追加在后面的工具结果仍然可以保留自己的消息角色。</p>
+<h2 id="Skill-中的-Prompt：可复用流程的标准化封装"><a href="#Skill-中的-Prompt：可复用流程的标准化封装" class="headerlink" title="Skill 中的 Prompt：可复用流程的标准化封装"></a>Skill 中的 Prompt：可复用流程的标准化封装</h2><p>下一部分，再谈谈 <strong>Skill</strong> 。Skill里面的文本部分，本质也是一种Prompt。那这一部分是用来写什么呢？</p>
+<p>主要还是要写 <strong>某一类问题的处理方法</strong> ，而且这一类处理方法 <strong>一定是可复用的</strong> 。如果某个处理方法只在单轮生效，完全可以就在 User Prompt 里直接写。但如果是一个可以长期复用的逻辑，比如， <strong>企业里某个领域的固定处理流程</strong> ，并且经常被 Agent 复用，就可以通过 Skill 的方式去写。</p>
+<p>在Skill里面，你可以写清楚： <strong>处理某件事的逻辑步骤（第1、2、3步…）、需要调用的工具列表、注意事项以及领域定义</strong> 。这些都是高度被复用的内容，写完以后很长一段时间都会经常用到，那么就可以把它沉淀成一个 Skill。</p>
+<p><img src="img/img_2.png" alt="图片"></p>
+<p>Anthropic 在《Skills Explained: How Skills Compares to Prompts, Projects, MCP, and Subagents》<sup>&#91;6&#93;</sup>里举了两个很容易区分的例子：临时让 Claude 总结一篇文章，直接在对话中提要求就行；但要是公司每次写文档、做 PPT 都得用同一套品牌色、字体和版式，就可以把这套规范做成一个 Skill。</p>
+<p>另外还有一点需要注意： <strong>Skill的更新频率可以不那么高</strong> 。因为它经常被 <strong>复用</strong> ，所以尽量不要太频繁的更新， <strong>你的流程在设计上就应该尽可能保持相对固定</strong> 。</p>
+<p>知识、Memory 与 Skill：按更新频率分层管理</p>
+<p>那么，如果你有一些信息，要经常更新，该怎么处理？放在哪里合适呢？这里主要涉及两类高频变化的内容： <strong>知识</strong> 和 <strong>Memory</strong> 。</p>
+<p>知识，通俗点来理解，其实就是我们的一些 <strong>文档、介绍类</strong> 或者 <strong>FAQ类</strong> 的内容。比如，在企业领域内经常答疑的问题、FAQ，或者文档、操作手册。这类内容基本上就可以归到“知识”的范畴，因为它们可 <strong>能经常会变</strong> ：今天介绍某个产品的功能是这些，过两天功能列表就可能会增加，过两天又有某些功能要下线，甚至出现了新的产品。这些东西很多时候都应该作为知识写到知识库里面去，因为无论是 LLM-Wiki 这类 AI 知识库，还是通过 RAG 的方式，一般都是经过检索、召回的形式去 <strong>加载知识片段</strong> 到 Agent 里面，因此增加、修改、删除一些信息不会对全局产生较大的影响。但 <strong>不建议在 Skill 里写太多这样的知识</strong> ，否则会导致 Skill 更新频率过高，尤其是对 Skill 的描述、SKILL.md 内容的修改，就很容易直接影响到 Agent 效果稳定性。 <strong>Skill 里面应该更多写读取知识的逻辑</strong> 。比如，遇到什么情况才应该去检索知识库、调用 RAG 工具，或者引导到知识库路径让沙箱命令去访问。</p>
+<p><img src="img/img_3.png" alt="图片"></p>
+<p>总之， <strong>Skill更多是写经验、写处理某一类问题的流程</strong> ；而具体的文档、FAQ 细则，则写到知识库里，不要都塞在Skill里。这是我的一个经验吧： <strong>“动静分离”，尽量在一个地方维护高频变化的东西，在另一个地方维护低频变化的东西</strong> 。如果所有地方都高频变化，那就很容易维护出问题。当处理事情的逻辑或经验发生大变化时，才去改Skill；如果只是知识变了，动知识库就可以了。</p>
+<p>另一类高频变化的东西就是 <strong>Memory</strong> 。我们可以把知识库和 Skill 理解为 <strong>长期的持久化记忆</strong> ，比如 Skill 存的是领域 Know-how 经验，知识库存的是细节的文档、FAQ 信息，它们都是长期保存、随用随取的。而一般来讲的 <strong>Memory 更多是一种短期记忆，是可遗忘的</strong> 。比如，Session 内的对话是一种像 RAM 内存一样的短期记忆，断电就没了。但是要记下来这些 Session 中的内容，并且实现 <strong>跨 Session 的短期记忆</strong> ，那就应该使用 Memory 技术了。</p>
+<p>Memory 的好处是可以记下每天都做了什么事，为了什么问题，也可以记录偏好或未完成任务的状态，下次继续时能快速拉起当时的细节，不会马上忘掉。 <strong>Memory 本质上也是高频变化的</strong> ，因为每天发生的事都可以算作 Memory，只是有的记下来了、有的没记下来。所以它更适合存在专门的 Memory 库里，而不是知识库或 Skill 里。</p>
+<p>Memory 库的召回逻辑也有很多方式，比如可以按照 <strong>记忆调取次数</strong> 或 <strong>时间衰减</strong> 来遗忘：用得越多记得越清楚，时间越久记得越模糊。比如，AWS 在 2026 年 9 月的一篇文章《Designing Lifecycle Policies for AgentCore Memory》<sup>&#91;7&#93;</sup>里给过一套具体的记忆遗忘打分办法： <strong>一条记忆的产生时间、上次使用时间、总使用次数这三个因素都会影响它的分数</strong> 。这种逻辑能以更像人的方式来管理 Memory，是一个比较合理的方案。</p>
+<h2 id="API、MCP、Script、CLI：工具怎么选型"><a href="#API、MCP、Script、CLI：工具怎么选型" class="headerlink" title="API、MCP、Script、CLI：工具怎么选型"></a>API、MCP、Script、CLI：工具怎么选型</h2><p>第二个话题，我们来讨论一下 <strong>工具</strong> 。现在的工具种类也确实是越来越多了。</p>
+<p>第一种，最简单的 <strong>API 工具</strong> ，可它能是一个 HTTP 接口、SDK、函数计算或其他类型接口。我们统统把它定义为API 工具。它的调用最简单：只要 Agent 系统能调通这个 API，就可以把它内化为 Agent 的内置工具中，但是要额外写一下工具描述和入参定义。模型输出了 Tool Call 的 JSON 之后，系统解析对应的 JSON 然后去执行这个工具就可以了。这也是最基本的一种工具类型。如果你现有系统里已经有大量包装好的API，那就用最天然的内置 API 方式调用最合适。相当于把现成接口直接接入Agent即可。</p>
+<p>第二种，是 <strong>MCP</strong> 。它背后虽然也是API，但是单独包装成了一种 MCP 协议。这种协议天然就是 Agent 友好的，可以直接通过协议读取相应 Agent 工具列表、以及每个工具的描述定义和入参。 <strong>如果只给你自己的某一个 Agent 调，真的没必要包成MCP</strong> ，除非为了后续快速迁移，用 MCP 作为最标准协议。</p>
+<p><strong>MCP 工具</strong> 非常适合需要跨多个Agent或外部多方共享的场景。比如，AWS在《Transforming Renewable Asset Development Using Agentic AI》<sup>&#91;8&#93;</sup>里有个案例：做风电场设计时，负责风机布局的Agent和负责仿真的Agent都要查风况，他们就把已有的风况API包成一个MCP工具让两个Agent共用。它比API更标准化，比CLI更通用，因为 MCP 不依赖沙箱。当你的工具要给全世界很多地方的人用时，一定要发布成对外的MCP，让外部用户都能注册安装。</p>
+<p><img src="img/img_4.png" alt="图片"></p>
+<p>第三种，是 <strong>Skill里面的 Script</strong> 。之前说过，Skill 是一个复合体，除了上文讲到的文本 Prompt 之外，还有一个很重要的部分就是 Script。这个 Script 可以是任何一种语言，大部分是 Python，也可以是 Shell 命令、TypeScript、JavaScript 等等。比如，NVIDIA在《Mastering Agentic Techniques: AI Agent Customization》<sup>&#91;4&#93;</sup>里展示了一个排查故障的 Skill，目录里既有说明怎么排查的<code>SKILL.md</code>，也有负责采集日志的 Shell 脚本、解析日志和汇总结果的 Python 脚本。 <strong>哪些事需要模型判断、哪些事交给程序跑，就比较直观</strong> 。</p>
+<p>当你在里面写脚本时，脚本需要在运行时环境里跑，这就要求 <strong>必须配套沙箱和文件系统</strong> 。如果没有沙箱，就跑不了脚本，就只能支持纯文本的 Skill，甚至支持不了 Skill。如果有沙箱和文件系统，你的Agent就需要提供一个脚本执行工具（比如 Bash 或 Python 工具）。让模型调用 Bash 工具直接运行代码、安装环境、跑复杂脚本，就可以实现各种需求。 <strong>相当于用一个工具就扩展了各种边界</strong> ，用 Skill 里的 Script 来实现 Skill 想要达到的工具能力。</p>
+<p><strong>Skill 里面的 Script</strong> 适合 <strong>仅在这个 Skill 下运行的逻辑</strong> 。比如你有一个视频剪辑 Skill，写了如何剪视频的流程。但只写文字模型剪不了视频，必须配套视频剪辑工具。很多剪辑逻辑通过 Bash 或 Python 脚本就能实现，那就把相关逻辑写成脚本放在 Skill 里。加载Skill时同时加载这段脚本去做剪辑，而其他 Skill 或场景用不上这个能力，就不需要共享，放在 Skill 里最合适。</p>
+<p>最后一种，就是 <strong>CLI</strong> 。因为 Script 的引入，你会发现有些脚本需要被多个 Skill 复用，甚至在某个 Agent 里高频使用。当 <strong>多个 Skill 需要调同一组工具时，写在一个 Script 里就不合适了</strong> ，需要把 Script 共享出来。最好的办法是把 Script 注册成 CLI 工具（比如，安装到沙箱环境的 Bash 命令），这样多个 Skill 就可以通过 CLI 命令的方式调用这堆脚本和工具。现在的工具也比较泛化了，除了脚本之外，API 或 MCP类型的工具本质很多也是 HTTP/HTTPS 的，也可以把这些 HTTP 工具注册成 CLI，就有了远程 CLI 工具。CLI 相比 MCP 的好处是： <strong>不仅可以在Agent里用，也可以在终端命令行里人工手动调</strong> 。</p>
+<p>但 CLI 有个坏处： <strong>必须依赖终端和沙箱</strong> 。如果你的Agent环境没有沙箱和文件系统，就装不了 CLI，只能装 MCP。比如，Google Cloud在《Empower Your Agents with the Google Cloud CLI Remote MCP Server》<sup>&#91;9&#93;</sup>里有个例子：把终端里用的<code>gcloud</code>和<code>bq</code>这些 CLI 命令包装成了远程 MCP 服务，这样即使 Agent 所在的网页环境装不了 CLI，也能用上这些命令。所以 <strong>CLI 更适合有终端的环境，MCP 更通用，适合大部分 Agent 运行环境</strong> 。</p>
+<p>总结下来，工具选型跟下面这三点有关，根据这三个维度，你就可以判断到底应该选哪一种工具：</p>
+<ol>
+<li><p><strong>现有能力形态</strong></p>
+<p> ：你现有的接口是什么形态？如果改造成本高，最好以兼容现有形态为主。</p>
+</li>
+<li><p><strong>使用环境支持</strong></p>
+<p> ：你的环境支不支持MCP协议？支不支持沙箱和文件系统？这直接影响选型。</p>
+</li>
+<li><p><strong>使用范围与场景</strong></p>
+<p> ：如果范围局限（只在某些Agent或某个Skill里用），用API或Skill Script就够了；如果需要跨多个Agent或Skill共享，可能要包装成MCP或CLI发布，甚至也可以让外部用户都能注册安装。  </p>
+<p> Skill vs Workflow：流程编排如何选型</p>
+</li>
+</ol>
+<p>说完工具，我们再来说 <strong>流程</strong> 。其实在讲工具的时候可能就有同学问：Workflow这类编排后的流程不也是一种工具吗？Workflow 比较特殊，其实是在 Agent 发展早期的一种特殊产物，它是一种低代码编排框架。所以，我把它定义为一种 <strong>介于 Skill 和工具之间的形态</strong> 。</p>
+<p>以现有的 Agent 能力来讲，你已经可以把流程和业务逻辑都写在 Skill 里了，通过文本描述、脚本执行，绝大多数场景是没问题的。但是吧，有些工具并不是脚本形态，而是 API 形式，Skill 与API 其实并没有强绑定关系。你还是要把 API 注册集成到 Agent 里，然后在 Skill 里写文本逻辑说明什么情况下调哪个工具。而且 Skill <strong>是文本驱动的，由大模型来执行流程</strong> 。比如，你的 Skill 有第1、2、3、4、5 共五步，大模型在轮次多的情况下有一定概率会跳步，比如1、2、3、5，第4步跳过了，那如果你的期望是必须全都执行，这时候你会发现 Skill 的稳定性比较弱，而且每次调一遍这 5 步的耗时也比较长。</p>
+<p>那怎么办呢？ <strong>Workflow 就是一种很好的解决方案</strong> 。你可以把它理解为一个 <strong>集合了工具、脚本与大模型的编排</strong> ：基于已有的 API 工具、脚本编排出一个流程，流程里甚至可以引入 <strong>LLM 或 Jev 决策模型</strong> 。这样就能实现非常灵活的流程编排，而且 <strong>整个过程是确定性的</strong> ，不像 Skill 那样通过自然语言描述存在不确定性。所以 Workflow 是很多企业很喜欢的技术范式。而且它是低代码的，非技术人员也能看懂，可读性比脚本好。当然，Workflow 和 Skill 还是各有优劣势，我的建议是从下面这三点来判断如何选型。</p>
+<p><img src="img/img_5.png" alt="图片"></p>
+<p><strong>第一，看面向人群</strong> 。如果面向管理和运营团队等非技术人员，Workflow 的可读性和可维护性更高。它就是一个低代码拖拽画布，把需要的工具、模型和流程串起来就能 Work。而且在现在的 AI 时代，AI 直接生成和编辑 Workflow 的成本变得非常非常低。以前人拖拽节点流转还比较麻烦，现在一个Coding 或者办公 Agent 里接入 Workflow 的 CLI 工具之后就可以很快构建出一个能运行的 Workflow。</p>
+<p><strong>第二，看确定性程度</strong> 。如果流程确定性很高（比如，第1到第5步，必须全部执行一遍，不允许跳步），就非常适合用 Workflow，因为它一定是确定性执行完的。但如果场景里的 5 步不是硬性走完，可能有时走1、3、5，有时走2、4或1、3、4 等等，那用 Workflow 编排就非常困难了，因为排列组合太多，每种情况都要写一大堆 if-else，而且很难维护。而且如果 if 要由模型决策就更难了：每个 if 配一个模型（哪怕是 Jev 模型）都要大量调试提示词，还可能调出奇怪的情况，比如上一步错了下一步错误累计导致全乱掉，显得非常机械。 <strong>这种情况下就不适合用 Workflow 了，可以拆解成子 Workflow 或者直接用 Skill 编排</strong> 。Skill 就比较灵活，是可以做到跳步的。所以 <strong>Workflow 适合确定性很强、无法再拆解的操作步骤；可拆解、可跳步、模糊、需要模型决策的，适合用 Skill 来描述流程</strong> 。</p>
+<p><strong>第三，看是否需要人工审核</strong> 。很多 Workflow 中加入了人工审核节点，运行到了这一步一定会 block 住，等待人反馈、审核或审批，这是一种强校验。比如，Dify在《The Human Input Node: Bringing Human Judgment into Automated Workflows》<sup>&#91;10&#93;</sup>里介绍了一类人工输入节点：流程跑到人工输入节点就暂停，把表单送到指定人手里，审核人选了哪个操作，流程才沿对应分支继续走。 <strong>等待审批是工作流本身的一个状态</strong> 。比如一些高风险操作，Workflow 可以通过阻断功能，卡在那儿等待人进来审批。如果用 Skill，虽然也可以写逻辑说“到这一步必须要反问用户、确认后再执行”，但毕竟是 LLM 控制，有一定风险会跳过。 <strong>所以涉及风险审批或人工干预的场景，建议用 Workflow 的人工节点来阻断流程</strong> 。</p>
+<p>综上所述， <strong>看你的面向人群、确定性程度，以及需不需要人工干预</strong> ，这三点是可以帮助你判断什么情况下适合 Workflow、什么情况下适合 Skill。</p>
+<h2 id="Skill-vs-Multi-Agent-vs-Sub-Agent：多方如何协同"><a href="#Skill-vs-Multi-Agent-vs-Sub-Agent：多方如何协同" class="headerlink" title="Skill vs Multi-Agent vs Sub-Agent：多方如何协同"></a>Skill vs Multi-Agent vs Sub-Agent：多方如何协同</h2><p>还有一个非常重要、也很难权衡的技术选型： <strong>Skill、Multi-Agent 和 Sub-Agent 的选型</strong> 。</p>
+<p>这里经常会有两派争论。一派非常喜欢 Multi-Agent、Sub-Agent 协同，认为把一个问题拆给多个 Agent 完成是一件很酷的事。很多营销号和媒体也经常喜欢报道“某某人带着多少个 Agent 完成了多么复杂的问题”，给人一种 Multi-Agent、Sub-Agent 协同非常黑科技、效果非常好、非常前卫的感觉。另外一派人就认为，不需要搞太多 Agent，给一个单 Agent 作为最强大脑就足够了，然后给它提供多个 Skill，就能让这个 Agent 很出色的完成复杂任务。</p>
+<p>实际上，Multi-Agent、Sub-Agent 协同有好处也有负面性，同样地，单 Agent + 多个 Skill 这种方式也有强项和劣势。那什么情况下多个 Agent 协同更好？什么情况下单个 Agent 加多个 Sub-Agent 更合适？什么情况下单 Agent +多个 Skill 效果更好？应该怎么取舍？我建议从下面三个角度来出发考虑。</p>
+<p><img src="img/img_6.png" alt="图片"></p>
+<p><strong>第一点，</strong> 就是看这个场景 <strong>需不需要隔离上下文？</strong> 你要执行的任务需不需要主 Agent 关心所有细节？</p>
+<p>比如做视频剪辑，有三个相关 Skill：剪辑、加字幕、配音。它们之间是有关系的：剪辑完要配音，要根据剪辑的内容加字幕，又要根据字幕内容来配音，如果用户提出了修改方案，又要在配了音的基础上去剪辑，那剪辑的时候就要考虑到配音的音轨对齐问题。如果你希望这个过程更丝滑，那 <strong>这种情况下单个 Agent + Skill 的效果会更好</strong> ，因为执行者都是主 Agent，只是加载不同的 Skill 作为操作手册来完成任务。整个过程中单个 Agent 会非常高效，它知道上下文前因后果，剪辑的每个时间点以及对应字幕和配音要如何配，每一步需要干什么都很清楚，这样剪出来的视频里画面、文字、配音的一致性就会很高。 <strong>这也是目前主流 Agent Harness 的做法</strong> ：上下文都有，执行效果也比较流畅。</p>
+<p>但如果你的场景需要上下文隔离呢？比如，我有个任务要分析 100 家公司的财报。用一个主 Agent + Skill 串行一个个读能不能做到？能做，现在模型上下文也比较长了。但问题是：就算上下文再长，读到第100 家时上下文也一定炸了。而且主 Agent 其实并不应该关心每个公司拉取财报的中间细节，比如访问官网、下载PDF、解析文件这些过程，它其实不 care，它只 care 最终结果：拿到100份财报后应该重点分析什么。 <strong>这种情况就非常适合用主 Agent + Sub-Agent</strong> 。子 Agent 内部怎么拿 PDF 我主 Agent 并不关心，只看内容；甚至只看结果 100 份 PDF 内容都拿过来也都太多了，所以子 Agent 还应该帮我把每份PDF 做成精简摘要，主 Agent 只看重点内容即可。 <strong>这就是上下文需要隔离的场景</strong> ：当主 Agent 不需要关心细节时，交给 Sub-Agent；当主 Agent 需要关心所有细节、过程连贯效果才更好时，主 Agent + Skill 更合适。</p>
+<p>Anthropic 在《Steering Claude Code: When to Use CLAUDE.md, Skills, Hooks, and Subagents》<sup>&#91;11&#93;</sup>里给了一个很实用的判断办法： <strong>如果你希望在主对话里看到每一步、随时调整做法，就用Skill；如果中间要翻很多文件、查很多日志，最后只需要一个结论，就把这部分交给有独立上下文的子 Agent</strong> 。</p>
+<p><strong>第二点：你是串行还是并行？</strong> Skill 加载一定是串行的：加载第一个 Skill 完成后再加载第二个。如果是并行任务，通过 Sub-Agent 更合适，因为它可以一下子创建很多子 Agent 去异步执行，最终汇总到主Agent。比如 LangChain 在《Building Multi-Agent Applications with Deep Agents》<sup>&#91;12&#93;</sup>里的案例：子 Agent在自己上下文里做了 20 次工具调用，主Agent只需看到最后结果。这样的子任务可以并行跑，还能各自指定模型。还是用刚刚的查 100 家公司财报的场景为例，一方面每家公司的检索过程留在各自子任务里，无需主 Agent 关心，另一方面并行查询的速度更快，如果分 10 个子 Agent，相当于平均只要等待 10个 公司数据处理的时间就可以获得 100 个公司的财报结论。</p>
+<p><strong>第三点：是否需要多个不同模型参与，甚至互相博弈？</strong> 单个 Agent 加载多个 Skill 只能用一个模型，没法切换。但用多个 Agent 协同就可以换多种模型或者多组Prompt配置。你还可以利用多模型、多 Prompt 之间的博弈和合作解决复杂问题。比如用 GPT 写代码，用 Gemini 做 Code Review。 <strong>这种场景下， Multi-Agent 协同效果会比较好</strong> ，因为如果都用一个Agent，Agent 很容易过度自信。Anthropic在《Harness Design for Long-Running Application Development》<sup>&#91;13&#93;</sup>里记录了一个现象：让生成页面的 Agent 给自己的作品打分，很容易给出过高评价；而把生成和评审拆开后，可以单独调整评审标准，让评审者更严格地找问题。</p>
+<p>另外一个场景是脑暴，需要多种不同类型模型、不同类型的 Prompt 帮忙找不同思路，也非常适合 Multi-Agent 来做。在 2026 年来自新加坡国立大学和香港中文大学的 ACL 论文《Diversity Collapse in Multi-Agent LLM Systems: Structural Coupling and Collective Failure in Open-Ended Idea Generation》<sup>&#91;14&#93;</sup>中有个有意思的发现： <strong>多个Agent之间交流得太密，反而可能让不同想法过早趋同</strong> 。所以做这类创意时，可以先让大家各自想一轮，再把方案放到一起讨论，避免提前降低多样性，效果会更好。</p>
+<p>所以说，这些技术都有各自的优劣势。很多时候大家仅仅是为了追求高大上而选择 Multi-Agent，结果发现调优的时候 hold 不住，在各种 Agent 之间产生了混乱。 <strong>如果你的场景本身通过单 Agent + 多 Skill 就能解决问题且效果比较好，转成 Multi-Agent 效果反而可能出问题</strong> ：因为上下文被强行隔离，彼此不知道内部思考过程，出现对不上的 gap 和奇怪结论，因为互相不了解反而拖后腿。</p>
+<p>所以，这些技术选型各有各的利弊，我们要发扬好处、避免短处，根据实际场景理性取舍。</p>
+<h2 id="验证评测：一切架构选型最终都要回归效果"><a href="#验证评测：一切架构选型最终都要回归效果" class="headerlink" title="验证评测：一切架构选型最终都要回归效果"></a>验证评测：一切架构选型最终都要回归效果</h2><p>当然，涉及到 Agent 效果调优就一定绕不过的，也是很重要的一点，就是 <strong>验证和评测</strong> 。</p>
+<p>当你 Agent 里的 Skill、Workflow 等一堆架构调优方法论都用完之后，最重要的就是看效果。上面讲的方法论也都是经验之谈，只是最佳实践、可能的调优路径，这样做“大概率”会更好，但事实无绝对，不一定在所有场景下都生效，所以 <strong>最终还是效果说了算</strong> 。</p>
+<p><img src="img/img_7.png" alt="图片"></p>
+<p>评测是个老生常谈的话题了，因为篇幅原因我在这里就不讲太多了，大家可以去看看我之前写的《 <a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s?__biz=MzA3NjgwMTY4Mw==&mid=2456753017&idx=1&sn=c63fe432401ab8204b83780528b36db0&scene=21#wechat_redirect">Agent到底如何评测？基本概念与经典方法</a> 》。这里我主要还是想说一下 <strong>验证和评测</strong> 分两种视角。</p>
+<p><strong>第一种是验证视角</strong> 。通过构造测试用例来验证架构设计或效果是否合适，更多是验证 <strong>工程架构、整个 Harness 设计的健壮性和可靠性</strong> ，以及 <strong>每个分支下是否都能正确运行</strong> 。比如 OpenAI 在《Testing Agent Skills Systematically with Evals》<sup>&#91;17&#93;</sup>里，拿一个创建演示应用的 Skill 做测试：第一条用例直接点名让它用这个 Skill；第二条只描述需求，看它会不会自己选对；还有一条是给已有应用加样式，这时候反而要检查它有没有误触发创建新应用的流程。</p>
+<p><strong>第二种是评测视角</strong> 。这个更多看的是端到端总体效果：在Agent Skill、工具、Script 都能跑通的前提下，看这种 Harness 架构 + 模型，最终的准确率或执行完成率大概是多少。这就需要根据你的场景构建评测集和Benchmark，跑出具体量化指标，基于指标好坏判定当前技术选型是否有效。比如我把流程都放在Workflow里，跑出来端到端准确率是 70%；放到 Skill 里发现到了 75%；再把 Skill 和 Workflow 做个权衡，一部分放Skill、一部分放Workflow，发现能跑到80%，那就说明这个混合方案效果最好，那就用这一版。 <strong>一切都是评测和验证的效果来决定最终选型</strong> 。</p>
+<p>当然，前面的方法论在一定程度上能够尽可能缩短我们走弯路的可能性。因为如果你盲目尝试 Multi-Agent、纯 Workflow 或者纯 Skill，很可能出现比较明显问题，比如 Multi-Agent 协同过程中一定会出现很多 Gap，准确性变差；纯 Workflow 太僵化，灵活性不够强；纯 Skill 执行太冗长，稳定性又不好。</p>
+<p>所以， <strong>根据你的场景和选型，最后通过评测结果来决定应该选择哪种架构</strong> ，是最重要的一步。</p>
+<p>模型升级 ≠ Agent 变强：Harness与Model的适配陷阱</p>
+<p>最后，还有一个 <strong>非常隐蔽、难发现但又很普遍的问题</strong> 。随着 SOTA 模型不断出现，很容易会想到的一个思路是在同一个 Harness 上更换不同模型。因为按照公式“ Agent = Harness + Model”，大家都期望在 Harness 不变的前提下， Model 一旦变强，Agent自然就会变强，这不是很对吗？</p>
+<p><strong>实际上并不一定是，</strong> 而且这个逻辑非常有迷惑性。听起来很像是“控制变量法”：Harness不变，改Model，理论上 Model 强了整体就应该变强。但这里忽略了一个关键点： <strong>Harness 是根据特定 Model 定制出来的，</strong> Harness跟Model之间是有依赖关系的，虽然公式没问题，但这个 Harness 是 Model Specific的，是一种“模型定制款”，因此这 <strong>并不是一个真正科学的控制变量法</strong> 。</p>
+<p>为什么呢？因为，你一定是在某个版本的 Model 上去打磨了一套 Harness，这样做很容易让这套 Harness 适配当前模型的。因为 Harness 本身就是根据模型经常犯的错误情况来兜底的：比如模型调用入参经常出错，你就会加一些 Prompt的约束，甚至通过引入 Hook 来校正；模型在某些情况下会出现幻觉，你会考虑接入 <strong>后置处理模块</strong> 或 <strong>校验模块</strong> 来校验。而 <strong>一旦突然换了另一个模型，这些问题可能就变了</strong> ，老模型的问题可能不存在了，你加的额外校验一方面费时费力，还很有可能把 <strong>正确的东西改成错误的</strong> ，或者出现很机械、很奇怪的结果。同时，新模型一定会出现新的错误或者不符合预期的地方，而这些地方你又没有提前适配好对应策略，因此有可能评测下来是 Agent 效果反而是下降的。</p>
+<p><img src="img/img_8.png" alt="图片"></p>
+<p>这种情况，做一个比喻，就相当于 <strong>一匹马（Model）的马鞍（Harness）给到另外一匹马去适配</strong> ，你会发现好像不太能对得上。这并不是因为新的一匹马不好，而是马鞍跟新马不配套。 <strong>Harness 跟新 Model 可能就是不配套的</strong> 。所以在更换Model之后，如果评测发现有所下降， <strong>不要着急去否定新Model</strong> ，而是应该根据情况调整优化 Harness：把之前的 <strong>已经变成过度设计的部分</strong> 该删减的删减、针对 <strong>新模型的兜底</strong> 该新增的新增，再去评测新 Harness + Model 的效果，才能科学的看出来是不是有在变更好。</p>
+<p>Anthropic 在《Harness Design for Long-Running Application Development》<sup>&#91;13&#93;</sup>里就讲过这样一个案例：在用 Opus 4.5 时，他们把开发任务拆成了一轮一轮，每轮做完都要评审；后来换成 Opus 4.6 以后，这样效果反而不好，他们尝试去掉在 Opus4.5 上的分轮执行，把评审放到最后，结果发现模型可以更连贯地工作两个多小时，效果更好于之前的版本。因此， <strong>今天在 Harness 上的一些设计可能是“帮了大忙”，但等模型升级之后可能就变成“拖后腿”</strong> ，值得再进行相应调整，这个问题还是“很隐蔽”的。</p>
+<p>总结</p>
+<p>以上就是在当下这个时间点（2026年12月），我看到比较常见的一些在构建Agent过程中所遇到的问题和所想到的点，大家无论是“<strong>人工古法”</strong> 调优 Agent，还是使用 <strong>“RSI 自进化”</strong> 去让 AI 调优 Agent，我都建议大家把上面的这些方法论吸纳进去，或者转成一个 AGENTS.md 给到 AI，让它更好的帮你去做技术架构设计和选型。</p>
+<p>References:</p>
+<p>[1] LangChain - 《The Anatomy of an Agent Harness》</p>
+<p>[2] LangChain - 《Improving Deep Agents with harness engineering》</p>
+<p>[3] OpenAI - 《Unrolling the Codex agent loop》</p>
+<p>[4] Nvidia - 《Mastering Agentic Techniques: AI Agent Customization》</p>
+<p>[5] OpenAI - 《How GPT-5.6 fuses frontier intelligence with frontier efficiency》</p>
+<p>[6] Anthropic - 《Skills explained: How Skills compares to prompts, Projects, MCP, and subagents</p>
+<p>[7] AWS -《Designing lifecycle policies for AgentCore memory》</p>
+<p>[8] AWS -《Transforming renewable asset development using Agentic AI》</p>
+<p>[9] Google Cloud -《Empower your agents with the Google Cloud CLI remote MCP server》</p>
+<p>[10] Dify - 《The Human Input Node: Bringing Human Judgment into Automated Workflows》</p>
+<p>[11] Anthropic - 《Steering Claude Code: when to use CLAUDE.md, skills, hooks, and subagents》</p>
+<p>[12] LangChain -《Building Multi-Agent Applications with Deep Agents》</p>
+<p>[13] Anthropic -《Harness design for long-running application development》</p>
+<p>阅读原文</p>
+
+               -->
+        </div>
+        
+    
+  </div>
+  
+    
+<link rel="stylesheet" type="text/css" href="/share/reward.css" />
+<div class="page-reward">
+    <a href="javascript:;" class="page-reward-btn tooltip-top">
+        <div class="tooltip tooltip-east">
+            <span class="tooltip-item">
+                赏
+            </span>
+            <span class="tooltip-content">
+                <span class="tooltip-text">
+                    <span class="tooltip-inner">
+                        <p class="reward-p"><i class="icon icon-quo-left"></i>加个鸡腿<i
+                                class="icon icon-quo-right"></i></p>
+                        <div class="reward-box">
+                            
+                            <div class="reward-box-item">
+                                <img class="reward-img" src="/pics/weixin.png">
+                                <span class="reward-type">支付宝</span>
+                            </div>
+                            
+                            
+                            <div class="reward-box-item">
+                                <img class="reward-img" src="/pics/alipay.jpg">
+                                <span class="reward-type">微信</span>
+                            </div>
+                            
+                        </div>
+                    </span>
+                </span>
+            </span>
+        </div>
+    </a>
+</div>
+
+
+
+
+
+<section id="comments" class="comments" style="margin:30px;padding:15px;background:#fff} ">
+    <style>
+        @media screen and (max-width:800px) {
+            .comments {
+                margin: auto;
+                padding: 10px;
+                background: #fff
+            }
+        }
+    </style>
+    <!--     <script src="//code.bdstatic.com/npm/leancloud-storage@4.12.2/dist/av-min.js"></script> -->
+    <script src='//s2.pstatp.com/cdn/valine/1.4.16/Valine.min.js'></script>
+    <div id="comment"></div>
+    <script>
+        new Valine({
+            el: '#comment',
+            notify:false,
+            verify:false,
+            appId: "g8FnO6tAlvPX9v7TDwxvcsX2-MdYXbMMI",
+            appKey: "VIMhnGvqVATcKffFS26bWRIs",
+            placeholder: "老铁 ，留下言呗",
+            path:window.location.pathname,
+            avatar:'mm'
+        });
+    </script>
+</section>
+
+
+
+    <div class="copyright">
+        <p><span>本文标题:</span><a href="/d142ba3e.html">RSI 时代下 Agent 架构选型与调优的思考、经验、方法论(转载)</a></p>
+        <p><span>文章作者:</span><a href="/" title="回到主页"></a></p>
+        <p><span>发布时间:</span>2026-12-17, 17:56:27</p>
+        <p><span>最后更新:</span>2026-12-17, 18:12:00</p>
+        <p>
+            <span>原始链接:</span><a class="post-url" href="/d142ba3e.html" title="RSI 时代下 Agent 架构选型与调优的思考、经验、方法论(转载)">https://imlike.cc/d142ba3e.html</a>
+            <span class="copy-path" data-clipboard-text="原文: https://imlike.cc/d142ba3e.html　　作者: " title="点击复制文章链接"><i class="fa fa-clipboard"></i></span>
+            <script> var clipboard = new Clipboard('.copy-path'); </script>
+        </p>
+        <p>
+            <span>许可协议:</span><i class="fa fa-creative-commons"></i> <a rel="license noopener" target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/" title="CC BY-NC-SA 4.0 International" target = "_blank">"署名-非商用-相同方式共享 4.0"</a> 转载请保留原文链接及作者。
+        </p>
+    </div>
+
+
+
+    <nav id="article-nav">
+        
+        
+            <div id="article-nav-older" class="article-nav-title">
+                <a href="/59382937.html">
+                    史诗级调试livy 传参导致 spark jar 提交 yarn显示 Exit code: 13
+                </a>
+            </div>
+        
+    </nav>
+
+  
+</article>
+
+
+
+    
+<div class="share">
+    
+
+    
+    
+    
+    <link rel="stylesheet" type="text/css" href="/share/iconfont.css">
+    <link rel='stylesheet' href='/share/spongebob.min.css' type='text/css' media='all' />
+    <div class="social_share">
+        <ul id="social_list" class="social_icon_list"></ul>
+    </div>
+    <script>
+        var shareConfig = {
+            title: 'RSI 时代下 Agent 架构选型与调优的思考、经验、方法论(转载)',
+            url: window.location.href,
+            author: 'leek',
+            img: 'https:https://pic.superbed.cn/item/5c9f2d213a213b04176522d4'
+        }
+    </script>
+    <script src="/share/qrcode.min.js"></script>
+    <script src="/share/spongebob.min.js"></script>
+    
+
+
+</div>
+
+
+
+
+
+
+
+    
+
+
+
+
+    <div class="scroll" id="post-nav-button">
+        
+            <a href="/" title="回到主页"><i class="fa fa-home"></i></a>
+        
+
+        <a title="文章列表"><i class="fa fa-bars"></i><i class="fa fa-times"></i></a>
+
+        
+            <a href="/59382937.html" title="下一篇: 史诗级调试livy 传参导致 spark jar 提交 yarn显示 Exit code: 13">
+                <i class="fa fa-angle-right"></i>
+            </a>
+        
+    </div>
+
+    <ul class="post-list"><li class="post-list-item"><a class="post-list-link" href="/d142ba3e.html">RSI 时代下 Agent 架构选型与调优的思考、经验、方法论(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/59382937.html">史诗级调试livy 传参导致 spark jar 提交 yarn显示 Exit code: 13</a></li><li class="post-list-item"><a class="post-list-link" href="/330c7fde.html">spark yarn 集群端口情况梳理</a></li><li class="post-list-item"><a class="post-list-link" href="/ae983347.html">CentOS 系防火墙放开端口范围限制</a></li><li class="post-list-item"><a class="post-list-link" href="/5501e4be.html">非 root用户 kerbos启动Hadoop集群</a></li><li class="post-list-item"><a class="post-list-link" href="/undefined.html">的几种授权流程()</a></li><li class="post-list-item"><a class="post-list-link" href="/1974fd9f.html">selfhost自部署指南</a></li><li class="post-list-item"><a class="post-list-link" href="/bf4abafd.html">并发队列实现</a></li><li class="post-list-item"><a class="post-list-link" href="/389ed4f9.html">权限系统通用的设计模型(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/e9de1b97.html">SSH配置访问</a></li><li class="post-list-item"><a class="post-list-link" href="/9bee7e85.html">计算机符号和原码和反码以及位运算</a></li><li class="post-list-item"><a class="post-list-link" href="/63e78f83.html">idea-mac激活</a></li><li class="post-list-item"><a class="post-list-link" href="/12713d51.html">anthropic(Claude) promote 推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/9de51b87.html">学习的步骤讨论</a></li><li class="post-list-item"><a class="post-list-link" href="/27d3a647.html">mac软件汇集(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/129d01fc.html">如何找出Java进程占用CPU高的元凶(转发)</a></li><li class="post-list-item"><a class="post-list-link" href="/22281c22.html">mysql连接问题</a></li><li class="post-list-item"><a class="post-list-link" href="/8a4449c5.html">java线程池注意事项</a></li><li class="post-list-item"><a class="post-list-link" href="/81077f05.html">quartz使用问题</a></li><li class="post-list-item"><a class="post-list-link" href="/25cadf25.html">技术债务治理(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/afee6eb0.html">从头到尾说一说Java时间日期体系的前世今生(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/858923fa.html">多线程下使用threadlocal隐藏问题</a></li><li class="post-list-item"><a class="post-list-link" href="/bd9e5f3c.html">数据结构算法学习</a></li><li class="post-list-item"><a class="post-list-link" href="/feb89734.html">docker构建镜像优化(转发)</a></li><li class="post-list-item"><a class="post-list-link" href="/4a4297b9.html">pg主从复制容器部署</a></li><li class="post-list-item"><a class="post-list-link" href="/98f8830a.html">docker_deploy_hive</a></li><li class="post-list-item"><a class="post-list-link" href="/e9b39bb2.html">缓存使用和角色定位</a></li><li class="post-list-item"><a class="post-list-link" href="/c65c8915.html">记录这段时间账号异常</a></li><li class="post-list-item"><a class="post-list-link" href="/a29432cf.html">Mybatis对应typehandler的操作</a></li><li class="post-list-item"><a class="post-list-link" href="/21ffe189.html">流式读取支持拓展</a></li><li class="post-list-item"><a class="post-list-link" href="/d3e6d00c.html">对象池及其学习common-pool2</a></li><li class="post-list-item"><a class="post-list-link" href="/aae323f9.html">google算法更新</a></li><li class="post-list-item"><a class="post-list-link" href="/c1b88394.html">MacBook电池管理建议(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/6cf43c3a.html">使用 cloudflare对于 WARP订阅</a></li><li class="post-list-item"><a class="post-list-link" href="/58edfabc.html">macbook软件配置(新手项)</a></li><li class="post-list-item"><a class="post-list-link" href="/bcb72f0.html">sublime优化和推荐插件</a></li><li class="post-list-item"><a class="post-list-link" href="/b99f57ba.html">Runnable、Future 和 RunnableFuture</a></li><li class="post-list-item"><a class="post-list-link" href="/ea10c0bb.html">有趣的web</a></li><li class="post-list-item"><a class="post-list-link" href="/2f16d0ef.html">stash配置和Quantumult X,suger的区别</a></li><li class="post-list-item"><a class="post-list-link" href="/c66fd762.html">代码复用逻辑和类命名</a></li><li class="post-list-item"><a class="post-list-link" href="/f7f2b553.html">appletv安装和相关软件推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/c243b492.html">空间大数据处理框架</a></li><li class="post-list-item"><a class="post-list-link" href="/3c685723.html">空间关系</a></li><li class="post-list-item"><a class="post-list-link" href="/d3bcc396.html">2023最新jd_cookie在青龙上操作</a></li><li class="post-list-item"><a class="post-list-link" href="/24b88766.html">图像相关的数据和介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/fee7f0df.html">程序员工具分享-转载</a></li><li class="post-list-item"><a class="post-list-link" href="/1a32b04.html">redis介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/7d305c2e.html">es查询和简要介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/fa86f8b.html">shade打包后对于META-INF/services数据丢失</a></li><li class="post-list-item"><a class="post-list-link" href="/201304a.html">thymeleaf渲染</a></li><li class="post-list-item"><a class="post-list-link" href="/8b149922.html">奥卡姆剃刀的谎言(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/5d8e928a.html">索引入门和常见索引介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/8c1763d5.html">modelmap的使用和部分配置介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/a337c28a.html">使用Lettuce客户端或者redis连接变化时的触发事件</a></li><li class="post-list-item"><a class="post-list-link" href="/282c310f.html">Windows下bat脚本文件编写</a></li><li class="post-list-item"><a class="post-list-link" href="/eadc1bcb.html">postgresql查询表结构和表字段已经合并多个空间类型geometry的表</a></li><li class="post-list-item"><a class="post-list-link" href="/881d194.html">删除自动添加的美式键盘</a></li><li class="post-list-item"><a class="post-list-link" href="/a0ce9eb1.html">Geotools中关于filter和ECQL的介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/416e1d94.html">SDK开发整理和接口设计</a></li><li class="post-list-item"><a class="post-list-link" href="/d31a1754.html">java中io的优化方向</a></li><li class="post-list-item"><a class="post-list-link" href="/9891105b.html">chatgpt介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/1a9fa948.html">springmvc配置gson的解析</a></li><li class="post-list-item"><a class="post-list-link" href="/cf22bc7c.html">mybatis回顾兼顾分析Invalid bound statement (not found)的问题</a></li><li class="post-list-item"><a class="post-list-link" href="/267b5788.html">windows使用vmvare创建mac-intel虚拟机</a></li><li class="post-list-item"><a class="post-list-link" href="/24cfb670.html">chatgpt关于学习英文</a></li><li class="post-list-item"><a class="post-list-link" href="/b2964425.html">java命名规则-转载</a></li><li class="post-list-item"><a class="post-list-link" href="/4071038d.html">ceph配置</a></li><li class="post-list-item"><a class="post-list-link" href="/c0bea6a0.html">chatGPT的介绍转载</a></li><li class="post-list-item"><a class="post-list-link" href="/cd8153f9.html">flyio部署alist在线服务</a></li><li class="post-list-item"><a class="post-list-link" href="/2438244e.html">webgis相关内容(转发)</a></li><li class="post-list-item"><a class="post-list-link" href="/3b9fc184.html">synchronizer_upgrade</a></li><li class="post-list-item"><a class="post-list-link" href="/b7c8f71.html">ConcurrentHashMap解析-转载</a></li><li class="post-list-item"><a class="post-list-link" href="/88809bac.html">kafka小结</a></li><li class="post-list-item"><a class="post-list-link" href="/45ca8a5d.html">springAOP和bean生命周期</a></li><li class="post-list-item"><a class="post-list-link" href="/b9faaa6a.html">集合相关总结</a></li><li class="post-list-item"><a class="post-list-link" href="/e430a961.html">jvm概念梳理</a></li><li class="post-list-item"><a class="post-list-link" href="/a87a9ae1.html">java内存和系统内存以及栈和堆</a></li><li class="post-list-item"><a class="post-list-link" href="/d573592c.html">认证和权限</a></li><li class="post-list-item"><a class="post-list-link" href="/ff3a358d.html">理解java的BIO/NIO/AIO</a></li><li class="post-list-item"><a class="post-list-link" href="/f1f7a0f1.html">github，gitlab相关的操作</a></li><li class="post-list-item"><a class="post-list-link" href="/3766dac5.html">ananotation_async介绍和使用</a></li><li class="post-list-item"><a class="post-list-link" href="/7c7b32f9.html">mysql_json函数使用</a></li><li class="post-list-item"><a class="post-list-link" href="/a0b38034.html">spring缓存管理Redis+本地</a></li><li class="post-list-item"><a class="post-list-link" href="/f3616705.html">transactionl介绍(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/a6af0ce2.html">一次单元测试优化的过程总结(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/ead6381e.html">自动化测试在美团外卖的实践与落地(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/75bc1ba6.html">Lombok注解@Data和@Builder冲突(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/ae50aff9.html">integrate_saml</a></li><li class="post-list-item"><a class="post-list-link" href="/df34252.html">2022个人博客网站搭建</a></li><li class="post-list-item"><a class="post-list-link" href="/ef9a1729.html">jackson-redis-集成</a></li><li class="post-list-item"><a class="post-list-link" href="/f0e475b6.html">mysql相关内容</a></li><li class="post-list-item"><a class="post-list-link" href="/2fd84806.html">mysql索引和锁相关的整理</a></li><li class="post-list-item"><a class="post-list-link" href="/db9f3902.html">spring-data-jap入门和测试用例以及介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/ea7eedfa.html">mac初始化环境配置加优化</a></li><li class="post-list-item"><a class="post-list-link" href="/88dbcb79.html">程序员梗百科</a></li><li class="post-list-item"><a class="post-list-link" href="/c3e283f6.html">lucene的demo使用ikAnalyzer</a></li><li class="post-list-item"><a class="post-list-link" href="/224b9f31.html">http-rpc的区别和介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/bce5fd0b.html">浅谈文件传输/共享协议(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/814126a1.html">计算机硬件相关知识</a></li><li class="post-list-item"><a class="post-list-link" href="/59cba8fc.html">gdal镜像集成和dockerfile使用</a></li><li class="post-list-item"><a class="post-list-link" href="/54871149.html">gdal使用和环境初始化在Windows和linux下的介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/329899c5.html">springsecurity入门介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/d8ed5f9d.html">spring知识回顾</a></li><li class="post-list-item"><a class="post-list-link" href="/a683129.html">这些科技将在2022年改变你的生活内容（华尔街日报转载）</a></li><li class="post-list-item"><a class="post-list-link" href="/3990369431.html">pgsql调优转载</a></li><li class="post-list-item"><a class="post-list-link" href="/1868978831.html">maven 从pom.xml 下载jar包</a></li><li class="post-list-item"><a class="post-list-link" href="/a4faf5d1.html">cloudflare的DNS解析和page服务以及转发到指定ip地址</a></li><li class="post-list-item"><a class="post-list-link" href="/514a98ba.html">安卓推送消息</a></li><li class="post-list-item"><a class="post-list-link" href="/2474801124.html">nginx详细的配置和用途</a></li><li class="post-list-item"><a class="post-list-link" href="/ce67ced3.html">分布式文件服务介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/68368fb0.html">minio的入门介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/7d4de1d4.html">aliyun的服务警告</a></li><li class="post-list-item"><a class="post-list-link" href="/d40194d4.html">使用curl命令来下载页面中连接</a></li><li class="post-list-item"><a class="post-list-link" href="/8d977941.html">java线程</a></li><li class="post-list-item"><a class="post-list-link" href="/f7af877b.html">spotify_windows_no_ad</a></li><li class="post-list-item"><a class="post-list-link" href="/ae4f29ca.html">Linux下使用docker搭建ue流的环境</a></li><li class="post-list-item"><a class="post-list-link" href="/b592fe66.html">kubernetes部署ceph</a></li><li class="post-list-item"><a class="post-list-link" href="/dce64a3e.html">nvidia-jetson-nano-use</a></li><li class="post-list-item"><a class="post-list-link" href="/16f52beb.html">k8s_init_and_deploy_sample_service</a></li><li class="post-list-item"><a class="post-list-link" href="/1128ed08.html">分布式文件存储</a></li><li class="post-list-item"><a class="post-list-link" href="/dda6ae1a.html">docker容器简化运行jdk镜像</a></li><li class="post-list-item"><a class="post-list-link" href="/2aff3a72.html">打包linux的bin二进制包</a></li><li class="post-list-item"><a class="post-list-link" href="/132c3fd6.html">nginx的深度调优</a></li><li class="post-list-item"><a class="post-list-link" href="/1661309199.html">树莓派使用cloudreve搭建nas和离线下载</a></li><li class="post-list-item"><a class="post-list-link" href="/284f509c.html">VMware虚拟机添加磁盘格式化ext后挂载</a></li><li class="post-list-item"><a class="post-list-link" href="/412589e1.html">docker运行hbase</a></li><li class="post-list-item"><a class="post-list-link" href="/3b2506a.html">clickhouse的简单教程</a></li><li class="post-list-item"><a class="post-list-link" href="/4d0383ea.html">hadoop-hbase的概览</a></li><li class="post-list-item"><a class="post-list-link" href="/26c9c081.html">RESTful 资源命名最佳实践</a></li><li class="post-list-item"><a class="post-list-link" href="/bf7d2fd3.html">why-mongodb-use-b-tree</a></li><li class="post-list-item"><a class="post-list-link" href="/2525ce5c.html">think-about-cluster</a></li><li class="post-list-item"><a class="post-list-link" href="/b760fb1a.html">think-about-data-structure</a></li><li class="post-list-item"><a class="post-list-link" href="/c1c66eff.html">k8s-deploy-geoserver-activemq</a></li><li class="post-list-item"><a class="post-list-link" href="/8070f974.html">geoserver-high-version-some-scale-lose-layer</a></li><li class="post-list-item"><a class="post-list-link" href="/71a7527e.html">ue4-linux-running-webrtc</a></li><li class="post-list-item"><a class="post-list-link" href="/8707cf2d.html">gis-coordinate</a></li><li class="post-list-item"><a class="post-list-link" href="/12016e7b.html">启动的时候复制jar包里面的文件出来，给jvm调用</a></li><li class="post-list-item"><a class="post-list-link" href="/8ad614a9.html">sso-auth2-jwt</a></li><li class="post-list-item"><a class="post-list-link" href="/bec1def7.html">ue4_linux_runing</a></li><li class="post-list-item"><a class="post-list-link" href="/18d2c52b.html">googlevoice保号，订阅广告短信和公共电话</a></li><li class="post-list-item"><a class="post-list-link" href="/fd4a70cc.html">常见的postgresql的函数</a></li><li class="post-list-item"><a class="post-list-link" href="/54f728db.html">ue4安卓打包</a></li><li class="post-list-item"><a class="post-list-link" href="/29702c78.html">sublime_shortcut</a></li><li class="post-list-item"><a class="post-list-link" href="/1a58ae58.html">python下载离线的网页以 gitbook上的某个页面</a></li><li class="post-list-item"><a class="post-list-link" href="/null.html">geomesa-input-error</a></li><li class="post-list-item"><a class="post-list-link" href="/6e6bd3bb.html">netty的简单上手使用</a></li><li class="post-list-item"><a class="post-list-link" href="/8cefd92d.html">使用青龙并添加jd的脚本</a></li><li class="post-list-item"><a class="post-list-link" href="/77e0f92d.html">hadoop_windows</a></li><li class="post-list-item"><a class="post-list-link" href="/47eff7d.html">idea2020.1.3</a></li><li class="post-list-item"><a class="post-list-link" href="/c66a3331.html">Linux常用命令参考手册</a></li><li class="post-list-item"><a class="post-list-link" href="/f85e694a.html">log-drive一次 java.io.IOException Connection reset by peer 故障排查</a></li><li class="post-list-item"><a class="post-list-link" href="/466081a0.html">ambari-server中postgress启动</a></li><li class="post-list-item"><a class="post-list-link" href="/4225d45e.html">docker搭建单机kafka</a></li><li class="post-list-item"><a class="post-list-link" href="/50c36cff.html">github的action上实例操作</a></li><li class="post-list-item"><a class="post-list-link" href="/cdcc4eae.html">分布式事务</a></li><li class="post-list-item"><a class="post-list-link" href="/d4fc710d.html">浏览器插件推荐(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/839087f3.html">windows 上的工具清单</a></li><li class="post-list-item"><a class="post-list-link" href="/e29592b7.html">ambari</a></li><li class="post-list-item"><a class="post-list-link" href="/cadd68a.html">书写技术文档的规范结合阮一峰的博客介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/ca3ef640.html">Linux使用fdisk挂载和初始化磁盘以华为云服务器为例</a></li><li class="post-list-item"><a class="post-list-link" href="/aba1fef8.html">docker容器导入导出和配置</a></li><li class="post-list-item"><a class="post-list-link" href="/6a9c1835.html">gis初入门</a></li><li class="post-list-item"><a class="post-list-link" href="/2ba9cf6c.html">dockerfile使用</a></li><li class="post-list-item"><a class="post-list-link" href="/3e75944c.html">编写Linux启动文件并设置为自启动使用systemctl</a></li><li class="post-list-item"><a class="post-list-link" href="/245877594.html">pgsql重要视图转载</a></li><li class="post-list-item"><a class="post-list-link" href="/3192111075.html">pgsql和mysql的对比和特性</a></li><li class="post-list-item"><a class="post-list-link" href="/3414469055.html">（转载）经验：什么影响了数据库查询速度、什么影响了MySQL性能</a></li><li class="post-list-item"><a class="post-list-link" href="/2302551430.html">es索引生命周期维护</a></li><li class="post-list-item"><a class="post-list-link" href="/2232115083.html">Ubuntu给外接设备修改分辨率</a></li><li class="post-list-item"><a class="post-list-link" href="/1581320389.html">Jenkins的遇到的坑</a></li><li class="post-list-item"><a class="post-list-link" href="/1327663525.html">树莓派下面搭建pgsql</a></li><li class="post-list-item"><a class="post-list-link" href="/803410763.html">知识管理工具</a></li><li class="post-list-item"><a class="post-list-link" href="/3468817301.html">ubuntu输出的分辨率</a></li><li class="post-list-item"><a class="post-list-link" href="/19126373.html">Git/GitHub 中文术语表</a></li><li class="post-list-item"><a class="post-list-link" href="/1341101137.html">将博客搬至CSDN</a></li><li class="post-list-item"><a class="post-list-link" href="/3807663978.html">activiti零零碎碎的记录</a></li><li class="post-list-item"><a class="post-list-link" href="/3494110652.html">ubuntu软件的配置</a></li><li class="post-list-item"><a class="post-list-link" href="/2974411664.html">网站推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/2572672426.html">acitiviti的NativeQuery</a></li><li class="post-list-item"><a class="post-list-link" href="/1501012444.html">ubuntu目前经常用到的命令</a></li><li class="post-list-item"><a class="post-list-link" href="/759123676.html">树莓派天翼云盘目录索引</a></li><li class="post-list-item"><a class="post-list-link" href="/552952049.html">vue中axios中post跨域SpringBoot获取不到RequestBody数据</a></li><li class="post-list-item"><a class="post-list-link" href="/1815339691.html">hexo的next主题换到Yelee(Yilia)</a></li><li class="post-list-item"><a class="post-list-link" href="/2045142583.html">使用yandex搭建自定义域名的邮件服务</a></li><li class="post-list-item"><a class="post-list-link" href="/1520204912.html">ubuntu进程(daemon)管理,启动和停止</a></li><li class="post-list-item"><a class="post-list-link" href="/2070834639.html">树莓派内网穿透</a></li><li class="post-list-item"><a class="post-list-link" href="/981520166.html">树莓派nginx代理转发到本机端口</a></li><li class="post-list-item"><a class="post-list-link" href="/1469044090.html">树莓派docker搭建配置</a></li><li class="post-list-item"><a class="post-list-link" href="/2385605860.html">树莓派设置用户和ssh,VN连接</a></li><li class="post-list-item"><a class="post-list-link" href="/3181160514.html">vue和element-ui初步使用</a></li><li class="post-list-item"><a class="post-list-link" href="/1664911364.html">VUE初级教程</a></li><li class="post-list-item"><a class="post-list-link" href="/2425517015.html">VScode优化和插件推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/3693735390.html">Linux下搭建vue环境以及出现No command 'vue'found</a></li><li class="post-list-item"><a class="post-list-link" href="/3269460028.html">提交文件MultipartFile后ZipEntry.size一直为-1</a></li><li class="post-list-item"><a class="post-list-link" href="/3534202997.html">ubuntu导致不能复制剪切板</a></li><li class="post-list-item"><a class="post-list-link" href="/745403789.html">activiti用法和结构</a></li><li class="post-list-item"><a class="post-list-link" href="/2197510555.html">activiti数据库的分类</a></li><li class="post-list-item"><a class="post-list-link" href="/571302738.html">虚拟机内部连vpn</a></li><li class="post-list-item"><a class="post-list-link" href="/5713027382.html">异步开发和事件总线开发的区别</a></li><li class="post-list-item"><a class="post-list-link" href="/230759535.html">ZUUL转发后导致文件乱码</a></li><li class="post-list-item"><a class="post-list-link" href="/1470057129.html">springboot 读取外部文件</a></li><li class="post-list-item"><a class="post-list-link" href="/18764620.html">申请教育邮箱和使用微软 OneDrive API 和腾讯云 SCF 免费搭建个人网盘</a></li><li class="post-list-item"><a class="post-list-link" href="/2127448358.html">Gnome插件安装和优化</a></li><li class="post-list-item"><a class="post-list-link" href="/18764621.html">Ubuntu下安装和初始化postgres</a></li><li class="post-list-item"><a class="post-list-link" href="/3861112470.html">aria2使用rpc下载百度云</a></li><li class="post-list-item"><a class="post-list-link" href="/4202359184.html">floccus利用坚果云WebDAV跨浏览器同步数据</a></li><li class="post-list-item"><a class="post-list-link" href="/4265857413.html">POST与PUT区别RESTFUL风格中</a></li><li class="post-list-item"><a class="post-list-link" href="/124395117.html">免费短信接码网站</a></li><li class="post-list-item"><a class="post-list-link" href="/1625103035.html">Ubuntu开发软件安装</a></li><li class="post-list-item"><a class="post-list-link" href="/3423376587.html">Hexo提交百度和Google收录站点</a></li><li class="post-list-item"><a class="post-list-link" href="/2125313135.html">Linux命令记录</a></li><li class="post-list-item"><a class="post-list-link" href="/1352061511.html">搭建云播基于cloud-torrent</a></li><li class="post-list-item"><a class="post-list-link" href="/2702077458.html">搭建orientDB</a></li><li class="post-list-item"><a class="post-list-link" href="/3716506550.html">折腾几个小时的Ubuntu启动出错</a></li><li class="post-list-item"><a class="post-list-link" href="/878762119.html">hexo优化</a></li><li class="post-list-item"><a class="post-list-link" href="/2802364883.html">检查Ubuntu开机的相关操作</a></li><li class="post-list-item"><a class="post-list-link" href="/7f98c9f2.html">搜狗输入法linux版  两个图标在托盘 tray</a></li><li class="post-list-item"><a class="post-list-link" href="/835633961.html">解决deepin-wine 下微信黑窗口问题</a></li><li class="post-list-item"><a class="post-list-link" href="/4262021452.html">docker 简单使用</a></li><li class="post-list-item"><a class="post-list-link" href="/1439793898.html">PHP学习笔记</a></li><li class="post-list-item"><a class="post-list-link" href="/78752914.html">我目前的Ubuntu软件</a></li><li class="post-list-item"><a class="post-list-link" href="/1097254589.html">ubuntu优化－onedrive</a></li><li class="post-list-item"><a class="post-list-link" href="/37058318.html">配置on-my-zsh</a></li><li class="post-list-item"><a class="post-list-link" href="/3350959125.html">Ubuntu下 intellj idea maven下载</a></li><li class="post-list-item"><a class="post-list-link" href="/3173742102.html">hexo常见命令</a></li><li class="post-list-item"><a class="post-list-link" href="/2693474031.html">Ubuntu优化--smb局域网分享</a></li><li class="post-list-item"><a class="post-list-link" href="/3419088444.html">Ubuntu折腾--优化wine 微信小黑框处理</a></li><li class="post-list-item"><a class="post-list-link" href="/3632233999.html">java实现图片压缩</a></li><li class="post-list-item"><a class="post-list-link" href="/6f432c85.html">Ajax运用的归纳整理</a></li><li class="post-list-item"><a class="post-list-link" href="/4288700677.html">S6新特性 和VUE的个人理解</a></li><li class="post-list-item"><a class="post-list-link" href="/2527336709.html">SpringCloud</a></li><li class="post-list-item"><a class="post-list-link" href="/2878480242.html">Ubuntu优化-输入中文和deepin-Win</a></li><li class="post-list-item"><a class="post-list-link" href="/2690029183.html">Ubuntu安装软件部分</a></li><li class="post-list-item"><a class="post-list-link" href="/4293079570.html">idea配置同步</a></li><li class="post-list-item"><a class="post-list-link" href="/9bad30c2.html">kibana完成的对Elasticsraech的处理</a></li><li class="post-list-item"><a class="post-list-link" href="/857262000000000.html">spring 整合回顾</a></li><li class="post-list-item"><a class="post-list-link" href="/2810139133.html">springAOP使用动态代理的简单实现</a></li><li class="post-list-item"><a class="post-list-link" href="/1278275595.html">springboot搭建</a></li><li class="post-list-item"><a class="post-list-link" href="/3343205230.html">spring处理响应的过程</a></li><li class="post-list-item"><a class="post-list-link" href="/1312199450.html">ubuntu优化-修改软件权限挂着磁盘</a></li><li class="post-list-item"><a class="post-list-link" href="/7e2892da.html">使用fileupload</a></li><li class="post-list-item"><a class="post-list-link" href="/1573622544.html">使用hexo搭建个人静态博客</a></li><li class="post-list-item"><a class="post-list-link" href="/46994988.html">使用vue-cli脚手架</a></li><li class="post-list-item"><a class="post-list-link" href="/fd8471fb.html">网上收集的关于spring特点的总结和spring介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/3642578636.html">最近折腾Ubuntu16的过程记录</a></li><li class="post-list-item"><a class="post-list-link" href="/3632233998.html">ES相关的知识总结一</a></li><li class="post-list-item"><a class="post-list-link" href="/3632233997.html">ES相关的知识总结二</a></li><li class="post-list-item"><a class="post-list-link" href="/1075226630.html">Spring定时任务</a></li><li class="post-list-item"><a class="post-list-link" href="/4d077bfe.html">关于泛型和Java的伪泛型</a></li></ul>
+
+
+
+
+    <script>
+        
+    </script>
+</div>
+      <footer id="footer">
+    <div class="outer">
+        <div id="footer-info">
+            <div class="footer-left">
+                <i class="fa fa-copyright"></i> 
+                2016-2026 leek
+            </div>
+            <div class="footer-right">
+                <a href="http://hexo.io/" target="_blank" title="快速、简洁且高效的博客框架">Hexo</a>  Theme <a href="https://github.com/MOxFIVE/hexo-theme-yelee" target="_blank" title="简而不减 Hexo 双栏博客主题  v3.5">Yelee</a> by leek <i class="fa fa-heart animated infinite pulse"></i>
+            </div>
+        </div>
+        
+            <div class="visit">
+                
+                    <span id="busuanzi_container_site_pv" style='display:none'>
+                        <span id="site-visit" title="本站到访数"><i class="fa fa-user" aria-hidden="true"></i><span id="busuanzi_value_site_uv"></span>
+                        </span>
+                    </span>
+                
+                
+                    <span>| </span>
+                
+                
+                    <span id="busuanzi_container_page_pv" style='display:none'>
+                        <span id="page-visit"  title="本页阅读量"><i class="fa fa-eye animated infinite pulse" aria-hidden="true"></i><span id="busuanzi_value_page_pv"></span>
+                        </span>
+                    </span>
+                
+            </div>
+        
+    </div>
+</footer>
+    </div>
+    
+<script data-main="/js/main.js" src="//s2.pstatp.com/cdn/require.js/2.2.0/require.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            var iPad = window.navigator.userAgent.indexOf('iPad');
+            if (iPad > -1 || $(".left-col").css("display") === "none") {
+                var bgColorList = ["#9db3f4", "#414141", "#e5a859", "#f5dfc6", "#c084a0", "#847e72", "#cd8390", "#996731"];
+                var bgColor = Math.ceil(Math.random() * (bgColorList.length - 1));
+                $("body").css({"background-color": bgColorList[bgColor], "background-size": "cover"});
+            }
+            else {
+                var backgroundnum = 5;
+                var backgroundimg = "url(/background/bg-x.jpg)".replace(/x/gi, Math.ceil(Math.random() * backgroundnum));
+                $("body").css({"background": backgroundimg, "background-attachment": "fixed", "background-size": "cover"});
+            }
+        })
+    </script>
+
+
+
+<!-- Google Analytics -->
+<script type="text/javascript">
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+ga('create', 'UA-144246563-1', 'auto');
+ga('send', 'pageview');
+
+</script>
+<!-- End Google Analytics -->
+
+
+
+<div class="scroll" id="scroll">
+    <a href="#" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    <a href="#comments" onclick="load$hide();" title="查看评论"><i class="fa fa-comments-o"></i></a>
+    <a href="#footer" title="转到底部"><i class="fa fa-arrow-down"></i></a>
+</div>
+<script>
+    // Open in New Window
+    
+        var oOpenInNew = {
+            
+            
+            
+             tags: ".article-tag a", 
+             categories: ".article-category a, a.tag-list-link", 
+            
+            
+            
+            
+             friends: "#js-friends a", 
+             socail: ".social a" 
+        }
+        for (var x in oOpenInNew) {
+            $(oOpenInNew[x]).attr("target", "_blank");
+        }
+    
+</script>
+
+    <script>
+        var originTitle = document.title;
+        var titleTime;
+        document.addEventListener("visibilitychange", function() {
+            if (document.hidden) {
+                document.title = "(つェ⊂) 我藏好了哦~ " + originTitle;
+                clearTimeout(titleTime);
+            }
+            else {
+                document.title = "(*´∇｀*) 被你发现啦~ " + originTitle;
+                titleTime = setTimeout(function() {
+                    document.title = originTitle;
+                }, 2000);
+            }
+        })
+    </script>
+
+<script async src="https://cdn.jsdelivr.net/gh/xaoxuu/cdn-busuanzi@2.3/js/busuanzi.pure.mini.js">
+</script>
+  </div>
+</body>
+</html>
