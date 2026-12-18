@@ -1,0 +1,4078 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="format-detection" content="telephone=no" />
+<meta name="author" content="leek" />
+
+
+
+<meta name="description" content="概要Cloudflare Radar 2026 年度回顾基于其全球网络视角，通过 DNS 解析、HTTP 流量、BGP 路由、机器人检测、AI Gateway 等多维数据，呈现了 2026 年互联网的全景变化。报告涵盖 Web 热点事件、选举与新闻流量激增、体育赛事影响、机器人与 AI 流量演变、网络基础设施更替、Starlink 全球扩张、互联网中断成因、后量子加密采用、RPKI 路由安全、CV">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cloudflare Radar 2026 年度回顾：互联网全景扫描">
+<meta property="og:url" content="https://imlike.cc/8438cd68.html">
+<meta property="og:site_name" content="leek 自留地">
+<meta property="og:description" content="概要Cloudflare Radar 2026 年度回顾基于其全球网络视角，通过 DNS 解析、HTTP 流量、BGP 路由、机器人检测、AI Gateway 等多维数据，呈现了 2026 年互联网的全景变化。报告涵盖 Web 热点事件、选举与新闻流量激增、体育赛事影响、机器人与 AI 流量演变、网络基础设施更替、Starlink 全球扩张、互联网中断成因、后量子加密采用、RPKI 路由安全、CV">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-18T09:51:14.000Z">
+<meta property="article:modified_time" content="2026-12-18T09:51:14.211Z">
+<meta property="article:author" content="leek">
+<meta property="article:tag" content="Cloudflare">
+<meta property="article:tag" content="Internet">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Security">
+<meta property="article:tag" content="Network">
+<meta property="article:tag" content="Year in Review">
+<meta name="twitter:card" content="summary">
+
+<link rel="apple-touch-icon" href= "/apple-touch-icon.png">
+
+
+    <link rel="alternate" href="/atom.xml" title="leek 自留地" type="application/atom+xml">
+
+
+
+    <link rel="shortcut icon" href="pics/g.jpg">
+
+
+
+    <link href="//s2.pstatp.com/cdn/animate.css/3.5.1/animate.min.css" rel="stylesheet">
+
+
+
+    <link href="//s2.pstatp.com/cdn/fancybox/2.1.5/jquery.fancybox.min.css" rel="stylesheet">
+
+
+
+    <script src="//s2.pstatp.com/cdn/pace/1.0.2/pace.min.js"></script>
+    <link href="//s2.pstatp.com/cdn/pace/1.0.2/themes/blue/pace-theme-minimal.css" rel="stylesheet">
+
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+
+
+<link href="//s2.pstatp.com/cdn/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+
+
+<title>Cloudflare Radar 2026 年度回顾：互联网全景扫描 | leek 自留地</title>
+
+<script src="//s2.pstatp.com/cdn/jquery/2.2.4/jquery.min.js"></script>
+<script src="//s2.pstatp.com/cdn/clipboard.js/1.5.10/clipboard.min.js"></script>
+
+<script>
+    var yiliaConfig = {
+        fancybox: true,
+        animate: true,
+        isHome: false,
+        isPost: true,
+        isArchive: false,
+        isTag: false,
+        isCategory: false,
+        fancybox_js: "//s2.pstatp.com/cdn/fancybox/2.1.5/jquery.fancybox.min.js",
+        scrollreveal: "//s2.pstatp.com/cdn/scrollReveal.js/3.1.4/scrollreveal.min.js",
+        search: true
+    }
+</script>
+
+
+    <script> yiliaConfig.jquery_ui = [false]; </script>
+
+
+
+    <script> yiliaConfig.rootUrl = "\/";</script>
+
+
+
+
+
+
+<meta name="generator" content="Hexo 5.2.0"></head>
+<body>
+  <div id="container">
+    <div class="left-col">
+    <div class="overlay"></div>
+<div class="intrude-less">
+    <header id="header" class="inner">
+        <a href="/" class="profilepic">
+            <img src="https://pic.superbed.cn/item/5c9f2d213a213b04176522d4" class="animated zoomIn">
+        </a>
+        <hgroup>
+          <h1 class="header-author"><a href="/"></a></h1>
+        </hgroup>
+
+        
+
+        
+            <form id="search-form">
+            <input type="text" id="local-search-input" name="q" placeholder="search..." class="search form-control" autocomplete="off" autocorrect="off" searchonload="true" />
+            <i class="fa fa-times" onclick="resetSearch()"></i>
+            </form>
+            <div id="local-search-result"></div>
+            <p class='no-result'>No results found <i class='fa fa-spinner fa-pulse'></i></p>
+        
+
+
+        
+            <div id="switch-btn" class="switch-btn">
+                <div class="icon">
+                    <div class="icon-ctn">
+                        <div class="icon-wrap icon-house" data-idx="0">
+                            <div class="birdhouse"></div>
+                            <div class="birdhouse_holes"></div>
+                        </div>
+                        <div class="icon-wrap icon-ribbon hide" data-idx="1">
+                            <div class="ribbon"></div>
+                        </div>
+                        
+                        <div class="icon-wrap icon-link hide" data-idx="2">
+                            <div class="loopback_l"></div>
+                            <div class="loopback_r"></div>
+                        </div>
+                        
+                        
+                        <div class="icon-wrap icon-me hide" data-idx="3">
+                            <div class="user"></div>
+                            <div class="shoulder"></div>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+                <div class="tips-box hide">
+                    <div class="tips-arrow"></div>
+                    <ul class="tips-inner">
+                        <li>菜单</li>
+                        <li>标签</li>
+                        
+                        <li>友情链接</li>
+                        
+                        
+                        <li>关于我</li>
+                        
+                    </ul>
+                </div>
+            </div>
+        
+
+        <div id="switch-area" class="switch-area">
+            <div class="switch-wrap">
+                <section class="switch-part switch-part1">
+                    <nav class="header-menu">
+                        <ul>
+                        
+                            <li><a href="/">主页</a></li>
+                        
+                            <li><a href="/archives/">所有文章</a></li>
+                        
+                            <li><a href="/tags/">标签云</a></li>
+                        
+                            <li><a href="/about/">关于我</a></li>
+                        
+                        </ul>
+                    </nav>
+                    <nav class="header-nav">
+                        <ul class="social">
+                            
+                                <a class="fa Email" href="mailto:s@yandex.com" title="Email"></a>
+                            
+                                <a class="fa GitHub" target="_blank" rel="noopener" href="https://github.com/bigleek" title="GitHub"></a>
+                            
+                                <a class="fa RSS" href="/atom.xml" title="RSS"></a>
+                            
+                                <a class="fa Google" target="_blank" rel="noopener" href="https://plus.google.com/bigleekcode" title="Google"></a>
+                            
+                        </ul>
+                    </nav>
+                </section>
+                
+                
+                <section class="switch-part switch-part2">
+                    <div class="widget tagcloud" id="js-tagcloud">
+                        <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/AI/" rel="tag">AI</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/AI-Agent/" rel="tag">AI Agent</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/AI-Infrastructure/" rel="tag">AI Infrastructure</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Architecture/" rel="tag">Architecture</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Azure/" rel="tag">Azure</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Cloudflare/" rel="tag">Cloudflare</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Database/" rel="tag">Database</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Internet/" rel="tag">Internet</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Java/" rel="tag">Java</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Microsoft/" rel="tag">Microsoft</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Network/" rel="tag">Network</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Sandbox/" rel="tag">Sandbox</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Security/" rel="tag">Security</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Year-in-Review/" rel="tag">Year in Review</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Yelee/" rel="tag">Yelee</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Yilia/" rel="tag">Yilia</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/activiti/" rel="tag">activiti</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/alist/" rel="tag">alist</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/axios/" rel="tag">axios</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/binary/" rel="tag">binary</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ceph/" rel="tag">ceph</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/clickhouse/" rel="tag">clickhouse</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/cloud/" rel="tag">cloud</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/container/" rel="tag">container</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/deepin/" rel="tag">deepin</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/docker/" rel="tag">docker</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/elasticsearch/" rel="tag">elasticsearch</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/elasticsraech/" rel="tag">elasticsraech</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/es6/" rel="tag">es6</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/flyio/" rel="tag">flyio</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/gdal/" rel="tag">gdal</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/git/" rel="tag">git</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/github/" rel="tag">github</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/gitlab/" rel="tag">gitlab</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/gnome/" rel="tag">gnome</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/hexo/" rel="tag">hexo</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/hexo%E4%B8%BB%E9%A2%98/" rel="tag">hexo主题</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/intellj/" rel="tag">intellj</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/java/" rel="tag">java</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/jdk/" rel="tag">jdk</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/jenkins/" rel="tag">jenkins</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/k8s/" rel="tag">k8s</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/kibana/" rel="tag">kibana</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/kubernetes/" rel="tag">kubernetes</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/kuboard/" rel="tag">kuboard</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/linux/" rel="tag">linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/mail/" rel="tag">mail</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/maven/" rel="tag">maven</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/nas/" rel="tag">nas</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/nginx/" rel="tag">nginx</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/no-ad/" rel="tag">no_ad</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/npm/" rel="tag">npm</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/onedrive/" rel="tag">onedrive</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/orientDb/" rel="tag">orientDb</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/php/" rel="tag">php</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/post/" rel="tag">post</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/postgres/" rel="tag">postgres</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/put/" rel="tag">put</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/repost/" rel="tag">repost</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/spotify/" rel="tag">spotify</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/spring/" rel="tag">spring</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/springboot/" rel="tag">springboot</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/springcloud/" rel="tag">springcloud</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/sublime/" rel="tag">sublime</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/thunderbolt/" rel="tag">thunderbolt</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ubuntu/" rel="tag">ubuntu</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vmware/" rel="tag">vmware</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vpn/" rel="tag">vpn</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vscode/" rel="tag">vscode</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vue/" rel="tag">vue</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/vue-cli/" rel="tag">vue-cli</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/webdav/" rel="tag">webdav</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/windows/" rel="tag">windows</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/wine/" rel="tag">wine</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/yandex/" rel="tag">yandex</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/zsh/" rel="tag">zsh</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%BA%91%E6%92%AD/" rel="tag">云播</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F/" rel="tag">内网穿透</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%8A%A0%E9%80%9F/" rel="tag">加速</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%9D%9A%E6%9E%9C%E4%BA%91/" rel="tag">坚果云</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%9F%9F%E5%90%8D/" rel="tag">域名</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%A4%A9%E7%BF%BC%E4%BA%91/" rel="tag">天翼云</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BC%80%E5%8F%91/" rel="tag">开发</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%8E%A8%E8%8D%90/" rel="tag">推荐</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%90%9C%E7%8B%97%E8%BE%93%E5%85%A5%E6%B3%95/" rel="tag">搜狗输入法</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%90%AC%E5%AE%B6/" rel="tag">搬家</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%A0%91%E8%8E%93%E6%B4%BE/" rel="tag">树莓派</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86/" rel="tag">知识管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%BD%91%E7%AB%99/" rel="tag">网站</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%85%BE%E8%AE%AF%E4%BA%91/" rel="tag">腾讯云</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%A7%86%E9%A2%91%E6%B5%81/" rel="tag">视频流</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%B5%84%E6%BA%90/" rel="tag">资源</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%BD%AC%E8%BD%BD/" rel="tag">转载</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%BD%AF%E4%BB%B6/" rel="tag">软件</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%BD%AF%E4%BB%B6%E9%85%8D%E7%BD%AE/" rel="tag">软件配置</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E9%82%AE%E4%BB%B6%E6%9C%8D%E5%8A%A1/" rel="tag">邮件服务</a></li></ul>
+                    </div>
+                </section>
+                
+                
+                
+                <section class="switch-part switch-part3">
+                    <div id="js-friends">
+                    
+                      <a class="main-nav-link switch-friends-link" href="https://imlike.cc/page.html">镜像网站导航</a>
+                    
+                      <a class="main-nav-link switch-friends-link" target="_blank" rel="noopener" href="https://imcyc.cn/">Morty</a>
+                    
+                    </div>
+                </section>
+                
+
+                
+                
+                <section class="switch-part switch-part4">
+                
+                    <div id="js-aboutme">平时零散的知识</div>
+                </section>
+                
+            </div>
+        </div>
+    </header>                
+</div>
+    </div>
+    <div class="mid-col">
+      <nav id="mobile-nav">
+      <div class="overlay">
+          <div class="slider-trigger"></div>
+          <h1 class="header-author js-mobile-header hide"><a href="/" title="回到主页"></a></h1>
+      </div>
+    <div class="intrude-less">
+        <header id="header" class="inner">
+            <a href="/" class="profilepic">
+                <img src="https://pic.superbed.cn/item/5c9f2d213a213b04176522d4" class="animated zoomIn">
+            </a>
+            <hgroup>
+              <h1 class="header-author"><a href="/" title="回到主页"></a></h1>
+            </hgroup>
+            
+            <nav class="header-menu">
+                <ul>
+                
+                    <li><a href="/">主页</a></li>
+                
+                    <li><a href="/archives/">所有文章</a></li>
+                
+                    <li><a href="/tags/">标签云</a></li>
+                
+                    <li><a href="/about/">关于我</a></li>
+                
+                <div class="clearfix"></div>
+                </ul>
+            </nav>
+            <nav class="header-nav">
+                        <ul class="social">
+                            
+                                <a class="fa Email" target="_blank" href="mailto:s@yandex.com" title="Email"></a>
+                            
+                                <a class="fa GitHub" target="_blank" href="https://github.com/bigleek" title="GitHub"></a>
+                            
+                                <a class="fa RSS" target="_blank" href="/atom.xml" title="RSS"></a>
+                            
+                                <a class="fa Google" target="_blank" href="https://plus.google.com/bigleekcode" title="Google"></a>
+                            
+                        </ul>
+            </nav>
+        </header>                
+    </div>
+    <link class="menu-list" tags="标签" friends="友情链接" about="关于我"/>
+</nav>
+      <div class="body-wrap"><article id="post-2026-12-18-Cloudflare-Radar-2026-年度回顾互联网全景扫描" class="article article-type-post" itemscope itemprop="blogPost">
+  
+    <div class="article-meta">
+      <a href="/8438cd68.html" class="article-date">
+      <time datetime="2026-12-18T09:51:14.000Z" itemprop="datePublished">2026-12-18</time>
+</a>
+
+
+    </div>
+  
+  <div class="article-inner">
+    
+      <input type="hidden" class="isFancy" />
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="article-title" itemprop="name">
+      Cloudflare Radar 2026 年度回顾：互联网全景扫描
+    </h1>
+  
+
+      </header>
+      
+      <div class="article-info article-info-post">
+        
+    <div class="article-category tagcloud">
+    <a class="article-category-link" href="/categories/Technology/">Technology</a><a class="article-category-link" href="/categories/Technology/Internet-Analysis/">Internet Analysis</a>
+    </div>
+
+
+        <!-- 
+    <div class="article-tag tagcloud">
+        <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/" rel="tag">AI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Cloudflare/" rel="tag">Cloudflare</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Internet/" rel="tag">Internet</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Network/" rel="tag">Network</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Security/" rel="tag">Security</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Year-in-Review/" rel="tag">Year in Review</a></li></ul>
+    </div>
+ -->
+
+
+        <div class="clearfix"></div>
+      </div>
+      
+    
+        <div class="article-entry" itemprop="articleBody">
+          
+                  
+    <div id="toc" class="toc-article">
+        <strong class="toc-title">文章目录</strong>
+        
+            <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A6%82%E8%A6%81"><span class="toc-number">1.</span> <span class="toc-text">概要</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B3%E9%94%AE%E7%82%B9"><span class="toc-number">1.1.</span> <span class="toc-text">关键点</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Cloudflare-Radar-2026-%E5%B9%B4%E5%BA%A6%E5%9B%9E%E9%A1%BE%EF%BC%9A%E4%BA%92%E8%81%94%E7%BD%91%E5%85%A8%E6%99%AF%E6%89%AB%E6%8F%8F"><span class="toc-number"></span> <span class="toc-text">Cloudflare Radar 2026 年度回顾：互联网全景扫描</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-Web-%E7%83%AD%E7%82%B9%E4%BA%8B%E4%BB%B6"><span class="toc-number">1.</span> <span class="toc-text">1. Web 热点事件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E7%83%AD%E9%97%A8%E5%9F%9F%E4%B8%8E%E4%BA%8B%E4%BB%B6%E5%88%86%E7%B1%BB"><span class="toc-number">1.1.</span> <span class="toc-text">1.1 热门域与事件分类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E5%85%A8%E7%90%83%E5%BD%B1%E5%93%8D%E5%8A%9B%E6%9C%80%E5%A4%A7%E7%9A%84-10-%E4%B8%AA%E4%BA%8B%E4%BB%B6"><span class="toc-number">1.2.</span> <span class="toc-text">1.2 全球影响力最大的 10 个事件</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E6%9C%80%E8%83%BD%E6%92%BC%E5%8A%A8%E4%BA%92%E8%81%94%E7%BD%91%E7%9A%84%E4%BA%8B%E4%BB%B6"><span class="toc-number">2.</span> <span class="toc-text">2. 最能撼动互联网的事件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E9%80%89%E4%B8%BE%EF%BC%9A%E7%9B%B8%E5%AF%B9%E5%8F%98%E5%8C%96-vs-%E7%BB%9D%E5%AF%B9%E6%B5%81%E9%87%8F"><span class="toc-number">2.1.</span> <span class="toc-text">2.1 选举：相对变化 vs 绝对流量</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%96%B0%E9%97%BB%E7%BD%91%E7%AB%99-DNS-%E6%9F%A5%E8%AF%A2%E5%A2%9E%E5%B9%85-TOP-10%EF%BC%88%E7%9B%B8%E5%AF%B9%E5%8F%98%E5%8C%96%EF%BC%89"><span class="toc-number">2.1.1.</span> <span class="toc-text">新闻网站 DNS 查询增幅 TOP 10（相对变化）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Web-%E6%B5%81%E9%87%8F%E5%8F%98%E5%8A%A8-TOP-10%EF%BC%88%E7%9B%B8%E5%AF%B9%E5%8F%98%E5%8C%96%EF%BC%89"><span class="toc-number">2.1.2.</span> <span class="toc-text">Web 流量变动 TOP 10（相对变化）</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E9%87%8D%E5%A4%A7%E6%96%B0%E9%97%BB%E6%B5%81%E9%87%8F%E5%B3%B0%E5%80%BC-TOP-10"><span class="toc-number">2.2.</span> <span class="toc-text">2.2 重大新闻流量峰值 TOP 10</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E4%BD%93%E8%82%B2%E5%86%B3%E8%B5%9B%E6%B5%81%E9%87%8F%E5%BD%B1%E5%93%8D-TOP-10"><span class="toc-number">2.3.</span> <span class="toc-text">2.3 体育决赛流量影响 TOP 10</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Web-%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90%EF%BC%9A%E4%B8%89%E5%A4%A7%E6%A0%87%E5%BF%97%E6%80%A7%E4%BA%8B%E4%BB%B6"><span class="toc-number">3.</span> <span class="toc-text">3. Web 深度解析：三大标志性事件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-2026-%E4%B8%96%E7%95%8C%E6%9D%AF%EF%BC%9A%E7%94%B5%E8%A7%86-vs-%E6%B5%81%E5%AA%92%E4%BD%93%E7%9A%84%E6%B5%81%E9%87%8F%E5%88%86%E9%87%8E"><span class="toc-number">3.1.</span> <span class="toc-text">3.1 2026 世界杯：电视 vs 流媒体的流量分野</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-8%E6%9C%8812%E6%97%A5-%E6%97%A5%E5%85%A8%E9%A3%9F%EF%BC%9A%E6%9C%88%E5%BD%B1%E4%B8%8B%E7%9A%84%E4%BA%92%E8%81%94%E7%BD%91%E9%9D%99%E9%BB%98"><span class="toc-number">3.2.</span> <span class="toc-text">3.2 8月12日 日全食：月影下的互联网静默</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-GTA-VI-%E5%8F%91%E5%B8%83%EF%BC%9A%E6%97%B6%E5%8C%BA%E6%8E%A5%E5%8A%9B%E7%9A%84-DNS-%E9%A3%8E%E6%9A%B4"><span class="toc-number">3.3.</span> <span class="toc-text">3.3 GTA VI 发布：时区接力的 DNS 风暴</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E-AI%EF%BC%9A%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%81%E9%87%8F%E7%9A%84%E5%B4%9B%E8%B5%B7"><span class="toc-number">4.</span> <span class="toc-text">4. 机器人与 AI：自动化流量的崛起</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%B7%B2%E6%88%90%E5%A4%9A%E6%95%B0"><span class="toc-number">4.1.</span> <span class="toc-text">4.1 机器人已成多数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E7%BB%8F%E9%AA%8C%E8%AF%81%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BF%90%E8%90%A5%E5%95%86%E4%BB%BD%E9%A2%9D%E5%8F%98%E5%8C%96%EF%BC%88Q4-vs-Q1%EF%BC%89"><span class="toc-number">4.2.</span> <span class="toc-text">4.2 经验证机器人运营商份额变化（Q4 vs Q1）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%94%A8%E9%80%94%E7%BB%93%E6%9E%84%E5%8F%98%E5%8C%96%EF%BC%8811%E6%9C%88%EF%BC%89"><span class="toc-number">4.3.</span> <span class="toc-text">4.3 机器人用途结构变化（11月）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-AI-%E6%99%BA%E8%83%BD%E4%BD%93%EF%BC%9AClaude-%E9%80%86%E8%A2%AD%E7%99%BB%E9%A1%B6"><span class="toc-number">4.4.</span> <span class="toc-text">4.4 AI 智能体：Claude 逆袭登顶</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-%E6%99%BA%E8%83%BD%E4%BD%93%E5%B0%B1%E7%BB%AA%E5%BA%A6%EF%BC%9A%E7%BD%91%E7%AB%99%E4%B8%BB%E5%8A%A8%E9%80%82%E9%85%8D-AI"><span class="toc-number">4.5.</span> <span class="toc-text">4.5 智能体就绪度：网站主动适配 AI</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-AI-%E6%A8%A1%E5%9E%8B%E9%87%87%E7%94%A8%EF%BC%9ACloudflare-AI-Gateway-%E8%A7%86%E8%A7%92"><span class="toc-number">5.</span> <span class="toc-text">5. AI 模型采用：Cloudflare AI Gateway 视角</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E6%A8%A1%E5%9E%8B%E4%BD%9C%E8%80%85%E8%AF%B7%E6%B1%82%E5%8D%A0%E6%AF%94%EF%BC%88%E5%85%A8%E5%B9%B4%EF%BC%89"><span class="toc-number">5.1.</span> <span class="toc-text">5.1 模型作者请求占比（全年）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E5%8D%95%E6%A8%A1%E5%9E%8B-TOP-10%EF%BC%88%E5%85%A8%E5%B9%B4%E8%AF%B7%E6%B1%82%E5%8D%A0%E6%AF%94%EF%BC%89"><span class="toc-number">5.2.</span> <span class="toc-text">5.2 单模型 TOP 10（全年请求占比）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E6%9C%88%E5%BA%A6%E5%86%A0%E5%86%9B%E6%9B%B4%E8%BF%AD"><span class="toc-number">5.3.</span> <span class="toc-text">5.3 月度冠军更迭</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-%E6%9C%80%E5%BF%AB%E9%87%87%E7%94%A8%E6%A8%A1%E5%9E%8B%EF%BC%88%E5%8F%91%E5%B8%83%E8%87%B3%E8%BE%BE%E9%98%88%E5%80%BC%E5%A4%A9%E6%95%B0%EF%BC%89"><span class="toc-number">5.4.</span> <span class="toc-text">5.4 最快采用模型（发布至达阈值天数）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-%E9%87%87%E7%94%A8%E7%9F%A9%E9%98%B5%EF%BC%9A%E8%B4%A6%E6%88%B7%E8%A6%86%E7%9B%96-vs-%E5%8D%95%E8%B4%A6%E6%88%B7%E7%94%A8%E9%87%8F%EF%BC%8811%E6%9C%88-TOP-10%EF%BC%89"><span class="toc-number">5.5.</span> <span class="toc-text">5.5 采用矩阵：账户覆盖 vs 单账户用量（11月 TOP 10）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%EF%BC%9A%E6%A0%BC%E5%B1%80%E9%87%8D%E5%A1%91"><span class="toc-number">6.</span> <span class="toc-text">6. 网络基础设施：格局重塑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-%E9%A1%B6%E7%BA%A7%E7%BD%91%E7%BB%9C%E6%9B%B4%E6%9B%BF"><span class="toc-number">6.1.</span> <span class="toc-text">6.1 顶级网络更替</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E5%85%B8%E5%9E%8B%E5%9B%BD%E5%AE%B6-%E5%9C%B0%E5%8C%BA%E7%AB%9E%E4%BA%89%E5%9B%BE%E6%99%AF"><span class="toc-number">6.2.</span> <span class="toc-text">6.2 典型国家&#x2F;地区竞争图景</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-Starlink-%E5%85%A8%E5%B9%B4%E6%89%A9%E5%BC%A0%E5%85%A8%E6%99%AF"><span class="toc-number">6.3.</span> <span class="toc-text">6.3 Starlink 全年扩张全景</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-IPv4-%E6%B5%81%E9%87%8F%E9%9B%86%E4%B8%AD%E5%BA%A6%E4%B8%8E%E6%96%B0%E5%A2%9E%E5%9C%B0%E5%9D%80%E7%A9%BA%E9%97%B4"><span class="toc-number">6.4.</span> <span class="toc-text">6.4 IPv4 流量集中度与新增地址空间</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E4%BA%92%E8%81%94%E7%BD%91%E4%B8%AD%E6%96%AD%EF%BC%9A137-%E6%AC%A1%E7%A6%BB%E7%BA%BF%E4%BA%8B%E4%BB%B6"><span class="toc-number">7.</span> <span class="toc-text">7. 互联网中断：137 次离线事件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-%E6%88%90%E5%9B%A0%E5%88%86%E5%B8%83"><span class="toc-number">7.1.</span> <span class="toc-text">7.1 成因分布</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-%E5%B7%B2%E7%BB%93%E6%9D%9F%E6%9C%80%E9%95%BF%E4%B8%AD%E6%96%AD-TOP-10"><span class="toc-number">7.2.</span> <span class="toc-text">7.2 已结束最长中断 TOP 10</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-%E4%B8%89%E5%A4%A7%E8%B6%8B%E5%8A%BF%E5%90%88%E8%AE%A1-102-137-%E6%AC%A1"><span class="toc-number">7.3.</span> <span class="toc-text">7.3 三大趋势合计 102&#x2F;137 次</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-%E5%AE%89%E5%85%A8%E6%80%A7%EF%BC%9A%E5%90%8E%E9%87%8F%E5%AD%90%E3%80%81%E8%B7%AF%E7%94%B1%E5%AE%89%E5%85%A8%E3%80%81CVE-%E7%88%86%E5%8F%91"><span class="toc-number">8.</span> <span class="toc-text">8. 安全性：后量子、路由安全、CVE 爆发</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-%E5%90%8E%E9%87%8F%E5%AD%90%E5%8A%A0%E5%AF%86%E9%87%87%E7%94%A8"><span class="toc-number">8.1.</span> <span class="toc-text">8.1 后量子加密采用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-RPKI-%E8%B7%AF%E7%94%B1%E5%AE%89%E5%85%A8"><span class="toc-number">8.2.</span> <span class="toc-text">8.2 RPKI 路由安全</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-CVE-%E5%8F%91%E5%B8%83%E9%87%8F%E5%8E%86%E5%8F%B2%E6%96%B0%E9%AB%98"><span class="toc-number">8.3.</span> <span class="toc-text">8.3 CVE 发布量历史新高</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-%E6%A0%B8%E5%BF%83%E6%95%B0%E6%8D%AE%E6%BA%90%E9%93%BE%E6%8E%A5"><span class="toc-number">9.</span> <span class="toc-text">9. 核心数据源链接</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-%E7%BB%93%E8%AF%AD"><span class="toc-number">10.</span> <span class="toc-text">10. 结语</span></a></li></ol>
+        
+    </div>
+    <style>
+        .left-col .switch-btn,
+        .left-col .switch-area {
+            display: none;
+        }
+        .toc-level-3 i,
+        .toc-level-3 ol {
+            display: none !important;
+        }
+    </style>
+
+    <input type="button" id="tocButton" value="隐藏目录"  title="点击按钮隐藏或者显示文章目录">
+
+    <script>
+        yiliaConfig.toc = ["隐藏目录", "显示目录", !!"false"];
+    </script>
+
+                  <h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>Cloudflare Radar 2026 年度回顾基于其全球网络视角，通过 DNS 解析、HTTP 流量、BGP 路由、机器人检测、AI Gateway 等多维数据，呈现了 2026 年互联网的全景变化。报告涵盖 Web 热点事件、选举与新闻流量激增、体育赛事影响、机器人与 AI 流量演变、网络基础设施更替、Starlink 全球扩张、互联网中断成因、后量子加密采用、RPKI 路由安全、CVE 漏洞爆发等核心维度。</p>
+<h3 id="关键点"><a href="#关键点" class="headerlink" title="关键点"></a>关键点</h3><ol>
+<li><strong>Web 热点</strong>：194 个热门事件，ChatGPT 漫画头像潮（210 位置）、OpenAI 全球中断（192 位置）位居前二；德国、奥地利、荷兰为热门事件最密集地区</li>
+<li><strong>选举与新闻</strong>：泰国议会选举新闻查询激增 1652.7%，美国中期选举全球新闻流量峰值 +94.7%；中东冲突（美以袭伊朗、哈梅内伊之死）引发多次流量激增</li>
+<li><strong>体育赛事</strong>：世界杯决赛（阿根廷 vs 西班牙）导致全球人类流量变动 3.99%，远超其他赛事；流媒体观看流量峰值达常态 3.87×</li>
+<li><strong>机器人与 AI</strong>：HTML 请求中 59.8% 来自机器人；人类流量 +27%，机器人流量 +94%；Claude 智能体占比升至 50.2% 超越 ChatGPT；AI 模型采用加速，DeepSeek Flash 仅 1 天即达采用阈值</li>
+<li><strong>网络基建</strong>：约 12% 国家/地区顶级网络更替，Starlink 在福克兰群岛、圣赫勒拿等地成为第一大网络；中国大陆 IPv4 ROA 覆盖率从 5.9% 跃升至 88.9%</li>
+<li><strong>中断事件</strong>：全年 137 次中断，政府指令（40 次）与停电（37 次）为主因；伊朗军事行动期间断网 87 天最长</li>
+<li><strong>安全趋势</strong>：后量子加密覆盖从 59% 升至 73%，源服务器就绪度从 9% 升至 30%；CVE 发布量翻倍至 107,058 个，AI 工具被指为主因</li>
+<li><strong>特色深度解析</strong>：日全食导致冰岛流量骤降 46.7%，GTA VI 发布当晚澳大利亚 Rockstar 服务 DNS 峰值 11.2×</li>
+</ol>
+<p><strong>原文链接</strong>: <a target="_blank" rel="noopener" href="https://radar.cloudflare.com/zh-cn/year-in-review/2026">https://radar.cloudflare.com/zh-cn/year-in-review/2026</a></p>
+<h1 id="Cloudflare-Radar-2026-年度回顾：互联网全景扫描"><a href="#Cloudflare-Radar-2026-年度回顾：互联网全景扫描" class="headerlink" title="Cloudflare Radar 2026 年度回顾：互联网全景扫描"></a>Cloudflare Radar 2026 年度回顾：互联网全景扫描</h1><blockquote>
+<p>基于 Cloudflare 全球网络视角，通过 1.1.1.1 DNS 解析器、HTTP 流量、BGP 路由、Bot Management、AI Gateway 等多维数据，呈现 2026 年互联网的全景变化。</p>
+</blockquote>
+<hr>
+<h2 id="1-Web-热点事件"><a href="#1-Web-热点事件" class="headerlink" title="1. Web 热点事件"></a>1. Web 热点事件</h2><h3 id="1-1-热门域与事件分类"><a href="#1-1-热门域与事件分类" class="headerlink" title="1.1 热门域与事件分类"></a>1.1 热门域与事件分类</h3><p>2026 年共记录 <strong>194 个热门事件</strong>，按类别分布：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>事件数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>娱乐</td>
+<td>47</td>
+</tr>
+<tr>
+<td>天气</td>
+<td>39</td>
+</tr>
+<tr>
+<td>游戏</td>
+<td>35</td>
+</tr>
+<tr>
+<td>运动</td>
+<td>26</td>
+</tr>
+<tr>
+<td>政治</td>
+<td>18</td>
+</tr>
+<tr>
+<td>其他</td>
+<td>12</td>
+</tr>
+<tr>
+<td>天文</td>
+<td>10</td>
+</tr>
+<tr>
+<td>金融</td>
+<td>7</td>
+</tr>
+</tbody></table>
+<p><strong>覆盖 225 个位置</strong>，热门事件最密集的前 5 位置：德国 (71)、奥地利 (68)、荷兰 (68)、英国 (67)、瑞典 (63)。</p>
+<h3 id="1-2-全球影响力最大的-10-个事件"><a href="#1-2-全球影响力最大的-10-个事件" class="headerlink" title="1.2 全球影响力最大的 10 个事件"></a>1.2 全球影响力最大的 10 个事件</h3><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>事件</th>
+<th>类别</th>
+<th>核心域</th>
+<th>覆盖位置数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-02-07</td>
+<td>ChatGPT 漫画头像潮在全球走红</td>
+<td>其他</td>
+<td>chatgpt.com</td>
+<td>210</td>
+</tr>
+<tr>
+<td>2026-07-25</td>
+<td>ChatGPT、Codex 和 API 全球范围中断</td>
+<td>其他</td>
+<td>openai.com</td>
+<td>192</td>
+</tr>
+<tr>
+<td>2026-05-30</td>
+<td>欧冠决赛：巴黎圣日耳曼点球战胜阿森纳</td>
+<td>运动</td>
+<td>uefa.com 等</td>
+<td>104</td>
+</tr>
+<tr>
+<td>2026-02-28</td>
+<td>美以袭击伊朗，哈梅内伊遇难</td>
+<td>政治</td>
+<td>aljazeera.com, cnn.com 等</td>
+<td>90</td>
+</tr>
+<tr>
+<td>2026-08-21</td>
+<td>2026-27 赛季英超开幕周末</td>
+<td>运动</td>
+<td>premierleague.com 等</td>
+<td>90</td>
+</tr>
+<tr>
+<td>2026-11-04</td>
+<td>美国中期选举：民主党赢得两院</td>
+<td>政治</td>
+<td>cnn.com, foxnews.com 等</td>
+<td>86</td>
+</tr>
+<tr>
+<td>2026-11-21</td>
+<td>国际比赛日后英超回归</td>
+<td>运动</td>
+<td>premierleague.com 等</td>
+<td>80</td>
+</tr>
+<tr>
+<td>2026-01-03</td>
+<td>美国袭击加拉加斯抓获马杜罗</td>
+<td>政治</td>
+<td>cnn.com, bbc.com 等</td>
+<td>75</td>
+</tr>
+<tr>
+<td>2026-05-28</td>
+<td>GitLens 18.0 for VS Code 发布</td>
+<td>其他</td>
+<td>gitkraken.com</td>
+<td>72</td>
+</tr>
+<tr>
+<td>2026-01-28</td>
+<td>欧冠联赛阶段最后一夜 18 场同开</td>
+<td>运动</td>
+<td>uefa.com</td>
+<td>69</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>方法</strong>：基于 1.1.1.1 解析器匿名 DNS 查询，统计各域在多少位置成为热门，按类别设定最低位置数阈值，合并同一事件相关域，人工标注事件归因。</p>
+</blockquote>
+<hr>
+<h2 id="2-最能撼动互联网的事件"><a href="#2-最能撼动互联网的事件" class="headerlink" title="2. 最能撼动互联网的事件"></a>2. 最能撼动互联网的事件</h2><h3 id="2-1-选举：相对变化-vs-绝对流量"><a href="#2-1-选举：相对变化-vs-绝对流量" class="headerlink" title="2.1 选举：相对变化 vs 绝对流量"></a>2.1 选举：相对变化 vs 绝对流量</h3><h4 id="新闻网站-DNS-查询增幅-TOP-10（相对变化）"><a href="#新闻网站-DNS-查询增幅-TOP-10（相对变化）" class="headerlink" title="新闻网站 DNS 查询增幅 TOP 10（相对变化）"></a>新闻网站 DNS 查询增幅 TOP 10（相对变化）</h4><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>位置</th>
+<th>选举</th>
+<th>日期</th>
+<th>增幅</th>
+<th>峰值时刻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>泰国</td>
+<td>议会选举</td>
+<td>2月8日</td>
+<td><strong>+1652.7%</strong></td>
+<td>投票后 3 小时</td>
+</tr>
+<tr>
+<td>2</td>
+<td>新西兰</td>
+<td>议会选举</td>
+<td>11月7日</td>
+<td>+354.7%</td>
+<td>投票后 4 小时</td>
+</tr>
+<tr>
+<td>3</td>
+<td>哥伦比亚</td>
+<td>总统选举首轮</td>
+<td>5月31日</td>
+<td>+342.5%</td>
+<td>投票后 1 小时</td>
+</tr>
+<tr>
+<td>4</td>
+<td>哥斯达黎加</td>
+<td>总统选举</td>
+<td>2月1日</td>
+<td>+340%</td>
+<td>投票后 3 小时</td>
+</tr>
+<tr>
+<td>5</td>
+<td>冰岛</td>
+<td>公投</td>
+<td>8月29日</td>
+<td>+309.9%</td>
+<td>投票后 2 小时</td>
+</tr>
+</tbody></table>
+<h4 id="Web-流量变动-TOP-10（相对变化）"><a href="#Web-流量变动-TOP-10（相对变化）" class="headerlink" title="Web 流量变动 TOP 10（相对变化）"></a>Web 流量变动 TOP 10（相对变化）</h4><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>位置</th>
+<th>选举</th>
+<th>日期</th>
+<th>增幅</th>
+<th>峰值时刻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>匈牙利</td>
+<td>议会选举</td>
+<td>4月12日</td>
+<td>+68.2%</td>
+<td>投票后 5 小时</td>
+</tr>
+<tr>
+<td>2</td>
+<td>以色列</td>
+<td>议会选举</td>
+<td>10月27日</td>
+<td>+54.3%</td>
+<td>投票后 5 小时</td>
+</tr>
+<tr>
+<td>3</td>
+<td>尼泊尔</td>
+<td>议会选举</td>
+<td>3月5日</td>
+<td>+46.1%</td>
+<td>投票后 11h45m</td>
+</tr>
+<tr>
+<td>4</td>
+<td>泰国</td>
+<td>议会选举</td>
+<td>2月8日</td>
+<td>+31.6%</td>
+<td>投票后 1 小时</td>
+</tr>
+<tr>
+<td>5</td>
+<td>孟加拉国</td>
+<td>议会选举</td>
+<td>2月12日</td>
+<td><strong>−30%</strong></td>
+<td>投票后 1h30m</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>洞察</strong>：美国中期选举绝对流量最大，但相对增幅不入前 10——因美国新闻站日常基数极大。单时区小国选举夜全国同步关注，相对增幅更夸张。</p>
+</blockquote>
+<h3 id="2-2-重大新闻流量峰值-TOP-10"><a href="#2-2-重大新闻流量峰值-TOP-10" class="headerlink" title="2.2 重大新闻流量峰值 TOP 10"></a>2.2 重大新闻流量峰值 TOP 10</h3><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>日期</th>
+<th>事件</th>
+<th>流量增幅</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>11月3日</td>
+<td>美国中期选举：民主党赢得两院</td>
+<td><strong>+94.7%</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2月28日</td>
+<td>美以袭伊朗引发战争，哈梅内伊死讯证实</td>
+<td>+33.2%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4月7日</td>
+<td>美伊同意两周停火，巴基斯坦斡旋</td>
+<td>+18.6%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2月24日</td>
+<td>特朗普发表国情咨文</td>
+<td>+18.4%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3月9日</td>
+<td>伊朗任命穆杰塔巴·哈梅内伊为新最高领袖</td>
+<td>+13.2%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6月8日</td>
+<td>伊以休战后首次交火后停止袭击</td>
+<td>+11.6%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>6月14日</td>
+<td>美伊达成结束战争协议，霍尔木兹海峡重开</td>
+<td>+9%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>3月21日</td>
+<td>伊朗导弹击中以色列核设施附近</td>
+<td>+8.7%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>8月30日</td>
+<td>尼泊尔/西藏山洪，死超千人、数百印人失踪</td>
+<td>+8.1%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10月31日</td>
+<td>欧洲 Z 世代抗议：法兰克福、海牙、法国骚乱</td>
+<td>+6.5%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>中东冲突（美伊对抗、伊以交火）贯穿全年，占据前 10 席位的 6 个。</p>
+</blockquote>
+<h3 id="2-3-体育决赛流量影响-TOP-10"><a href="#2-3-体育决赛流量影响-TOP-10" class="headerlink" title="2.3 体育决赛流量影响 TOP 10"></a>2.3 体育决赛流量影响 TOP 10</h3><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>决赛</th>
+<th>项目</th>
+<th>对阵</th>
+<th>日期</th>
+<th>参赛国数</th>
+<th>全球人类流量变动占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>世界杯决赛</strong></td>
+<td>足球</td>
+<td>阿根廷 vs 西班牙</td>
+<td>7月19日</td>
+<td>47</td>
+<td><strong>3.99%</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>美网男单决赛</td>
+<td>网球</td>
+<td>谢尔顿 vs 兹维列夫</td>
+<td>9月13日</td>
+<td>34</td>
+<td>1.19%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>欧冠决赛</td>
+<td>足球</td>
+<td>阿森纳 vs 巴黎圣日耳曼</td>
+<td>5月30日</td>
+<td>14</td>
+<td>0.95%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>世界大赛第 5 场</td>
+<td>棒球</td>
+<td>酿酒人 vs 光芒</td>
+<td>10月29日</td>
+<td>1</td>
+<td>0.93%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>法网男单决赛</td>
+<td>网球</td>
+<td>兹维列夫 vs 科博利</td>
+<td>6月7日</td>
+<td>33</td>
+<td>0.84%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>NBA 总决赛 G3</td>
+<td>篮球</td>
+<td>马刺 vs 尼克斯</td>
+<td>6月9日</td>
+<td>1</td>
+<td>0.82%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>超级碗</td>
+<td>橄榄球</td>
+<td>海鹰 vs 爱国者</td>
+<td>2月8日</td>
+<td>1</td>
+<td>0.72%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>世界大赛第 4 场</td>
+<td>棒球</td>
+<td>酿酒人 vs 光芒</td>
+<td>10月28日</td>
+<td>1</td>
+<td>0.66%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>澳网女单决赛</td>
+<td>网球</td>
+<td>雷巴金娜 vs 萨巴伦卡</td>
+<td>1月31日</td>
+<td>39</td>
+<td>0.49%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>NCAA 男篮决赛</td>
+<td>篮球</td>
+<td>康大 vs 密歇根</td>
+<td>4月7日</td>
+<td>1</td>
+<td>0.46%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>世界杯决赛影响力是第 2 名的 <strong>3.4 倍</strong>，47 个参赛国同步收看。</p>
+</blockquote>
+<hr>
+<h2 id="3-Web-深度解析：三大标志性事件"><a href="#3-Web-深度解析：三大标志性事件" class="headerlink" title="3. Web 深度解析：三大标志性事件"></a>3. Web 深度解析：三大标志性事件</h2><h3 id="3-1-2026-世界杯：电视-vs-流媒体的流量分野"><a href="#3-1-2026-世界杯：电视-vs-流媒体的流量分野" class="headerlink" title="3.1 2026 世界杯：电视 vs 流媒体的流量分野"></a>3.1 2026 世界杯：电视 vs 流媒体的流量分野</h3><table>
+<thead>
+<tr>
+<th>观看方式</th>
+<th>覆盖位置</th>
+<th>比赛场次</th>
+<th>最低平均流量</th>
+<th>最高平均流量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>电视观看</td>
+<td>44</td>
+<td>90</td>
+<td>1.09×</td>
+<td>1.24×</td>
+</tr>
+<tr>
+<td>流媒体观看</td>
+<td>8</td>
+<td>17</td>
+<td><strong>3.01×</strong></td>
+<td><strong>3.87×</strong></td>
+</tr>
+</tbody></table>
+<p><strong>两种观看模式</strong>：</p>
+<ul>
+<li><strong>电视观看国</strong>（多数）：比赛进行时流量<strong>下降</strong>（球迷放下手机），中场休息流量<strong>骤升</strong></li>
+<li><strong>流媒体观看国</strong>（阿尔及利亚、突尼斯、约旦等）：比赛全程流量<strong>高于常态</strong>，仅中场休息下降</li>
+</ul>
+<blockquote>
+<p>伊朗为特例：基线极低，因正从断网中恢复。</p>
+</blockquote>
+<h3 id="3-2-8月12日-日全食：月影下的互联网静默"><a href="#3-2-8月12日-日全食：月影下的互联网静默" class="headerlink" title="3.2 8月12日 日全食：月影下的互联网静默"></a>3.2 8月12日 日全食：月影下的互联网静默</h3><p>日全食从北极扫过格陵兰、冰岛、西班牙北部，西欧大部现深偏食。</p>
+<p><strong>最大流量降幅（食甚时刻）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>时间 (UTC)</th>
+<th>流量变化</th>
+<th>遮蔽率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>冰岛</td>
+<td>17:45</td>
+<td><strong>−46.7%</strong></td>
+<td>96%</td>
+</tr>
+<tr>
+<td>西班牙</td>
+<td>18:30</td>
+<td>−35.7%</td>
+<td>89%</td>
+</tr>
+<tr>
+<td>葡萄牙</td>
+<td>18:30</td>
+<td>−28.6%</td>
+<td>91%</td>
+</tr>
+<tr>
+<td>法国</td>
+<td>18:15</td>
+<td>−24.3%</td>
+<td>84%</td>
+</tr>
+<tr>
+<td>爱尔兰</td>
+<td>18:10</td>
+<td>−23.2%</td>
+<td>94%</td>
+</tr>
+<tr>
+<td>英国</td>
+<td>18:10</td>
+<td>−22.3%</td>
+<td>90%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>人们走出户外观测，手机放下，互联网流量随月影同步下降。</p>
+</blockquote>
+<h3 id="3-3-GTA-VI-发布：时区接力的-DNS-风暴"><a href="#3-3-GTA-VI-发布：时区接力的-DNS-风暴" class="headerlink" title="3.3 GTA VI 发布：时区接力的 DNS 风暴"></a>3.3 GTA VI 发布：时区接力的 DNS 风暴</h3><p>11月19日当地午夜逐时区解锁，<strong>Rockstar 在线服务 (prod.ros/prod.cloud) DNS 查询峰值</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>时区</th>
+<th>代表位置</th>
+<th>峰值倍数</th>
+<th>UTC 时间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UTC+11</td>
+<td>新喀里多尼亚/所罗门群岛</td>
+<td><strong>11.2×</strong></td>
+<td>11月18日 13:00</td>
+</tr>
+<tr>
+<td>UTC−5</td>
+<td>美/加/哥伦比亚</td>
+<td>9.3×</td>
+<td>11月19日 05:00</td>
+</tr>
+<tr>
+<td>UTC+13</td>
+<td>新西兰/托克劳/汤加</td>
+<td>8.2×</td>
+<td>11月18日 11:00</td>
+</tr>
+<tr>
+<td>UTC+0</td>
+<td>英国/爱尔兰/加纳</td>
+<td>7.1×</td>
+<td>11月19日 00:00</td>
+</tr>
+<tr>
+<td>UTC+1</td>
+<td>德国/法国/荷兰</td>
+<td>5.3×</td>
+<td>11月18日 23:00</td>
+</tr>
+<tr>
+<td>UTC+8</td>
+<td><strong>中国/香港/新加坡/菲律宾</strong></td>
+<td><strong>5.0×</strong></td>
+<td>11月18日 16:00</td>
+</tr>
+</tbody></table>
+<p><strong>PS5 下载 (gst.prod) 反直觉</strong>：多数时区<strong>未在午夜峰值</strong>，而是提前数小时（如新西兰提前 4 小时达 14.8×）——玩家预载。</p>
+<blockquote>
+<p>伊朗 (UTC+3:30) 采用美东解锁时间 (UTC−5 午夜)，Rockstar 服务从 1.3× 跃至 7.5×——伊朗无官方商店，玩家用美区账号。</p>
+</blockquote>
+<hr>
+<h2 id="4-机器人与-AI：自动化流量的崛起"><a href="#4-机器人与-AI：自动化流量的崛起" class="headerlink" title="4. 机器人与 AI：自动化流量的崛起"></a>4. 机器人与 AI：自动化流量的崛起</h2><h3 id="4-1-机器人已成多数"><a href="#4-1-机器人已成多数" class="headerlink" title="4.1 机器人已成多数"></a>4.1 机器人已成多数</h3><ul>
+<li><strong>HTML 请求中 59.8% 来自机器人</strong>（2026-12-10 当周 7 天平均）</li>
+<li><strong>人类流量 +27%**，</strong>机器人流量 +94%**（2026-01-12 起固定站点对比）</li>
+<li>机器人成多数因<strong>增速更快</strong>，非人类减少</li>
+</ul>
+<h3 id="4-2-经验证机器人运营商份额变化（Q4-vs-Q1）"><a href="#4-2-经验证机器人运营商份额变化（Q4-vs-Q1）" class="headerlink" title="4.2 经验证机器人运营商份额变化（Q4 vs Q1）"></a>4.2 经验证机器人运营商份额变化（Q4 vs Q1）</h3><table>
+<thead>
+<tr>
+<th>运营商</th>
+<th>11月占比</th>
+<th>变化 (pp)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Google</td>
+<td>26.1%</td>
+<td><strong>−8.7</strong></td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>16.0%</td>
+<td>−0.3</td>
+</tr>
+<tr>
+<td><strong>Anthropic</strong></td>
+<td>7.1%</td>
+<td><em>新增</em></td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td>6.2%</td>
+<td>−3.8</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>4.6%</td>
+<td>−1.2</td>
+</tr>
+<tr>
+<td><strong>Baidu</strong></td>
+<td>4.6%</td>
+<td><strong>+3.2</strong></td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>4.1%</td>
+<td>+2.3</td>
+</tr>
+<tr>
+<td>Parallel</td>
+<td>3.7%</td>
+<td><em>新增</em></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Google 份额显著下稀释，Anthropic/Parallel 等 AI 公司新进入榜单。</p>
+</blockquote>
+<h3 id="4-3-机器人用途结构变化（11月）"><a href="#4-3-机器人用途结构变化（11月）" class="headerlink" title="4.3 机器人用途结构变化（11月）"></a>4.3 机器人用途结构变化（11月）</h3><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>占比</th>
+<th>变化 (pp)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>搜索爬虫</strong></td>
+<td><strong>18.5%</strong></td>
+<td><strong>+10</strong></td>
+</tr>
+<tr>
+<td><strong>AI 训练爬虫</strong></td>
+<td><strong>17.5%</strong></td>
+<td>−2.8</td>
+</tr>
+<tr>
+<td>Googlebot*</td>
+<td>13.1%</td>
+<td>−6.9</td>
+</tr>
+<tr>
+<td>社交/链接预览</td>
+<td>11.5%</td>
+<td>+4.2</td>
+</tr>
+<tr>
+<td>SEO</td>
+<td>9.9%</td>
+<td>−2.6</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>搜索爬虫占比<strong>三倍增长</strong>，超越 AI 训练成为第一大用途。Googlebot 单独列示因双重用途（搜索+训练）。</p>
+</blockquote>
+<h3 id="4-4-AI-智能体：Claude-逆袭登顶"><a href="#4-4-AI-智能体：Claude-逆袭登顶" class="headerlink" title="4.4 AI 智能体：Claude 逆袭登顶"></a>4.4 AI 智能体：Claude 逆袭登顶</h3><table>
+<thead>
+<tr>
+<th>智能体</th>
+<th>Q4 占比</th>
+<th>变化 (pp)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Claude</strong></td>
+<td><strong>50.2%</strong></td>
+<td><strong>+46</strong></td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td>21.5%</td>
+<td>−30</td>
+</tr>
+<tr>
+<td>TikTok Spider</td>
+<td>9%</td>
+<td>−32</td>
+</tr>
+<tr>
+<td>Cloudsurf</td>
+<td>5%</td>
+<td>+5</td>
+</tr>
+<tr>
+<td>Muse</td>
+<td>5.9%</td>
+<td>+5.7</td>
+</tr>
+<tr>
+<td>Google-Agent</td>
+<td>3.9%</td>
+<td>+3.9</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>全年多次易主，Claude 9 月超越 ChatGPT 并保持领先。</p>
+</blockquote>
+<h3 id="4-5-智能体就绪度：网站主动适配-AI"><a href="#4-5-智能体就绪度：网站主动适配-AI" class="headerlink" title="4.5 智能体就绪度：网站主动适配 AI"></a>4.5 智能体就绪度：网站主动适配 AI</h3><p>前 20 万域名周度扫描（4月→11月）：</p>
+<table>
+<thead>
+<tr>
+<th>信号</th>
+<th>4月</th>
+<th>11月</th>
+<th>增长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>robots.txt</td>
+<td>78%</td>
+<td><strong>87%</strong></td>
+<td>+9.2pp</td>
+</tr>
+<tr>
+<td>站点地图</td>
+<td>62%</td>
+<td><strong>73%</strong></td>
+<td>+11pp</td>
+</tr>
+<tr>
+<td>内容信号</td>
+<td>4.0%</td>
+<td><strong>9.6%</strong></td>
+<td>+5.6pp</td>
+</tr>
+<tr>
+<td>API 目录</td>
+<td>0%</td>
+<td><strong>1.0%</strong></td>
+<td>+1pp</td>
+</tr>
+<tr>
+<td>MCP 服务器卡</td>
+<td>0.01%</td>
+<td><strong>0.80%</strong></td>
+<td>+0.79pp</td>
+</tr>
+<tr>
+<td>智能体技能</td>
+<td>0.11%</td>
+<td><strong>0.74%</strong></td>
+<td>+0.63pp</td>
+</tr>
+</tbody></table>
+<p><strong>行业差异显著</strong>（11月）：</p>
+<table>
+<thead>
+<tr>
+<th>行业</th>
+<th>robots.txt</th>
+<th>站点地图</th>
+<th>内容信号</th>
+<th>API目录</th>
+<th>MCP卡</th>
+<th>技能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AI 行业</strong></td>
+<td>91%</td>
+<td>89%</td>
+<td><strong>13%</strong></td>
+<td><strong>7.9%</strong></td>
+<td><strong>7.2%</strong></td>
+<td><strong>5.9%</strong></td>
+</tr>
+<tr>
+<td>电商</td>
+<td>95%</td>
+<td>84%</td>
+<td>9.4%</td>
+<td>0.58%</td>
+<td>0.46%</td>
+<td>0.43%</td>
+</tr>
+<tr>
+<td>论坛</td>
+<td>84%</td>
+<td>58%</td>
+<td><strong>22%</strong></td>
+<td>0.24%</td>
+<td>0.26%</td>
+<td>0.21%</td>
+</tr>
+<tr>
+<td>视频流媒体</td>
+<td>93%</td>
+<td>79%</td>
+<td>8.0%</td>
+<td>0.15%</td>
+<td>0.04%</td>
+<td>0%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>AI 公司自身最激进部署 MCP、Agent Skills 等新标准。</p>
+</blockquote>
+<hr>
+<h2 id="5-AI-模型采用：Cloudflare-AI-Gateway-视角"><a href="#5-AI-模型采用：Cloudflare-AI-Gateway-视角" class="headerlink" title="5. AI 模型采用：Cloudflare AI Gateway 视角"></a>5. AI 模型采用：Cloudflare AI Gateway 视角</h2><h3 id="5-1-模型作者请求占比（全年）"><a href="#5-1-模型作者请求占比（全年）" class="headerlink" title="5.1 模型作者请求占比（全年）"></a>5.1 模型作者请求占比（全年）</h3><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>作者</th>
+<th>占比</th>
+<th>1月</th>
+<th>11月</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>OpenAI</strong></td>
+<td><strong>40.7%</strong></td>
+<td>37.0%</td>
+<td>37.2%</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Google</strong></td>
+<td><strong>28.8%</strong></td>
+<td>45.0%</td>
+<td>23.3%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Anthropic</td>
+<td>9.0%</td>
+<td>3.0%</td>
+<td>8.7%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DeepSeek</td>
+<td>5.9%</td>
+<td>5.7%</td>
+<td>5.6%</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>TypeSafe AI</strong></td>
+<td><strong>5.8%</strong></td>
+<td>0%</td>
+<td><strong>17.5%</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Meta</td>
+<td>3.3%</td>
+<td>3.8%</td>
+<td>2.5%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Google 份额大幅流失，TypeSafe AI (Jev 模型) 异军突起。</p>
+</blockquote>
+<h3 id="5-2-单模型-TOP-10（全年请求占比）"><a href="#5-2-单模型-TOP-10（全年请求占比）" class="headerlink" title="5.2 单模型 TOP 10（全年请求占比）"></a>5.2 单模型 TOP 10（全年请求占比）</h3><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>模型</th>
+<th>作者</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>GPT-4o mini</td>
+<td>OpenAI</td>
+<td>7.0%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gemini 2.5 Flash-Lite</td>
+<td>Google</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>GPT-6 Luna</strong></td>
+<td>OpenAI</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Gemini 3.1 Flash-Lite</strong></td>
+<td>Google</td>
+<td>5.8%</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Jev</strong></td>
+<td>TypeSafe AI</td>
+<td>5.7%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>GPT-5 nano</td>
+<td>OpenAI</td>
+<td>4.2%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>GPT-5.6 Luna</td>
+<td>OpenAI</td>
+<td>3.9%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Gemini 2.5 Flash</td>
+<td>Google</td>
+<td>3.7%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Gemini 3 Flash</td>
+<td>Google</td>
+<td>3.4%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Claude Opus 5</td>
+<td>Anthropic</td>
+<td>2.9%</td>
+</tr>
+</tbody></table>
+<h3 id="5-3-月度冠军更迭"><a href="#5-3-月度冠军更迭" class="headerlink" title="5.3 月度冠军更迭"></a>5.3 月度冠军更迭</h3><table>
+<thead>
+<tr>
+<th>月份</th>
+<th>冠军模型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1-2月</td>
+<td>Gemini 2.5 Flash-Lite</td>
+</tr>
+<tr>
+<td>3月</td>
+<td>GPT-4o mini</td>
+</tr>
+<tr>
+<td>4-7月</td>
+<td>text-embedding-3-small</td>
+</tr>
+<tr>
+<td>8月</td>
+<td>Claude Opus 5</td>
+</tr>
+<tr>
+<td>9月</td>
+<td>GPT-5.6 Luna</td>
+</tr>
+<tr>
+<td>10-11月</td>
+<td><strong>GPT-6 Luna</strong></td>
+</tr>
+</tbody></table>
+<h3 id="5-4-最快采用模型（发布至达阈值天数）"><a href="#5-4-最快采用模型（发布至达阈值天数）" class="headerlink" title="5.4 最快采用模型（发布至达阈值天数）"></a>5.4 最快采用模型（发布至达阈值天数）</h3><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>模型</th>
+<th>作者</th>
+<th>天数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>DeepSeek Flash</strong></td>
+<td>DeepSeek</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>DeepSeek V4 Flash</td>
+<td>DeepSeek</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>GPT-6 Luna</strong></td>
+<td>OpenAI</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Jev</strong></td>
+<td>TypeSafe AI</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Claude Haiku 5.5</td>
+<td>Anthropic</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6-13</td>
+<td>GPT-6 Sol, GPT-6.1 Sol, Claude Opus 5.5, Clef (CF), DeepSeek V4.1 Flash, Gemini 3.5 Flash-Lite, GPT-5.6 Sol, muse-ember</td>
+<td>—</td>
+<td>4-5</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>DeepSeek 与 OpenAI 新模型采用极快（1-2 天）</strong>，TypeSafe AI 的 Jev 同级。</p>
+</blockquote>
+<h3 id="5-5-采用矩阵：账户覆盖-vs-单账户用量（11月-TOP-10）"><a href="#5-5-采用矩阵：账户覆盖-vs-单账户用量（11月-TOP-10）" class="headerlink" title="5.5 采用矩阵：账户覆盖 vs 单账户用量（11月 TOP 10）"></a>5.5 采用矩阵：账户覆盖 vs 单账户用量（11月 TOP 10）</h3><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>作者</th>
+<th>使用账户占比</th>
+<th>单账户请求指数(首位=100)</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Llama 3.3 70B FP8 Fast</td>
+<td>Meta</td>
+<td><strong>16.6%</strong></td>
+<td>1</td>
+<td>广泛尝试</td>
+</tr>
+<tr>
+<td>Claude Haiku 5.5</td>
+<td>Anthropic</td>
+<td>14.4%</td>
+<td>12</td>
+<td>首选</td>
+</tr>
+<tr>
+<td>Claude Sonnet 5.5</td>
+<td>Anthropic</td>
+<td>13.6%</td>
+<td>4</td>
+<td>首选</td>
+</tr>
+<tr>
+<td>gpt-oss-120b</td>
+<td>OpenAI</td>
+<td>12.1%</td>
+<td>6</td>
+<td>广泛尝试</td>
+</tr>
+<tr>
+<td>Claude Opus 5.5</td>
+<td>Anthropic</td>
+<td>10.7%</td>
+<td>9</td>
+<td>首选</td>
+</tr>
+<tr>
+<td><strong>GPT-6 Luna</strong></td>
+<td>OpenAI</td>
+<td>9.7%</td>
+<td><strong>85</strong></td>
+<td><strong>首选</strong></td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>DeepSeek</td>
+<td>9.5%</td>
+<td>14</td>
+<td>首选</td>
+</tr>
+<tr>
+<td>Gemma 4 26B</td>
+<td>Google</td>
+<td>9.3%</td>
+<td>8</td>
+<td>广泛尝试</td>
+</tr>
+<tr>
+<td>gpt-oss-20b</td>
+<td>OpenAI</td>
+<td>8.8%</td>
+<td>5</td>
+<td>广泛尝试</td>
+</tr>
+<tr>
+<td><strong>Jev</strong></td>
+<td>TypeSafe AI</td>
+<td>8.6%</td>
+<td><strong>88</strong></td>
+<td><strong>首选</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>GPT-6 Luna 与 Jev</strong>：「首选」象限——账户多且单账户用量极大，承担核心生产流量。</p>
+</blockquote>
+<hr>
+<h2 id="6-网络基础设施：格局重塑"><a href="#6-网络基础设施：格局重塑" class="headerlink" title="6. 网络基础设施：格局重塑"></a>6. 网络基础设施：格局重塑</h2><h3 id="6-1-顶级网络更替"><a href="#6-1-顶级网络更替" class="headerlink" title="6.1 顶级网络更替"></a>6.1 顶级网络更替</h3><ul>
+<li><strong>234 个领先网络中，205 个守住第一</strong>，170 个变化 &lt;5pp</li>
+<li><strong>约 12% 国家/地区出现新顶级网络</strong></li>
+<li><strong>29 个网络升至第一</strong>，Starlink 领跑</li>
+</ul>
+<p><strong>Starlink 夺冠 TOP 5</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>期初</th>
+<th>期末</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>福克兰群岛</td>
+<td>0%</td>
+<td><strong>70%</strong></td>
+</tr>
+<tr>
+<td>圣赫勒拿群岛</td>
+<td>0%</td>
+<td>52%</td>
+</tr>
+<tr>
+<td>中非共和国</td>
+<td>0%</td>
+<td>46%</td>
+</tr>
+<tr>
+<td>北马里亚纳群岛</td>
+<td>21% (PTI)</td>
+<td>64%</td>
+</tr>
+<tr>
+<td>美属萨摩亚</td>
+<td>32%</td>
+<td>66%</td>
+</tr>
+</tbody></table>
+<p><strong>失去第一 TOP 5</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>原第一</th>
+<th>期初</th>
+<th>期末</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>福克兰群岛</td>
+<td>Sure South Atlantic</td>
+<td>100%</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>圣赫勒拿群岛</td>
+<td>Sure South Atlantic</td>
+<td>100%</td>
+<td>48%</td>
+</tr>
+<tr>
+<td>北马里亚纳群岛</td>
+<td><strong>Starlink</strong></td>
+<td>79%</td>
+<td>35%</td>
+</tr>
+<tr>
+<td>伊朗</td>
+<td>Iran Cell</td>
+<td>69%</td>
+<td>37%</td>
+</tr>
+<tr>
+<td>中非共和国</td>
+<td>Orange Centreafrique</td>
+<td>64%</td>
+<td>33%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>北马里亚纳群岛罕见「Starlink 失守」——被 PTI Pacifica 反超。</p>
+</blockquote>
+<h3 id="6-2-典型国家-地区竞争图景"><a href="#6-2-典型国家-地区竞争图景" class="headerlink" title="6.2 典型国家/地区竞争图景"></a>6.2 典型国家/地区竞争图景</h3><table>
+<thead>
+<tr>
+<th>国家/地区</th>
+<th>关键变化</th>
+<th>胜者</th>
+<th>性能对比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>库克群岛</strong></td>
+<td>Starlink 47%→62%，超越有线 Telecom</td>
+<td>Starlink</td>
+<td>速度/延迟双优</td>
+</tr>
+<tr>
+<td><strong>圭亚那</strong></td>
+<td>垄断商 GTT 58%→45%，ENet 追至 1/3</td>
+<td>ENet 挑战者</td>
+<td>ENet 速度测试更快</td>
+</tr>
+<tr>
+<td><strong>葡萄牙/西班牙</strong></td>
+<td>罗马尼亚运营商 Digi 增长最快</td>
+<td>Digi 挑战者</td>
+<td>西班牙 Digi 略快；葡萄牙 Digi 慢于 MEO</td>
+</tr>
+<tr>
+<td><strong>非洲 9 国</strong></td>
+<td>CanalBox (家庭光纤) 7 国胜 Starlink</td>
+<td>CanalBox</td>
+<td>带宽更高、延迟更低</td>
+</tr>
+<tr>
+<td><strong>纳米比亚</strong></td>
+<td>国有 MTC/Telecom 与私营 Paratus 三足鼎立</td>
+<td>Paratus 增幅最大</td>
+<td>Paratus 8.9Mbps/62ms 领先</td>
+</tr>
+<tr>
+<td><strong>苏丹</strong></td>
+<td>Zain 移动 22%→36% 超越 Starlink</td>
+<td>Zain</td>
+<td>Starlink 延迟低但带宽相当</td>
+</tr>
+<tr>
+<td><strong>巴基斯坦</strong></td>
+<td>私营光纤 Cybernet 超越国有 PTCL 家宽</td>
+<td>Cybernet</td>
+<td>延迟显著更低</td>
+</tr>
+<tr>
+<td><strong>基里巴斯</strong></td>
+<td>新海缆后 ATHKL 13%→18%，Starlink 仍 81%</td>
+<td>Starlink</td>
+<td>Starlink 带宽高、延迟约半</td>
+</tr>
+<tr>
+<td><strong>图瓦卢</strong></td>
+<td>新海缆 Vaka 后 Tuvalu Telecom 追平 49.8%</td>
+<td>持平</td>
+<td>延迟持平，带宽 Starlink 略优</td>
+</tr>
+</tbody></table>
+<h3 id="6-3-Starlink-全年扩张全景"><a href="#6-3-Starlink-全年扩张全景" class="headerlink" title="6.3 Starlink 全年扩张全景"></a>6.3 Starlink 全年扩张全景</h3><p><strong>2026 新增 41 个位置</strong>（从零流量到有份额），TOP 10：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>最终占比</th>
+<th>首个请求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>福克兰群岛</td>
+<td>70%</td>
+<td>1月20日</td>
+</tr>
+<tr>
+<td>圣赫勒拿群岛</td>
+<td>52%</td>
+<td>5月1日</td>
+</tr>
+<tr>
+<td>瓦利斯和富图纳</td>
+<td>50%</td>
+<td>5月1日</td>
+</tr>
+<tr>
+<td>中非共和国</td>
+<td>46%</td>
+<td>2月19日</td>
+</tr>
+<tr>
+<td>厄立特里亚</td>
+<td>43%</td>
+<td>3月30日</td>
+</tr>
+</tbody></table>
+<p><strong>增速最快（已有基数前提）TOP 10</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>增长倍数</th>
+<th>占比变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>巴布亚新几内亚</td>
+<td><strong>32×</strong></td>
+<td>0.4%→11%</td>
+</tr>
+<tr>
+<td>塔吉克斯坦</td>
+<td>31×</td>
+<td>0.6%→8%</td>
+</tr>
+<tr>
+<td>阿联酋</td>
+<td>26×</td>
+<td>&lt;0.1%→0.3%</td>
+</tr>
+<tr>
+<td>韩国</td>
+<td>9.0×</td>
+<td>&lt;0.1%→&lt;0.1%</td>
+</tr>
+<tr>
+<td>以色列</td>
+<td>6.8×</td>
+<td>&lt;0.1%→0.1%</td>
+</tr>
+</tbody></table>
+<p><strong>现已在 114 国/地区跻身前 5 网络，其中 14 个位居第一</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>占比</th>
+<th>排名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>圣巴泰勒米</td>
+<td>90%</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>基里巴斯</td>
+<td>81%</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>福克兰群岛</td>
+<td>70%</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>瑙鲁</td>
+<td>67%</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>纽埃</td>
+<td>65%</td>
+<td>#1</td>
+</tr>
+</tbody></table>
+<p><strong>性能规律</strong>：在本地互联网最慢的 1/3 地区，Starlink <strong>带宽胜 45/55、延迟胜 46/55</strong>；在最快 1/3 地区，<strong>几乎全败</strong>（仅负载延迟例外）。</p>
+<h3 id="6-4-IPv4-流量集中度与新增地址空间"><a href="#6-4-IPv4-流量集中度与新增地址空间" class="headerlink" title="6.4 IPv4 流量集中度与新增地址空间"></a>6.4 IPv4 流量集中度与新增地址空间</h3><ul>
+<li><strong>96 个网络承载 50% 全球请求</strong></li>
+<li>最大 ASN：Amazon (AS16509) 4.3%、Microsoft (AS8075) 3.0%、Amazon (AS14618) 2.9%、Google (AS396982) 2.6%</li>
+</ul>
+<p><strong>2026 新增活跃 /20 地址块贡献TOP</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>网络</th>
+<th>ASN</th>
+<th>新地址空间请求占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Microsoft</td>
+<td>8075</td>
+<td><strong>12.2%</strong></td>
+</tr>
+<tr>
+<td>Google</td>
+<td>396982</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>Alibaba US</td>
+<td>45102</td>
+<td>3.8%</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>16509</td>
+<td>3.2%</td>
+</tr>
+<tr>
+<td>GoCodeIT</td>
+<td>62513</td>
+<td>3.2%</td>
+</tr>
+</tbody></table>
+<p><strong>新地址空间依赖度最高的国家/地区</strong>（客户端 IP 地理位置）：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>请求占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新西兰</td>
+<td><strong>18.3%</strong></td>
+</tr>
+<tr>
+<td>加纳</td>
+<td>17.8%</td>
+</tr>
+<tr>
+<td>新加坡</td>
+<td>13.8%</td>
+</tr>
+<tr>
+<td>肯尼亚</td>
+<td>13.3%</td>
+</tr>
+<tr>
+<td>丹麦</td>
+<td>12.2%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>云/托管/VPN 流量归属服务器所在地，非用户所在地。</p>
+</blockquote>
+<hr>
+<h2 id="7-互联网中断：137-次离线事件"><a href="#7-互联网中断：137-次离线事件" class="headerlink" title="7. 互联网中断：137 次离线事件"></a>7. 互联网中断：137 次离线事件</h2><h3 id="7-1-成因分布"><a href="#7-1-成因分布" class="headerlink" title="7.1 成因分布"></a>7.1 成因分布</h3><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>次数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政府指令</td>
+<td><strong>40</strong></td>
+</tr>
+<tr>
+<td>停电</td>
+<td><strong>37</strong></td>
+</tr>
+<tr>
+<td>技术问题</td>
+<td>16</td>
+</tr>
+<tr>
+<td>军事行动</td>
+<td>12</td>
+</tr>
+<tr>
+<td>未知</td>
+<td>12</td>
+</tr>
+<tr>
+<td>天气</td>
+<td>11</td>
+</tr>
+<tr>
+<td>电缆切断</td>
+<td>9</td>
+</tr>
+</tbody></table>
+<p><strong>中断最多位置</strong>：伊拉克 (26)、苏丹 (10)、乌克兰 (8)、俄罗斯 (8)、古巴 (7)</p>
+<h3 id="7-2-已结束最长中断-TOP-10"><a href="#7-2-已结束最长中断-TOP-10" class="headerlink" title="7.2 已结束最长中断 TOP 10"></a>7.2 已结束最长中断 TOP 10</h3><table>
+<thead>
+<tr>
+<th>中断</th>
+<th>地点</th>
+<th>原因</th>
+<th>时间</th>
+<th>时长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>军事行动期间伊朗断网</td>
+<td>伊朗</td>
+<td>政府指令</td>
+<td>2/28–5/26</td>
+<td><strong>87 天</strong></td>
+</tr>
+<tr>
+<td>伊朗袭击 AWS 数据中心</td>
+<td>AWS me-central-1</td>
+<td>军事行动</td>
+<td>3/31–4/30</td>
+<td>31 天</td>
+</tr>
+<tr>
+<td>抗议期间 IPv6 先行丢失</td>
+<td>伊朗</td>
+<td>政府指令</td>
+<td>1/8–1/31</td>
+<td>23 天</td>
+</tr>
+<tr>
+<td>风暴袭击葡萄牙</td>
+<td>葡萄牙</td>
+<td>天气</td>
+<td>1/28–2/17</td>
+<td>21 天</td>
+</tr>
+<tr>
+<td>卢甘斯克电话大楼无人机袭击</td>
+<td>俄罗斯</td>
+<td>军事行动</td>
+<td>10/20–11/1</td>
+<td>12 天</td>
+</tr>
+</tbody></table>
+<h3 id="7-3-三大趋势合计-102-137-次"><a href="#7-3-三大趋势合计-102-137-次" class="headerlink" title="7.3 三大趋势合计 102/137 次"></a>7.3 三大趋势合计 102/137 次</h3><ol>
+<li><strong>电网瘫痪 → 互联网中断</strong>：30 个位置，41 次，24 次全国性；含 11 次风暴/台风/地震/洪水诱发</li>
+<li><strong>冲击基础设施的冲突</strong>：俄乌战争（电网袭击、数据中心/网络机房直击）、中东（伊朗袭 AWS me-central-1 致 31 天中断）</li>
+<li><strong>伊朗的整年断网</strong>：政府指令类 40 次中断，<strong>伊朗独占 2 次超长（87 天 + 23 天）</strong>，伊拉克/苏丹考试断网合计 62 小时</li>
+</ol>
+<hr>
+<h2 id="8-安全性：后量子、路由安全、CVE-爆发"><a href="#8-安全性：后量子、路由安全、CVE-爆发" class="headerlink" title="8. 安全性：后量子、路由安全、CVE 爆发"></a>8. 安全性：后量子、路由安全、CVE 爆发</h2><h3 id="8-1-后量子加密采用"><a href="#8-1-后量子加密采用" class="headerlink" title="8.1 后量子加密采用"></a>8.1 后量子加密采用</h3><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>2026-01-05</th>
+<th>2026-11-30</th>
+<th>增长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发往 Cloudflare 人类 HTTPS 请求中 PQ 占比</td>
+<td><strong>59%</strong></td>
+<td><strong>73%</strong></td>
+<td>+14pp</td>
+</tr>
+<tr>
+<td>客户源服务器支持 PQ 密钥交换占比</td>
+<td><strong>9%</strong></td>
+<td><strong>30%</strong></td>
+<td>+21pp</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Cloudflare 将全面后量子期限提前至 2027 年。</p>
+</blockquote>
+<h3 id="8-2-RPKI-路由安全"><a href="#8-2-RPKI-路由安全" class="headerlink" title="8.2 RPKI 路由安全"></a>8.2 RPKI 路由安全</h3><p><strong>ASPA 部署（条目数）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>RIR</th>
+<th>2026-01-01</th>
+<th>2026-12-01</th>
+<th>增长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RIPE NCC</td>
+<td>415</td>
+<td><strong>2,272</strong></td>
+<td>5.5×</td>
+</tr>
+<tr>
+<td>ARIN</td>
+<td>40</td>
+<td><strong>888</strong></td>
+<td>22×</td>
+</tr>
+<tr>
+<td>APNIC</td>
+<td>34</td>
+<td><strong>849</strong></td>
+<td>25×</td>
+</tr>
+<tr>
+<td>LACNIC</td>
+<td>47</td>
+<td>383</td>
+<td>8×</td>
+</tr>
+<tr>
+<td>AFRINIC</td>
+<td>2</td>
+<td>3</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>ROA 覆盖率</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>协议</th>
+<th>1月1日</th>
+<th>12月1日</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IPv4 全球</td>
+<td>59.1%</td>
+<td><strong>70.7%</strong></td>
+</tr>
+<tr>
+<td>IPv6 全球</td>
+<td>63.1%</td>
+<td><strong>82.3%</strong></td>
+</tr>
+<tr>
+<td><strong>IPv4 中国大陆</strong></td>
+<td><strong>5.9%</strong></td>
+<td><strong>88.9%</strong></td>
+</tr>
+<tr>
+<td><strong>IPv6 中国大陆</strong></td>
+<td><strong>5.3%</strong></td>
+<td><strong>97.8%</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>**中国大陆 5月6日–6月4日 IPv4 ROA 从 10% 跃升至 67%**，单月拉动全球指标。</p>
+</blockquote>
+<h3 id="8-3-CVE-发布量历史新高"><a href="#8-3-CVE-发布量历史新高" class="headerlink" title="8.3 CVE 发布量历史新高"></a>8.3 CVE 发布量历史新高</h3><table>
+<thead>
+<tr>
+<th>年份</th>
+<th>严重</th>
+<th>高</th>
+<th>中</th>
+<th>低</th>
+<th>总计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2025</td>
+<td>6,466</td>
+<td>16,995</td>
+<td>22,335</td>
+<td>1,450</td>
+<td>48,150</td>
+</tr>
+<tr>
+<td><strong>2026 (至11/30)</strong></td>
+<td><strong>12,146</strong></td>
+<td><strong>44,033</strong></td>
+<td><strong>40,405</strong></td>
+<td>6,143</td>
+<td><strong>107,058</strong></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>较 2025 翻倍多</strong>（+122%）</li>
+<li>非统计口径变化（不似 2017 年）</li>
+<li><strong>证据指向 AI 工具大幅降低漏洞发现成本</strong>，尤其难发现漏洞</li>
+</ul>
+<hr>
+<h2 id="9-核心数据源链接"><a href="#9-核心数据源链接" class="headerlink" title="9. 核心数据源链接"></a>9. 核心数据源链接</h2><p>所有图表底层数据均公开（JSON + JSON Schema）：</p>
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th>关键数据文件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>热门域</td>
+<td><code>trending-domains.json</code>, <code>trending-images.json</code></td>
+</tr>
+<tr>
+<td>选举</td>
+<td><code>elections.json</code></td>
+</tr>
+<tr>
+<td>新闻</td>
+<td><code>news.json</code></td>
+</tr>
+<tr>
+<td>体育</td>
+<td><code>sports.json</code></td>
+</tr>
+<tr>
+<td>世界杯</td>
+<td><code>world-cup-tv-vs-stream.json</code></td>
+</tr>
+<tr>
+<td>日食</td>
+<td><code>eclipse-traffic-by-country.json</code>, <code>eclipse-low-points.json</code>, <code>eclipse-shadow-path.json</code></td>
+</tr>
+<tr>
+<td>GTA VI</td>
+<td><code>gta-vi-x-baseline-by-zone.json</code>, <code>gta-vi-x-baseline-at-local-midnight.json</code></td>
+</tr>
+<tr>
+<td>机器人/AI</td>
+<td><code>traffic.WW.json</code>, <code>bot-share.json</code>, <code>bots-providers-monthly-evolution.json</code>, <code>bots-categories-monthly-evolution.json</code>, <code>bots-agents-monthly-evolution.json</code>, <code>agent-readiness-by-industry.json</code></td>
+</tr>
+<tr>
+<td>AI 模型</td>
+<td><code>ai-gateway-provider-ranking.json</code>, <code>ai-gateway-model-popularity.json</code>, <code>ai-gateway-model-names.json</code>, <code>ai-gateway-model-popularity-timeline.json</code>, <code>ai-gateway-model-time-to-adoption.json</code>, <code>ai-gateway-model-adoption-matrix.json</code></td>
+</tr>
+<tr>
+<td>网络</td>
+<td><code>infra-top-networks-by-country.json</code>, <code>infra-story-*.json</code>, <code>infra-quality-*.json</code>, <code>infra-story-starlink-*.json</code></td>
+</tr>
+<tr>
+<td>IPv4</td>
+<td><code>ipv4-large-asn.json</code>, <code>ipv4-map-large-asn.json</code>, <code>ipv4-new-space-top-asn.json</code>, <code>ipv4-new-space-top-country.json</code></td>
+</tr>
+<tr>
+<td>中断</td>
+<td><code>outages.json</code>, <code>outage-stories.json</code></td>
+</tr>
+<tr>
+<td>后量子</td>
+<td><code>post-quantum.json</code>, <code>post-quantum-origin.json</code></td>
+</tr>
+<tr>
+<td>RPKI</td>
+<td><code>rpki-aspa-by-rir.json</code>, <code>rpki-roa.json</code>, <code>rpki-roa-china.json</code></td>
+</tr>
+<tr>
+<td>CVE</td>
+<td><code>cve-published-by-severity.json</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="10-结语"><a href="#10-结语" class="headerlink" title="10. 结语"></a>10. 结语</h2><p>Cloudflare Radar 2026 年度回顾以<strong>全网视角、多维数据、可复现方法论</strong>，描绘了互联网这一年的脉动：</p>
+<ul>
+<li><strong>事件驱动流量</strong>：世界杯、日食、GTA VI、选举、战争、断网——每个峰值背后是真实的集体行为</li>
+<li><strong>自动化重塑流量结构</strong>：机器人从少数派变多数派（59.8%），AI 爬虫与智能体成新主力，网站被迫「智能体就绪」</li>
+<li><strong>AI 模型竞赛白热化</strong>：OpenAI/Google 双强对峙，DeepSeek/TypeSafe 等新势力极速采用，模型生命周期压缩至天级</li>
+<li><strong>基础设施去中心化</strong>：Starlink 挑战传统运营商，海底光缆与卫星互联网在偏远地区博弈，中国大陆 ROA 部署极速补课</li>
+<li><strong>安全对抗升级</strong>：CVE 爆发式增长、后量子提前部署、RPKI 从推荐走向常态</li>
+</ul>
+<p>数据不说谎，但需要上下文解读。完整交互式图表与原始数据见 <strong><a target="_blank" rel="noopener" href="https://radar.cloudflare.com/zh-cn/year-in-review/2026">https://radar.cloudflare.com/zh-cn/year-in-review/2026</a>**，所有数据文件遵循 **CC BY 4.0</strong> 许可。</p>
+<hr>
+<p><em>本文基于 Cloudflare Radar 2026 年度回顾整理，原文采用 CC BY 4.0 许可。</em></p>
+
+              
+              <!-- 
+              
+              <h2 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h2><p>Cloudflare Radar 2026 年度回顾基于其全球网络视角，通过 DNS 解析、HTTP 流量、BGP 路由、机器人检测、AI Gateway 等多维数据，呈现了 2026 年互联网的全景变化。报告涵盖 Web 热点事件、选举与新闻流量激增、体育赛事影响、机器人与 AI 流量演变、网络基础设施更替、Starlink 全球扩张、互联网中断成因、后量子加密采用、RPKI 路由安全、CVE 漏洞爆发等核心维度。</p>
+<h3 id="关键点"><a href="#关键点" class="headerlink" title="关键点"></a>关键点</h3><ol>
+<li><strong>Web 热点</strong>：194 个热门事件，ChatGPT 漫画头像潮（210 位置）、OpenAI 全球中断（192 位置）位居前二；德国、奥地利、荷兰为热门事件最密集地区</li>
+<li><strong>选举与新闻</strong>：泰国议会选举新闻查询激增 1652.7%，美国中期选举全球新闻流量峰值 +94.7%；中东冲突（美以袭伊朗、哈梅内伊之死）引发多次流量激增</li>
+<li><strong>体育赛事</strong>：世界杯决赛（阿根廷 vs 西班牙）导致全球人类流量变动 3.99%，远超其他赛事；流媒体观看流量峰值达常态 3.87×</li>
+<li><strong>机器人与 AI</strong>：HTML 请求中 59.8% 来自机器人；人类流量 +27%，机器人流量 +94%；Claude 智能体占比升至 50.2% 超越 ChatGPT；AI 模型采用加速，DeepSeek Flash 仅 1 天即达采用阈值</li>
+<li><strong>网络基建</strong>：约 12% 国家/地区顶级网络更替，Starlink 在福克兰群岛、圣赫勒拿等地成为第一大网络；中国大陆 IPv4 ROA 覆盖率从 5.9% 跃升至 88.9%</li>
+<li><strong>中断事件</strong>：全年 137 次中断，政府指令（40 次）与停电（37 次）为主因；伊朗军事行动期间断网 87 天最长</li>
+<li><strong>安全趋势</strong>：后量子加密覆盖从 59% 升至 73%，源服务器就绪度从 9% 升至 30%；CVE 发布量翻倍至 107,058 个，AI 工具被指为主因</li>
+<li><strong>特色深度解析</strong>：日全食导致冰岛流量骤降 46.7%，GTA VI 发布当晚澳大利亚 Rockstar 服务 DNS 峰值 11.2×</li>
+</ol>
+<p><strong>原文链接</strong>: <a target="_blank" rel="noopener" href="https://radar.cloudflare.com/zh-cn/year-in-review/2026">https://radar.cloudflare.com/zh-cn/year-in-review/2026</a></p>
+<h1 id="Cloudflare-Radar-2026-年度回顾：互联网全景扫描"><a href="#Cloudflare-Radar-2026-年度回顾：互联网全景扫描" class="headerlink" title="Cloudflare Radar 2026 年度回顾：互联网全景扫描"></a>Cloudflare Radar 2026 年度回顾：互联网全景扫描</h1><blockquote>
+<p>基于 Cloudflare 全球网络视角，通过 1.1.1.1 DNS 解析器、HTTP 流量、BGP 路由、Bot Management、AI Gateway 等多维数据，呈现 2026 年互联网的全景变化。</p>
+</blockquote>
+<hr>
+<h2 id="1-Web-热点事件"><a href="#1-Web-热点事件" class="headerlink" title="1. Web 热点事件"></a>1. Web 热点事件</h2><h3 id="1-1-热门域与事件分类"><a href="#1-1-热门域与事件分类" class="headerlink" title="1.1 热门域与事件分类"></a>1.1 热门域与事件分类</h3><p>2026 年共记录 <strong>194 个热门事件</strong>，按类别分布：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>事件数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>娱乐</td>
+<td>47</td>
+</tr>
+<tr>
+<td>天气</td>
+<td>39</td>
+</tr>
+<tr>
+<td>游戏</td>
+<td>35</td>
+</tr>
+<tr>
+<td>运动</td>
+<td>26</td>
+</tr>
+<tr>
+<td>政治</td>
+<td>18</td>
+</tr>
+<tr>
+<td>其他</td>
+<td>12</td>
+</tr>
+<tr>
+<td>天文</td>
+<td>10</td>
+</tr>
+<tr>
+<td>金融</td>
+<td>7</td>
+</tr>
+</tbody></table>
+<p><strong>覆盖 225 个位置</strong>，热门事件最密集的前 5 位置：德国 (71)、奥地利 (68)、荷兰 (68)、英国 (67)、瑞典 (63)。</p>
+<h3 id="1-2-全球影响力最大的-10-个事件"><a href="#1-2-全球影响力最大的-10-个事件" class="headerlink" title="1.2 全球影响力最大的 10 个事件"></a>1.2 全球影响力最大的 10 个事件</h3><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>事件</th>
+<th>类别</th>
+<th>核心域</th>
+<th>覆盖位置数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-02-07</td>
+<td>ChatGPT 漫画头像潮在全球走红</td>
+<td>其他</td>
+<td>chatgpt.com</td>
+<td>210</td>
+</tr>
+<tr>
+<td>2026-07-25</td>
+<td>ChatGPT、Codex 和 API 全球范围中断</td>
+<td>其他</td>
+<td>openai.com</td>
+<td>192</td>
+</tr>
+<tr>
+<td>2026-05-30</td>
+<td>欧冠决赛：巴黎圣日耳曼点球战胜阿森纳</td>
+<td>运动</td>
+<td>uefa.com 等</td>
+<td>104</td>
+</tr>
+<tr>
+<td>2026-02-28</td>
+<td>美以袭击伊朗，哈梅内伊遇难</td>
+<td>政治</td>
+<td>aljazeera.com, cnn.com 等</td>
+<td>90</td>
+</tr>
+<tr>
+<td>2026-08-21</td>
+<td>2026-27 赛季英超开幕周末</td>
+<td>运动</td>
+<td>premierleague.com 等</td>
+<td>90</td>
+</tr>
+<tr>
+<td>2026-11-04</td>
+<td>美国中期选举：民主党赢得两院</td>
+<td>政治</td>
+<td>cnn.com, foxnews.com 等</td>
+<td>86</td>
+</tr>
+<tr>
+<td>2026-11-21</td>
+<td>国际比赛日后英超回归</td>
+<td>运动</td>
+<td>premierleague.com 等</td>
+<td>80</td>
+</tr>
+<tr>
+<td>2026-01-03</td>
+<td>美国袭击加拉加斯抓获马杜罗</td>
+<td>政治</td>
+<td>cnn.com, bbc.com 等</td>
+<td>75</td>
+</tr>
+<tr>
+<td>2026-05-28</td>
+<td>GitLens 18.0 for VS Code 发布</td>
+<td>其他</td>
+<td>gitkraken.com</td>
+<td>72</td>
+</tr>
+<tr>
+<td>2026-01-28</td>
+<td>欧冠联赛阶段最后一夜 18 场同开</td>
+<td>运动</td>
+<td>uefa.com</td>
+<td>69</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>方法</strong>：基于 1.1.1.1 解析器匿名 DNS 查询，统计各域在多少位置成为热门，按类别设定最低位置数阈值，合并同一事件相关域，人工标注事件归因。</p>
+</blockquote>
+<hr>
+<h2 id="2-最能撼动互联网的事件"><a href="#2-最能撼动互联网的事件" class="headerlink" title="2. 最能撼动互联网的事件"></a>2. 最能撼动互联网的事件</h2><h3 id="2-1-选举：相对变化-vs-绝对流量"><a href="#2-1-选举：相对变化-vs-绝对流量" class="headerlink" title="2.1 选举：相对变化 vs 绝对流量"></a>2.1 选举：相对变化 vs 绝对流量</h3><h4 id="新闻网站-DNS-查询增幅-TOP-10（相对变化）"><a href="#新闻网站-DNS-查询增幅-TOP-10（相对变化）" class="headerlink" title="新闻网站 DNS 查询增幅 TOP 10（相对变化）"></a>新闻网站 DNS 查询增幅 TOP 10（相对变化）</h4><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>位置</th>
+<th>选举</th>
+<th>日期</th>
+<th>增幅</th>
+<th>峰值时刻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>泰国</td>
+<td>议会选举</td>
+<td>2月8日</td>
+<td><strong>+1652.7%</strong></td>
+<td>投票后 3 小时</td>
+</tr>
+<tr>
+<td>2</td>
+<td>新西兰</td>
+<td>议会选举</td>
+<td>11月7日</td>
+<td>+354.7%</td>
+<td>投票后 4 小时</td>
+</tr>
+<tr>
+<td>3</td>
+<td>哥伦比亚</td>
+<td>总统选举首轮</td>
+<td>5月31日</td>
+<td>+342.5%</td>
+<td>投票后 1 小时</td>
+</tr>
+<tr>
+<td>4</td>
+<td>哥斯达黎加</td>
+<td>总统选举</td>
+<td>2月1日</td>
+<td>+340%</td>
+<td>投票后 3 小时</td>
+</tr>
+<tr>
+<td>5</td>
+<td>冰岛</td>
+<td>公投</td>
+<td>8月29日</td>
+<td>+309.9%</td>
+<td>投票后 2 小时</td>
+</tr>
+</tbody></table>
+<h4 id="Web-流量变动-TOP-10（相对变化）"><a href="#Web-流量变动-TOP-10（相对变化）" class="headerlink" title="Web 流量变动 TOP 10（相对变化）"></a>Web 流量变动 TOP 10（相对变化）</h4><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>位置</th>
+<th>选举</th>
+<th>日期</th>
+<th>增幅</th>
+<th>峰值时刻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>匈牙利</td>
+<td>议会选举</td>
+<td>4月12日</td>
+<td>+68.2%</td>
+<td>投票后 5 小时</td>
+</tr>
+<tr>
+<td>2</td>
+<td>以色列</td>
+<td>议会选举</td>
+<td>10月27日</td>
+<td>+54.3%</td>
+<td>投票后 5 小时</td>
+</tr>
+<tr>
+<td>3</td>
+<td>尼泊尔</td>
+<td>议会选举</td>
+<td>3月5日</td>
+<td>+46.1%</td>
+<td>投票后 11h45m</td>
+</tr>
+<tr>
+<td>4</td>
+<td>泰国</td>
+<td>议会选举</td>
+<td>2月8日</td>
+<td>+31.6%</td>
+<td>投票后 1 小时</td>
+</tr>
+<tr>
+<td>5</td>
+<td>孟加拉国</td>
+<td>议会选举</td>
+<td>2月12日</td>
+<td><strong>−30%</strong></td>
+<td>投票后 1h30m</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>洞察</strong>：美国中期选举绝对流量最大，但相对增幅不入前 10——因美国新闻站日常基数极大。单时区小国选举夜全国同步关注，相对增幅更夸张。</p>
+</blockquote>
+<h3 id="2-2-重大新闻流量峰值-TOP-10"><a href="#2-2-重大新闻流量峰值-TOP-10" class="headerlink" title="2.2 重大新闻流量峰值 TOP 10"></a>2.2 重大新闻流量峰值 TOP 10</h3><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>日期</th>
+<th>事件</th>
+<th>流量增幅</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>11月3日</td>
+<td>美国中期选举：民主党赢得两院</td>
+<td><strong>+94.7%</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2月28日</td>
+<td>美以袭伊朗引发战争，哈梅内伊死讯证实</td>
+<td>+33.2%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4月7日</td>
+<td>美伊同意两周停火，巴基斯坦斡旋</td>
+<td>+18.6%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2月24日</td>
+<td>特朗普发表国情咨文</td>
+<td>+18.4%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3月9日</td>
+<td>伊朗任命穆杰塔巴·哈梅内伊为新最高领袖</td>
+<td>+13.2%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6月8日</td>
+<td>伊以休战后首次交火后停止袭击</td>
+<td>+11.6%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>6月14日</td>
+<td>美伊达成结束战争协议，霍尔木兹海峡重开</td>
+<td>+9%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>3月21日</td>
+<td>伊朗导弹击中以色列核设施附近</td>
+<td>+8.7%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>8月30日</td>
+<td>尼泊尔/西藏山洪，死超千人、数百印人失踪</td>
+<td>+8.1%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>10月31日</td>
+<td>欧洲 Z 世代抗议：法兰克福、海牙、法国骚乱</td>
+<td>+6.5%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>中东冲突（美伊对抗、伊以交火）贯穿全年，占据前 10 席位的 6 个。</p>
+</blockquote>
+<h3 id="2-3-体育决赛流量影响-TOP-10"><a href="#2-3-体育决赛流量影响-TOP-10" class="headerlink" title="2.3 体育决赛流量影响 TOP 10"></a>2.3 体育决赛流量影响 TOP 10</h3><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>决赛</th>
+<th>项目</th>
+<th>对阵</th>
+<th>日期</th>
+<th>参赛国数</th>
+<th>全球人类流量变动占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>世界杯决赛</strong></td>
+<td>足球</td>
+<td>阿根廷 vs 西班牙</td>
+<td>7月19日</td>
+<td>47</td>
+<td><strong>3.99%</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>美网男单决赛</td>
+<td>网球</td>
+<td>谢尔顿 vs 兹维列夫</td>
+<td>9月13日</td>
+<td>34</td>
+<td>1.19%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>欧冠决赛</td>
+<td>足球</td>
+<td>阿森纳 vs 巴黎圣日耳曼</td>
+<td>5月30日</td>
+<td>14</td>
+<td>0.95%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>世界大赛第 5 场</td>
+<td>棒球</td>
+<td>酿酒人 vs 光芒</td>
+<td>10月29日</td>
+<td>1</td>
+<td>0.93%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>法网男单决赛</td>
+<td>网球</td>
+<td>兹维列夫 vs 科博利</td>
+<td>6月7日</td>
+<td>33</td>
+<td>0.84%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>NBA 总决赛 G3</td>
+<td>篮球</td>
+<td>马刺 vs 尼克斯</td>
+<td>6月9日</td>
+<td>1</td>
+<td>0.82%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>超级碗</td>
+<td>橄榄球</td>
+<td>海鹰 vs 爱国者</td>
+<td>2月8日</td>
+<td>1</td>
+<td>0.72%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>世界大赛第 4 场</td>
+<td>棒球</td>
+<td>酿酒人 vs 光芒</td>
+<td>10月28日</td>
+<td>1</td>
+<td>0.66%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>澳网女单决赛</td>
+<td>网球</td>
+<td>雷巴金娜 vs 萨巴伦卡</td>
+<td>1月31日</td>
+<td>39</td>
+<td>0.49%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>NCAA 男篮决赛</td>
+<td>篮球</td>
+<td>康大 vs 密歇根</td>
+<td>4月7日</td>
+<td>1</td>
+<td>0.46%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>世界杯决赛影响力是第 2 名的 <strong>3.4 倍</strong>，47 个参赛国同步收看。</p>
+</blockquote>
+<hr>
+<h2 id="3-Web-深度解析：三大标志性事件"><a href="#3-Web-深度解析：三大标志性事件" class="headerlink" title="3. Web 深度解析：三大标志性事件"></a>3. Web 深度解析：三大标志性事件</h2><h3 id="3-1-2026-世界杯：电视-vs-流媒体的流量分野"><a href="#3-1-2026-世界杯：电视-vs-流媒体的流量分野" class="headerlink" title="3.1 2026 世界杯：电视 vs 流媒体的流量分野"></a>3.1 2026 世界杯：电视 vs 流媒体的流量分野</h3><table>
+<thead>
+<tr>
+<th>观看方式</th>
+<th>覆盖位置</th>
+<th>比赛场次</th>
+<th>最低平均流量</th>
+<th>最高平均流量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>电视观看</td>
+<td>44</td>
+<td>90</td>
+<td>1.09×</td>
+<td>1.24×</td>
+</tr>
+<tr>
+<td>流媒体观看</td>
+<td>8</td>
+<td>17</td>
+<td><strong>3.01×</strong></td>
+<td><strong>3.87×</strong></td>
+</tr>
+</tbody></table>
+<p><strong>两种观看模式</strong>：</p>
+<ul>
+<li><strong>电视观看国</strong>（多数）：比赛进行时流量<strong>下降</strong>（球迷放下手机），中场休息流量<strong>骤升</strong></li>
+<li><strong>流媒体观看国</strong>（阿尔及利亚、突尼斯、约旦等）：比赛全程流量<strong>高于常态</strong>，仅中场休息下降</li>
+</ul>
+<blockquote>
+<p>伊朗为特例：基线极低，因正从断网中恢复。</p>
+</blockquote>
+<h3 id="3-2-8月12日-日全食：月影下的互联网静默"><a href="#3-2-8月12日-日全食：月影下的互联网静默" class="headerlink" title="3.2 8月12日 日全食：月影下的互联网静默"></a>3.2 8月12日 日全食：月影下的互联网静默</h3><p>日全食从北极扫过格陵兰、冰岛、西班牙北部，西欧大部现深偏食。</p>
+<p><strong>最大流量降幅（食甚时刻）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>时间 (UTC)</th>
+<th>流量变化</th>
+<th>遮蔽率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>冰岛</td>
+<td>17:45</td>
+<td><strong>−46.7%</strong></td>
+<td>96%</td>
+</tr>
+<tr>
+<td>西班牙</td>
+<td>18:30</td>
+<td>−35.7%</td>
+<td>89%</td>
+</tr>
+<tr>
+<td>葡萄牙</td>
+<td>18:30</td>
+<td>−28.6%</td>
+<td>91%</td>
+</tr>
+<tr>
+<td>法国</td>
+<td>18:15</td>
+<td>−24.3%</td>
+<td>84%</td>
+</tr>
+<tr>
+<td>爱尔兰</td>
+<td>18:10</td>
+<td>−23.2%</td>
+<td>94%</td>
+</tr>
+<tr>
+<td>英国</td>
+<td>18:10</td>
+<td>−22.3%</td>
+<td>90%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>人们走出户外观测，手机放下，互联网流量随月影同步下降。</p>
+</blockquote>
+<h3 id="3-3-GTA-VI-发布：时区接力的-DNS-风暴"><a href="#3-3-GTA-VI-发布：时区接力的-DNS-风暴" class="headerlink" title="3.3 GTA VI 发布：时区接力的 DNS 风暴"></a>3.3 GTA VI 发布：时区接力的 DNS 风暴</h3><p>11月19日当地午夜逐时区解锁，<strong>Rockstar 在线服务 (prod.ros/prod.cloud) DNS 查询峰值</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>时区</th>
+<th>代表位置</th>
+<th>峰值倍数</th>
+<th>UTC 时间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UTC+11</td>
+<td>新喀里多尼亚/所罗门群岛</td>
+<td><strong>11.2×</strong></td>
+<td>11月18日 13:00</td>
+</tr>
+<tr>
+<td>UTC−5</td>
+<td>美/加/哥伦比亚</td>
+<td>9.3×</td>
+<td>11月19日 05:00</td>
+</tr>
+<tr>
+<td>UTC+13</td>
+<td>新西兰/托克劳/汤加</td>
+<td>8.2×</td>
+<td>11月18日 11:00</td>
+</tr>
+<tr>
+<td>UTC+0</td>
+<td>英国/爱尔兰/加纳</td>
+<td>7.1×</td>
+<td>11月19日 00:00</td>
+</tr>
+<tr>
+<td>UTC+1</td>
+<td>德国/法国/荷兰</td>
+<td>5.3×</td>
+<td>11月18日 23:00</td>
+</tr>
+<tr>
+<td>UTC+8</td>
+<td><strong>中国/香港/新加坡/菲律宾</strong></td>
+<td><strong>5.0×</strong></td>
+<td>11月18日 16:00</td>
+</tr>
+</tbody></table>
+<p><strong>PS5 下载 (gst.prod) 反直觉</strong>：多数时区<strong>未在午夜峰值</strong>，而是提前数小时（如新西兰提前 4 小时达 14.8×）——玩家预载。</p>
+<blockquote>
+<p>伊朗 (UTC+3:30) 采用美东解锁时间 (UTC−5 午夜)，Rockstar 服务从 1.3× 跃至 7.5×——伊朗无官方商店，玩家用美区账号。</p>
+</blockquote>
+<hr>
+<h2 id="4-机器人与-AI：自动化流量的崛起"><a href="#4-机器人与-AI：自动化流量的崛起" class="headerlink" title="4. 机器人与 AI：自动化流量的崛起"></a>4. 机器人与 AI：自动化流量的崛起</h2><h3 id="4-1-机器人已成多数"><a href="#4-1-机器人已成多数" class="headerlink" title="4.1 机器人已成多数"></a>4.1 机器人已成多数</h3><ul>
+<li><strong>HTML 请求中 59.8% 来自机器人</strong>（2026-12-10 当周 7 天平均）</li>
+<li><strong>人类流量 +27%**，</strong>机器人流量 +94%**（2026-01-12 起固定站点对比）</li>
+<li>机器人成多数因<strong>增速更快</strong>，非人类减少</li>
+</ul>
+<h3 id="4-2-经验证机器人运营商份额变化（Q4-vs-Q1）"><a href="#4-2-经验证机器人运营商份额变化（Q4-vs-Q1）" class="headerlink" title="4.2 经验证机器人运营商份额变化（Q4 vs Q1）"></a>4.2 经验证机器人运营商份额变化（Q4 vs Q1）</h3><table>
+<thead>
+<tr>
+<th>运营商</th>
+<th>11月占比</th>
+<th>变化 (pp)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Google</td>
+<td>26.1%</td>
+<td><strong>−8.7</strong></td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>16.0%</td>
+<td>−0.3</td>
+</tr>
+<tr>
+<td><strong>Anthropic</strong></td>
+<td>7.1%</td>
+<td><em>新增</em></td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td>6.2%</td>
+<td>−3.8</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>4.6%</td>
+<td>−1.2</td>
+</tr>
+<tr>
+<td><strong>Baidu</strong></td>
+<td>4.6%</td>
+<td><strong>+3.2</strong></td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>4.1%</td>
+<td>+2.3</td>
+</tr>
+<tr>
+<td>Parallel</td>
+<td>3.7%</td>
+<td><em>新增</em></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Google 份额显著下稀释，Anthropic/Parallel 等 AI 公司新进入榜单。</p>
+</blockquote>
+<h3 id="4-3-机器人用途结构变化（11月）"><a href="#4-3-机器人用途结构变化（11月）" class="headerlink" title="4.3 机器人用途结构变化（11月）"></a>4.3 机器人用途结构变化（11月）</h3><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>占比</th>
+<th>变化 (pp)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>搜索爬虫</strong></td>
+<td><strong>18.5%</strong></td>
+<td><strong>+10</strong></td>
+</tr>
+<tr>
+<td><strong>AI 训练爬虫</strong></td>
+<td><strong>17.5%</strong></td>
+<td>−2.8</td>
+</tr>
+<tr>
+<td>Googlebot*</td>
+<td>13.1%</td>
+<td>−6.9</td>
+</tr>
+<tr>
+<td>社交/链接预览</td>
+<td>11.5%</td>
+<td>+4.2</td>
+</tr>
+<tr>
+<td>SEO</td>
+<td>9.9%</td>
+<td>−2.6</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>搜索爬虫占比<strong>三倍增长</strong>，超越 AI 训练成为第一大用途。Googlebot 单独列示因双重用途（搜索+训练）。</p>
+</blockquote>
+<h3 id="4-4-AI-智能体：Claude-逆袭登顶"><a href="#4-4-AI-智能体：Claude-逆袭登顶" class="headerlink" title="4.4 AI 智能体：Claude 逆袭登顶"></a>4.4 AI 智能体：Claude 逆袭登顶</h3><table>
+<thead>
+<tr>
+<th>智能体</th>
+<th>Q4 占比</th>
+<th>变化 (pp)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Claude</strong></td>
+<td><strong>50.2%</strong></td>
+<td><strong>+46</strong></td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td>21.5%</td>
+<td>−30</td>
+</tr>
+<tr>
+<td>TikTok Spider</td>
+<td>9%</td>
+<td>−32</td>
+</tr>
+<tr>
+<td>Cloudsurf</td>
+<td>5%</td>
+<td>+5</td>
+</tr>
+<tr>
+<td>Muse</td>
+<td>5.9%</td>
+<td>+5.7</td>
+</tr>
+<tr>
+<td>Google-Agent</td>
+<td>3.9%</td>
+<td>+3.9</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>全年多次易主，Claude 9 月超越 ChatGPT 并保持领先。</p>
+</blockquote>
+<h3 id="4-5-智能体就绪度：网站主动适配-AI"><a href="#4-5-智能体就绪度：网站主动适配-AI" class="headerlink" title="4.5 智能体就绪度：网站主动适配 AI"></a>4.5 智能体就绪度：网站主动适配 AI</h3><p>前 20 万域名周度扫描（4月→11月）：</p>
+<table>
+<thead>
+<tr>
+<th>信号</th>
+<th>4月</th>
+<th>11月</th>
+<th>增长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>robots.txt</td>
+<td>78%</td>
+<td><strong>87%</strong></td>
+<td>+9.2pp</td>
+</tr>
+<tr>
+<td>站点地图</td>
+<td>62%</td>
+<td><strong>73%</strong></td>
+<td>+11pp</td>
+</tr>
+<tr>
+<td>内容信号</td>
+<td>4.0%</td>
+<td><strong>9.6%</strong></td>
+<td>+5.6pp</td>
+</tr>
+<tr>
+<td>API 目录</td>
+<td>0%</td>
+<td><strong>1.0%</strong></td>
+<td>+1pp</td>
+</tr>
+<tr>
+<td>MCP 服务器卡</td>
+<td>0.01%</td>
+<td><strong>0.80%</strong></td>
+<td>+0.79pp</td>
+</tr>
+<tr>
+<td>智能体技能</td>
+<td>0.11%</td>
+<td><strong>0.74%</strong></td>
+<td>+0.63pp</td>
+</tr>
+</tbody></table>
+<p><strong>行业差异显著</strong>（11月）：</p>
+<table>
+<thead>
+<tr>
+<th>行业</th>
+<th>robots.txt</th>
+<th>站点地图</th>
+<th>内容信号</th>
+<th>API目录</th>
+<th>MCP卡</th>
+<th>技能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AI 行业</strong></td>
+<td>91%</td>
+<td>89%</td>
+<td><strong>13%</strong></td>
+<td><strong>7.9%</strong></td>
+<td><strong>7.2%</strong></td>
+<td><strong>5.9%</strong></td>
+</tr>
+<tr>
+<td>电商</td>
+<td>95%</td>
+<td>84%</td>
+<td>9.4%</td>
+<td>0.58%</td>
+<td>0.46%</td>
+<td>0.43%</td>
+</tr>
+<tr>
+<td>论坛</td>
+<td>84%</td>
+<td>58%</td>
+<td><strong>22%</strong></td>
+<td>0.24%</td>
+<td>0.26%</td>
+<td>0.21%</td>
+</tr>
+<tr>
+<td>视频流媒体</td>
+<td>93%</td>
+<td>79%</td>
+<td>8.0%</td>
+<td>0.15%</td>
+<td>0.04%</td>
+<td>0%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>AI 公司自身最激进部署 MCP、Agent Skills 等新标准。</p>
+</blockquote>
+<hr>
+<h2 id="5-AI-模型采用：Cloudflare-AI-Gateway-视角"><a href="#5-AI-模型采用：Cloudflare-AI-Gateway-视角" class="headerlink" title="5. AI 模型采用：Cloudflare AI Gateway 视角"></a>5. AI 模型采用：Cloudflare AI Gateway 视角</h2><h3 id="5-1-模型作者请求占比（全年）"><a href="#5-1-模型作者请求占比（全年）" class="headerlink" title="5.1 模型作者请求占比（全年）"></a>5.1 模型作者请求占比（全年）</h3><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>作者</th>
+<th>占比</th>
+<th>1月</th>
+<th>11月</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>OpenAI</strong></td>
+<td><strong>40.7%</strong></td>
+<td>37.0%</td>
+<td>37.2%</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Google</strong></td>
+<td><strong>28.8%</strong></td>
+<td>45.0%</td>
+<td>23.3%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Anthropic</td>
+<td>9.0%</td>
+<td>3.0%</td>
+<td>8.7%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DeepSeek</td>
+<td>5.9%</td>
+<td>5.7%</td>
+<td>5.6%</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>TypeSafe AI</strong></td>
+<td><strong>5.8%</strong></td>
+<td>0%</td>
+<td><strong>17.5%</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Meta</td>
+<td>3.3%</td>
+<td>3.8%</td>
+<td>2.5%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Google 份额大幅流失，TypeSafe AI (Jev 模型) 异军突起。</p>
+</blockquote>
+<h3 id="5-2-单模型-TOP-10（全年请求占比）"><a href="#5-2-单模型-TOP-10（全年请求占比）" class="headerlink" title="5.2 单模型 TOP 10（全年请求占比）"></a>5.2 单模型 TOP 10（全年请求占比）</h3><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>模型</th>
+<th>作者</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>GPT-4o mini</td>
+<td>OpenAI</td>
+<td>7.0%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gemini 2.5 Flash-Lite</td>
+<td>Google</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>GPT-6 Luna</strong></td>
+<td>OpenAI</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Gemini 3.1 Flash-Lite</strong></td>
+<td>Google</td>
+<td>5.8%</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Jev</strong></td>
+<td>TypeSafe AI</td>
+<td>5.7%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>GPT-5 nano</td>
+<td>OpenAI</td>
+<td>4.2%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>GPT-5.6 Luna</td>
+<td>OpenAI</td>
+<td>3.9%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Gemini 2.5 Flash</td>
+<td>Google</td>
+<td>3.7%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Gemini 3 Flash</td>
+<td>Google</td>
+<td>3.4%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Claude Opus 5</td>
+<td>Anthropic</td>
+<td>2.9%</td>
+</tr>
+</tbody></table>
+<h3 id="5-3-月度冠军更迭"><a href="#5-3-月度冠军更迭" class="headerlink" title="5.3 月度冠军更迭"></a>5.3 月度冠军更迭</h3><table>
+<thead>
+<tr>
+<th>月份</th>
+<th>冠军模型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1-2月</td>
+<td>Gemini 2.5 Flash-Lite</td>
+</tr>
+<tr>
+<td>3月</td>
+<td>GPT-4o mini</td>
+</tr>
+<tr>
+<td>4-7月</td>
+<td>text-embedding-3-small</td>
+</tr>
+<tr>
+<td>8月</td>
+<td>Claude Opus 5</td>
+</tr>
+<tr>
+<td>9月</td>
+<td>GPT-5.6 Luna</td>
+</tr>
+<tr>
+<td>10-11月</td>
+<td><strong>GPT-6 Luna</strong></td>
+</tr>
+</tbody></table>
+<h3 id="5-4-最快采用模型（发布至达阈值天数）"><a href="#5-4-最快采用模型（发布至达阈值天数）" class="headerlink" title="5.4 最快采用模型（发布至达阈值天数）"></a>5.4 最快采用模型（发布至达阈值天数）</h3><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>模型</th>
+<th>作者</th>
+<th>天数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>DeepSeek Flash</strong></td>
+<td>DeepSeek</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>DeepSeek V4 Flash</td>
+<td>DeepSeek</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>GPT-6 Luna</strong></td>
+<td>OpenAI</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Jev</strong></td>
+<td>TypeSafe AI</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Claude Haiku 5.5</td>
+<td>Anthropic</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6-13</td>
+<td>GPT-6 Sol, GPT-6.1 Sol, Claude Opus 5.5, Clef (CF), DeepSeek V4.1 Flash, Gemini 3.5 Flash-Lite, GPT-5.6 Sol, muse-ember</td>
+<td>—</td>
+<td>4-5</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>DeepSeek 与 OpenAI 新模型采用极快（1-2 天）</strong>，TypeSafe AI 的 Jev 同级。</p>
+</blockquote>
+<h3 id="5-5-采用矩阵：账户覆盖-vs-单账户用量（11月-TOP-10）"><a href="#5-5-采用矩阵：账户覆盖-vs-单账户用量（11月-TOP-10）" class="headerlink" title="5.5 采用矩阵：账户覆盖 vs 单账户用量（11月 TOP 10）"></a>5.5 采用矩阵：账户覆盖 vs 单账户用量（11月 TOP 10）</h3><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>作者</th>
+<th>使用账户占比</th>
+<th>单账户请求指数(首位=100)</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Llama 3.3 70B FP8 Fast</td>
+<td>Meta</td>
+<td><strong>16.6%</strong></td>
+<td>1</td>
+<td>广泛尝试</td>
+</tr>
+<tr>
+<td>Claude Haiku 5.5</td>
+<td>Anthropic</td>
+<td>14.4%</td>
+<td>12</td>
+<td>首选</td>
+</tr>
+<tr>
+<td>Claude Sonnet 5.5</td>
+<td>Anthropic</td>
+<td>13.6%</td>
+<td>4</td>
+<td>首选</td>
+</tr>
+<tr>
+<td>gpt-oss-120b</td>
+<td>OpenAI</td>
+<td>12.1%</td>
+<td>6</td>
+<td>广泛尝试</td>
+</tr>
+<tr>
+<td>Claude Opus 5.5</td>
+<td>Anthropic</td>
+<td>10.7%</td>
+<td>9</td>
+<td>首选</td>
+</tr>
+<tr>
+<td><strong>GPT-6 Luna</strong></td>
+<td>OpenAI</td>
+<td>9.7%</td>
+<td><strong>85</strong></td>
+<td><strong>首选</strong></td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>DeepSeek</td>
+<td>9.5%</td>
+<td>14</td>
+<td>首选</td>
+</tr>
+<tr>
+<td>Gemma 4 26B</td>
+<td>Google</td>
+<td>9.3%</td>
+<td>8</td>
+<td>广泛尝试</td>
+</tr>
+<tr>
+<td>gpt-oss-20b</td>
+<td>OpenAI</td>
+<td>8.8%</td>
+<td>5</td>
+<td>广泛尝试</td>
+</tr>
+<tr>
+<td><strong>Jev</strong></td>
+<td>TypeSafe AI</td>
+<td>8.6%</td>
+<td><strong>88</strong></td>
+<td><strong>首选</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>GPT-6 Luna 与 Jev</strong>：「首选」象限——账户多且单账户用量极大，承担核心生产流量。</p>
+</blockquote>
+<hr>
+<h2 id="6-网络基础设施：格局重塑"><a href="#6-网络基础设施：格局重塑" class="headerlink" title="6. 网络基础设施：格局重塑"></a>6. 网络基础设施：格局重塑</h2><h3 id="6-1-顶级网络更替"><a href="#6-1-顶级网络更替" class="headerlink" title="6.1 顶级网络更替"></a>6.1 顶级网络更替</h3><ul>
+<li><strong>234 个领先网络中，205 个守住第一</strong>，170 个变化 &lt;5pp</li>
+<li><strong>约 12% 国家/地区出现新顶级网络</strong></li>
+<li><strong>29 个网络升至第一</strong>，Starlink 领跑</li>
+</ul>
+<p><strong>Starlink 夺冠 TOP 5</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>期初</th>
+<th>期末</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>福克兰群岛</td>
+<td>0%</td>
+<td><strong>70%</strong></td>
+</tr>
+<tr>
+<td>圣赫勒拿群岛</td>
+<td>0%</td>
+<td>52%</td>
+</tr>
+<tr>
+<td>中非共和国</td>
+<td>0%</td>
+<td>46%</td>
+</tr>
+<tr>
+<td>北马里亚纳群岛</td>
+<td>21% (PTI)</td>
+<td>64%</td>
+</tr>
+<tr>
+<td>美属萨摩亚</td>
+<td>32%</td>
+<td>66%</td>
+</tr>
+</tbody></table>
+<p><strong>失去第一 TOP 5</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>原第一</th>
+<th>期初</th>
+<th>期末</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>福克兰群岛</td>
+<td>Sure South Atlantic</td>
+<td>100%</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>圣赫勒拿群岛</td>
+<td>Sure South Atlantic</td>
+<td>100%</td>
+<td>48%</td>
+</tr>
+<tr>
+<td>北马里亚纳群岛</td>
+<td><strong>Starlink</strong></td>
+<td>79%</td>
+<td>35%</td>
+</tr>
+<tr>
+<td>伊朗</td>
+<td>Iran Cell</td>
+<td>69%</td>
+<td>37%</td>
+</tr>
+<tr>
+<td>中非共和国</td>
+<td>Orange Centreafrique</td>
+<td>64%</td>
+<td>33%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>北马里亚纳群岛罕见「Starlink 失守」——被 PTI Pacifica 反超。</p>
+</blockquote>
+<h3 id="6-2-典型国家-地区竞争图景"><a href="#6-2-典型国家-地区竞争图景" class="headerlink" title="6.2 典型国家/地区竞争图景"></a>6.2 典型国家/地区竞争图景</h3><table>
+<thead>
+<tr>
+<th>国家/地区</th>
+<th>关键变化</th>
+<th>胜者</th>
+<th>性能对比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>库克群岛</strong></td>
+<td>Starlink 47%→62%，超越有线 Telecom</td>
+<td>Starlink</td>
+<td>速度/延迟双优</td>
+</tr>
+<tr>
+<td><strong>圭亚那</strong></td>
+<td>垄断商 GTT 58%→45%，ENet 追至 1/3</td>
+<td>ENet 挑战者</td>
+<td>ENet 速度测试更快</td>
+</tr>
+<tr>
+<td><strong>葡萄牙/西班牙</strong></td>
+<td>罗马尼亚运营商 Digi 增长最快</td>
+<td>Digi 挑战者</td>
+<td>西班牙 Digi 略快；葡萄牙 Digi 慢于 MEO</td>
+</tr>
+<tr>
+<td><strong>非洲 9 国</strong></td>
+<td>CanalBox (家庭光纤) 7 国胜 Starlink</td>
+<td>CanalBox</td>
+<td>带宽更高、延迟更低</td>
+</tr>
+<tr>
+<td><strong>纳米比亚</strong></td>
+<td>国有 MTC/Telecom 与私营 Paratus 三足鼎立</td>
+<td>Paratus 增幅最大</td>
+<td>Paratus 8.9Mbps/62ms 领先</td>
+</tr>
+<tr>
+<td><strong>苏丹</strong></td>
+<td>Zain 移动 22%→36% 超越 Starlink</td>
+<td>Zain</td>
+<td>Starlink 延迟低但带宽相当</td>
+</tr>
+<tr>
+<td><strong>巴基斯坦</strong></td>
+<td>私营光纤 Cybernet 超越国有 PTCL 家宽</td>
+<td>Cybernet</td>
+<td>延迟显著更低</td>
+</tr>
+<tr>
+<td><strong>基里巴斯</strong></td>
+<td>新海缆后 ATHKL 13%→18%，Starlink 仍 81%</td>
+<td>Starlink</td>
+<td>Starlink 带宽高、延迟约半</td>
+</tr>
+<tr>
+<td><strong>图瓦卢</strong></td>
+<td>新海缆 Vaka 后 Tuvalu Telecom 追平 49.8%</td>
+<td>持平</td>
+<td>延迟持平，带宽 Starlink 略优</td>
+</tr>
+</tbody></table>
+<h3 id="6-3-Starlink-全年扩张全景"><a href="#6-3-Starlink-全年扩张全景" class="headerlink" title="6.3 Starlink 全年扩张全景"></a>6.3 Starlink 全年扩张全景</h3><p><strong>2026 新增 41 个位置</strong>（从零流量到有份额），TOP 10：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>最终占比</th>
+<th>首个请求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>福克兰群岛</td>
+<td>70%</td>
+<td>1月20日</td>
+</tr>
+<tr>
+<td>圣赫勒拿群岛</td>
+<td>52%</td>
+<td>5月1日</td>
+</tr>
+<tr>
+<td>瓦利斯和富图纳</td>
+<td>50%</td>
+<td>5月1日</td>
+</tr>
+<tr>
+<td>中非共和国</td>
+<td>46%</td>
+<td>2月19日</td>
+</tr>
+<tr>
+<td>厄立特里亚</td>
+<td>43%</td>
+<td>3月30日</td>
+</tr>
+</tbody></table>
+<p><strong>增速最快（已有基数前提）TOP 10</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>增长倍数</th>
+<th>占比变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>巴布亚新几内亚</td>
+<td><strong>32×</strong></td>
+<td>0.4%→11%</td>
+</tr>
+<tr>
+<td>塔吉克斯坦</td>
+<td>31×</td>
+<td>0.6%→8%</td>
+</tr>
+<tr>
+<td>阿联酋</td>
+<td>26×</td>
+<td>&lt;0.1%→0.3%</td>
+</tr>
+<tr>
+<td>韩国</td>
+<td>9.0×</td>
+<td>&lt;0.1%→&lt;0.1%</td>
+</tr>
+<tr>
+<td>以色列</td>
+<td>6.8×</td>
+<td>&lt;0.1%→0.1%</td>
+</tr>
+</tbody></table>
+<p><strong>现已在 114 国/地区跻身前 5 网络，其中 14 个位居第一</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>占比</th>
+<th>排名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>圣巴泰勒米</td>
+<td>90%</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>基里巴斯</td>
+<td>81%</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>福克兰群岛</td>
+<td>70%</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>瑙鲁</td>
+<td>67%</td>
+<td>#1</td>
+</tr>
+<tr>
+<td>纽埃</td>
+<td>65%</td>
+<td>#1</td>
+</tr>
+</tbody></table>
+<p><strong>性能规律</strong>：在本地互联网最慢的 1/3 地区，Starlink <strong>带宽胜 45/55、延迟胜 46/55</strong>；在最快 1/3 地区，<strong>几乎全败</strong>（仅负载延迟例外）。</p>
+<h3 id="6-4-IPv4-流量集中度与新增地址空间"><a href="#6-4-IPv4-流量集中度与新增地址空间" class="headerlink" title="6.4 IPv4 流量集中度与新增地址空间"></a>6.4 IPv4 流量集中度与新增地址空间</h3><ul>
+<li><strong>96 个网络承载 50% 全球请求</strong></li>
+<li>最大 ASN：Amazon (AS16509) 4.3%、Microsoft (AS8075) 3.0%、Amazon (AS14618) 2.9%、Google (AS396982) 2.6%</li>
+</ul>
+<p><strong>2026 新增活跃 /20 地址块贡献TOP</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>网络</th>
+<th>ASN</th>
+<th>新地址空间请求占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Microsoft</td>
+<td>8075</td>
+<td><strong>12.2%</strong></td>
+</tr>
+<tr>
+<td>Google</td>
+<td>396982</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>Alibaba US</td>
+<td>45102</td>
+<td>3.8%</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>16509</td>
+<td>3.2%</td>
+</tr>
+<tr>
+<td>GoCodeIT</td>
+<td>62513</td>
+<td>3.2%</td>
+</tr>
+</tbody></table>
+<p><strong>新地址空间依赖度最高的国家/地区</strong>（客户端 IP 地理位置）：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>请求占比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新西兰</td>
+<td><strong>18.3%</strong></td>
+</tr>
+<tr>
+<td>加纳</td>
+<td>17.8%</td>
+</tr>
+<tr>
+<td>新加坡</td>
+<td>13.8%</td>
+</tr>
+<tr>
+<td>肯尼亚</td>
+<td>13.3%</td>
+</tr>
+<tr>
+<td>丹麦</td>
+<td>12.2%</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>云/托管/VPN 流量归属服务器所在地，非用户所在地。</p>
+</blockquote>
+<hr>
+<h2 id="7-互联网中断：137-次离线事件"><a href="#7-互联网中断：137-次离线事件" class="headerlink" title="7. 互联网中断：137 次离线事件"></a>7. 互联网中断：137 次离线事件</h2><h3 id="7-1-成因分布"><a href="#7-1-成因分布" class="headerlink" title="7.1 成因分布"></a>7.1 成因分布</h3><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>次数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政府指令</td>
+<td><strong>40</strong></td>
+</tr>
+<tr>
+<td>停电</td>
+<td><strong>37</strong></td>
+</tr>
+<tr>
+<td>技术问题</td>
+<td>16</td>
+</tr>
+<tr>
+<td>军事行动</td>
+<td>12</td>
+</tr>
+<tr>
+<td>未知</td>
+<td>12</td>
+</tr>
+<tr>
+<td>天气</td>
+<td>11</td>
+</tr>
+<tr>
+<td>电缆切断</td>
+<td>9</td>
+</tr>
+</tbody></table>
+<p><strong>中断最多位置</strong>：伊拉克 (26)、苏丹 (10)、乌克兰 (8)、俄罗斯 (8)、古巴 (7)</p>
+<h3 id="7-2-已结束最长中断-TOP-10"><a href="#7-2-已结束最长中断-TOP-10" class="headerlink" title="7.2 已结束最长中断 TOP 10"></a>7.2 已结束最长中断 TOP 10</h3><table>
+<thead>
+<tr>
+<th>中断</th>
+<th>地点</th>
+<th>原因</th>
+<th>时间</th>
+<th>时长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>军事行动期间伊朗断网</td>
+<td>伊朗</td>
+<td>政府指令</td>
+<td>2/28–5/26</td>
+<td><strong>87 天</strong></td>
+</tr>
+<tr>
+<td>伊朗袭击 AWS 数据中心</td>
+<td>AWS me-central-1</td>
+<td>军事行动</td>
+<td>3/31–4/30</td>
+<td>31 天</td>
+</tr>
+<tr>
+<td>抗议期间 IPv6 先行丢失</td>
+<td>伊朗</td>
+<td>政府指令</td>
+<td>1/8–1/31</td>
+<td>23 天</td>
+</tr>
+<tr>
+<td>风暴袭击葡萄牙</td>
+<td>葡萄牙</td>
+<td>天气</td>
+<td>1/28–2/17</td>
+<td>21 天</td>
+</tr>
+<tr>
+<td>卢甘斯克电话大楼无人机袭击</td>
+<td>俄罗斯</td>
+<td>军事行动</td>
+<td>10/20–11/1</td>
+<td>12 天</td>
+</tr>
+</tbody></table>
+<h3 id="7-3-三大趋势合计-102-137-次"><a href="#7-3-三大趋势合计-102-137-次" class="headerlink" title="7.3 三大趋势合计 102/137 次"></a>7.3 三大趋势合计 102/137 次</h3><ol>
+<li><strong>电网瘫痪 → 互联网中断</strong>：30 个位置，41 次，24 次全国性；含 11 次风暴/台风/地震/洪水诱发</li>
+<li><strong>冲击基础设施的冲突</strong>：俄乌战争（电网袭击、数据中心/网络机房直击）、中东（伊朗袭 AWS me-central-1 致 31 天中断）</li>
+<li><strong>伊朗的整年断网</strong>：政府指令类 40 次中断，<strong>伊朗独占 2 次超长（87 天 + 23 天）</strong>，伊拉克/苏丹考试断网合计 62 小时</li>
+</ol>
+<hr>
+<h2 id="8-安全性：后量子、路由安全、CVE-爆发"><a href="#8-安全性：后量子、路由安全、CVE-爆发" class="headerlink" title="8. 安全性：后量子、路由安全、CVE 爆发"></a>8. 安全性：后量子、路由安全、CVE 爆发</h2><h3 id="8-1-后量子加密采用"><a href="#8-1-后量子加密采用" class="headerlink" title="8.1 后量子加密采用"></a>8.1 后量子加密采用</h3><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>2026-01-05</th>
+<th>2026-11-30</th>
+<th>增长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发往 Cloudflare 人类 HTTPS 请求中 PQ 占比</td>
+<td><strong>59%</strong></td>
+<td><strong>73%</strong></td>
+<td>+14pp</td>
+</tr>
+<tr>
+<td>客户源服务器支持 PQ 密钥交换占比</td>
+<td><strong>9%</strong></td>
+<td><strong>30%</strong></td>
+<td>+21pp</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Cloudflare 将全面后量子期限提前至 2027 年。</p>
+</blockquote>
+<h3 id="8-2-RPKI-路由安全"><a href="#8-2-RPKI-路由安全" class="headerlink" title="8.2 RPKI 路由安全"></a>8.2 RPKI 路由安全</h3><p><strong>ASPA 部署（条目数）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>RIR</th>
+<th>2026-01-01</th>
+<th>2026-12-01</th>
+<th>增长</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RIPE NCC</td>
+<td>415</td>
+<td><strong>2,272</strong></td>
+<td>5.5×</td>
+</tr>
+<tr>
+<td>ARIN</td>
+<td>40</td>
+<td><strong>888</strong></td>
+<td>22×</td>
+</tr>
+<tr>
+<td>APNIC</td>
+<td>34</td>
+<td><strong>849</strong></td>
+<td>25×</td>
+</tr>
+<tr>
+<td>LACNIC</td>
+<td>47</td>
+<td>383</td>
+<td>8×</td>
+</tr>
+<tr>
+<td>AFRINIC</td>
+<td>2</td>
+<td>3</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>ROA 覆盖率</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>协议</th>
+<th>1月1日</th>
+<th>12月1日</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IPv4 全球</td>
+<td>59.1%</td>
+<td><strong>70.7%</strong></td>
+</tr>
+<tr>
+<td>IPv6 全球</td>
+<td>63.1%</td>
+<td><strong>82.3%</strong></td>
+</tr>
+<tr>
+<td><strong>IPv4 中国大陆</strong></td>
+<td><strong>5.9%</strong></td>
+<td><strong>88.9%</strong></td>
+</tr>
+<tr>
+<td><strong>IPv6 中国大陆</strong></td>
+<td><strong>5.3%</strong></td>
+<td><strong>97.8%</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>**中国大陆 5月6日–6月4日 IPv4 ROA 从 10% 跃升至 67%**，单月拉动全球指标。</p>
+</blockquote>
+<h3 id="8-3-CVE-发布量历史新高"><a href="#8-3-CVE-发布量历史新高" class="headerlink" title="8.3 CVE 发布量历史新高"></a>8.3 CVE 发布量历史新高</h3><table>
+<thead>
+<tr>
+<th>年份</th>
+<th>严重</th>
+<th>高</th>
+<th>中</th>
+<th>低</th>
+<th>总计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2025</td>
+<td>6,466</td>
+<td>16,995</td>
+<td>22,335</td>
+<td>1,450</td>
+<td>48,150</td>
+</tr>
+<tr>
+<td><strong>2026 (至11/30)</strong></td>
+<td><strong>12,146</strong></td>
+<td><strong>44,033</strong></td>
+<td><strong>40,405</strong></td>
+<td>6,143</td>
+<td><strong>107,058</strong></td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>较 2025 翻倍多</strong>（+122%）</li>
+<li>非统计口径变化（不似 2017 年）</li>
+<li><strong>证据指向 AI 工具大幅降低漏洞发现成本</strong>，尤其难发现漏洞</li>
+</ul>
+<hr>
+<h2 id="9-核心数据源链接"><a href="#9-核心数据源链接" class="headerlink" title="9. 核心数据源链接"></a>9. 核心数据源链接</h2><p>所有图表底层数据均公开（JSON + JSON Schema）：</p>
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th>关键数据文件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>热门域</td>
+<td><code>trending-domains.json</code>, <code>trending-images.json</code></td>
+</tr>
+<tr>
+<td>选举</td>
+<td><code>elections.json</code></td>
+</tr>
+<tr>
+<td>新闻</td>
+<td><code>news.json</code></td>
+</tr>
+<tr>
+<td>体育</td>
+<td><code>sports.json</code></td>
+</tr>
+<tr>
+<td>世界杯</td>
+<td><code>world-cup-tv-vs-stream.json</code></td>
+</tr>
+<tr>
+<td>日食</td>
+<td><code>eclipse-traffic-by-country.json</code>, <code>eclipse-low-points.json</code>, <code>eclipse-shadow-path.json</code></td>
+</tr>
+<tr>
+<td>GTA VI</td>
+<td><code>gta-vi-x-baseline-by-zone.json</code>, <code>gta-vi-x-baseline-at-local-midnight.json</code></td>
+</tr>
+<tr>
+<td>机器人/AI</td>
+<td><code>traffic.WW.json</code>, <code>bot-share.json</code>, <code>bots-providers-monthly-evolution.json</code>, <code>bots-categories-monthly-evolution.json</code>, <code>bots-agents-monthly-evolution.json</code>, <code>agent-readiness-by-industry.json</code></td>
+</tr>
+<tr>
+<td>AI 模型</td>
+<td><code>ai-gateway-provider-ranking.json</code>, <code>ai-gateway-model-popularity.json</code>, <code>ai-gateway-model-names.json</code>, <code>ai-gateway-model-popularity-timeline.json</code>, <code>ai-gateway-model-time-to-adoption.json</code>, <code>ai-gateway-model-adoption-matrix.json</code></td>
+</tr>
+<tr>
+<td>网络</td>
+<td><code>infra-top-networks-by-country.json</code>, <code>infra-story-*.json</code>, <code>infra-quality-*.json</code>, <code>infra-story-starlink-*.json</code></td>
+</tr>
+<tr>
+<td>IPv4</td>
+<td><code>ipv4-large-asn.json</code>, <code>ipv4-map-large-asn.json</code>, <code>ipv4-new-space-top-asn.json</code>, <code>ipv4-new-space-top-country.json</code></td>
+</tr>
+<tr>
+<td>中断</td>
+<td><code>outages.json</code>, <code>outage-stories.json</code></td>
+</tr>
+<tr>
+<td>后量子</td>
+<td><code>post-quantum.json</code>, <code>post-quantum-origin.json</code></td>
+</tr>
+<tr>
+<td>RPKI</td>
+<td><code>rpki-aspa-by-rir.json</code>, <code>rpki-roa.json</code>, <code>rpki-roa-china.json</code></td>
+</tr>
+<tr>
+<td>CVE</td>
+<td><code>cve-published-by-severity.json</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="10-结语"><a href="#10-结语" class="headerlink" title="10. 结语"></a>10. 结语</h2><p>Cloudflare Radar 2026 年度回顾以<strong>全网视角、多维数据、可复现方法论</strong>，描绘了互联网这一年的脉动：</p>
+<ul>
+<li><strong>事件驱动流量</strong>：世界杯、日食、GTA VI、选举、战争、断网——每个峰值背后是真实的集体行为</li>
+<li><strong>自动化重塑流量结构</strong>：机器人从少数派变多数派（59.8%），AI 爬虫与智能体成新主力，网站被迫「智能体就绪」</li>
+<li><strong>AI 模型竞赛白热化</strong>：OpenAI/Google 双强对峙，DeepSeek/TypeSafe 等新势力极速采用，模型生命周期压缩至天级</li>
+<li><strong>基础设施去中心化</strong>：Starlink 挑战传统运营商，海底光缆与卫星互联网在偏远地区博弈，中国大陆 ROA 部署极速补课</li>
+<li><strong>安全对抗升级</strong>：CVE 爆发式增长、后量子提前部署、RPKI 从推荐走向常态</li>
+</ul>
+<p>数据不说谎，但需要上下文解读。完整交互式图表与原始数据见 <strong><a target="_blank" rel="noopener" href="https://radar.cloudflare.com/zh-cn/year-in-review/2026">https://radar.cloudflare.com/zh-cn/year-in-review/2026</a>**，所有数据文件遵循 **CC BY 4.0</strong> 许可。</p>
+<hr>
+<p><em>本文基于 Cloudflare Radar 2026 年度回顾整理，原文采用 CC BY 4.0 许可。</em></p>
+
+               -->
+        </div>
+        
+    
+  </div>
+  
+    
+<link rel="stylesheet" type="text/css" href="/share/reward.css" />
+<div class="page-reward">
+    <a href="javascript:;" class="page-reward-btn tooltip-top">
+        <div class="tooltip tooltip-east">
+            <span class="tooltip-item">
+                赏
+            </span>
+            <span class="tooltip-content">
+                <span class="tooltip-text">
+                    <span class="tooltip-inner">
+                        <p class="reward-p"><i class="icon icon-quo-left"></i>加个鸡腿<i
+                                class="icon icon-quo-right"></i></p>
+                        <div class="reward-box">
+                            
+                            <div class="reward-box-item">
+                                <img class="reward-img" src="/pics/weixin.png">
+                                <span class="reward-type">支付宝</span>
+                            </div>
+                            
+                            
+                            <div class="reward-box-item">
+                                <img class="reward-img" src="/pics/alipay.jpg">
+                                <span class="reward-type">微信</span>
+                            </div>
+                            
+                        </div>
+                    </span>
+                </span>
+            </span>
+        </div>
+    </a>
+</div>
+
+
+
+
+
+<section id="comments" class="comments" style="margin:30px;padding:15px;background:#fff} ">
+    <style>
+        @media screen and (max-width:800px) {
+            .comments {
+                margin: auto;
+                padding: 10px;
+                background: #fff
+            }
+        }
+    </style>
+    <!--     <script src="//code.bdstatic.com/npm/leancloud-storage@4.12.2/dist/av-min.js"></script> -->
+    <script src='//s2.pstatp.com/cdn/valine/1.4.16/Valine.min.js'></script>
+    <div id="comment"></div>
+    <script>
+        new Valine({
+            el: '#comment',
+            notify:false,
+            verify:false,
+            appId: "g8FnO6tAlvPX9v7TDwxvcsX2-MdYXbMMI",
+            appKey: "VIMhnGvqVATcKffFS26bWRIs",
+            placeholder: "老铁 ，留下言呗",
+            path:window.location.pathname,
+            avatar:'mm'
+        });
+    </script>
+</section>
+
+
+
+    <div class="copyright">
+        <p><span>本文标题:</span><a href="/8438cd68.html">Cloudflare Radar 2026 年度回顾：互联网全景扫描</a></p>
+        <p><span>文章作者:</span><a href="/" title="回到主页"></a></p>
+        <p><span>发布时间:</span>2026-12-18, 17:51:14</p>
+        <p><span>最后更新:</span>2026-12-18, 17:51:14</p>
+        <p>
+            <span>原始链接:</span><a class="post-url" href="/8438cd68.html" title="Cloudflare Radar 2026 年度回顾：互联网全景扫描">https://imlike.cc/8438cd68.html</a>
+            <span class="copy-path" data-clipboard-text="原文: https://imlike.cc/8438cd68.html　　作者: " title="点击复制文章链接"><i class="fa fa-clipboard"></i></span>
+            <script> var clipboard = new Clipboard('.copy-path'); </script>
+        </p>
+        <p>
+            <span>许可协议:</span><i class="fa fa-creative-commons"></i> <a rel="license noopener" target="_blank" href="http://creativecommons.org/licenses/by-nc-sa/4.0/" title="CC BY-NC-SA 4.0 International" target = "_blank">"署名-非商用-相同方式共享 4.0"</a> 转载请保留原文链接及作者。
+        </p>
+    </div>
+
+
+
+    <nav id="article-nav">
+        
+        
+            <div id="article-nav-older" class="article-nav-title">
+                <a href="/3b515372.html">
+                    Microsoft&#39;的AI Agent 平台架构(转载)
+                </a>
+            </div>
+        
+    </nav>
+
+  
+</article>
+
+
+
+    
+<div class="share">
+    
+
+    
+    
+    
+    <link rel="stylesheet" type="text/css" href="/share/iconfont.css">
+    <link rel='stylesheet' href='/share/spongebob.min.css' type='text/css' media='all' />
+    <div class="social_share">
+        <ul id="social_list" class="social_icon_list"></ul>
+    </div>
+    <script>
+        var shareConfig = {
+            title: 'Cloudflare Radar 2026 年度回顾：互联网全景扫描',
+            url: window.location.href,
+            author: 'leek',
+            img: 'https:https://pic.superbed.cn/item/5c9f2d213a213b04176522d4'
+        }
+    </script>
+    <script src="/share/qrcode.min.js"></script>
+    <script src="/share/spongebob.min.js"></script>
+    
+
+
+</div>
+
+
+
+
+
+
+
+    
+
+
+
+
+    <div class="scroll" id="post-nav-button">
+        
+            <a href="/" title="回到主页"><i class="fa fa-home"></i></a>
+        
+
+        <a title="文章列表"><i class="fa fa-bars"></i><i class="fa fa-times"></i></a>
+
+        
+            <a href="/3b515372.html" title="下一篇: Microsoft&#39;的AI Agent 平台架构(转载)">
+                <i class="fa fa-angle-right"></i>
+            </a>
+        
+    </div>
+
+    <ul class="post-list"><li class="post-list-item"><a class="post-list-link" href="/8438cd68.html">Cloudflare Radar 2026 年度回顾：互联网全景扫描</a></li><li class="post-list-item"><a class="post-list-link" href="/3b515372.html">Microsoft'的AI Agent 平台架构(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/d142ba3e.html">RSI 时代下 Agent 架构选型与调优的思考、经验、方法论(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/59382937.html">史诗级调试livy 传参导致 spark jar 提交 yarn显示 Exit code: 13</a></li><li class="post-list-item"><a class="post-list-link" href="/330c7fde.html">spark yarn 集群端口情况梳理</a></li><li class="post-list-item"><a class="post-list-link" href="/ae983347.html">CentOS 系防火墙放开端口范围限制</a></li><li class="post-list-item"><a class="post-list-link" href="/5501e4be.html">非 root用户 kerbos启动Hadoop集群</a></li><li class="post-list-item"><a class="post-list-link" href="/undefined.html">的几种授权流程()</a></li><li class="post-list-item"><a class="post-list-link" href="/1974fd9f.html">selfhost自部署指南</a></li><li class="post-list-item"><a class="post-list-link" href="/bf4abafd.html">并发队列实现</a></li><li class="post-list-item"><a class="post-list-link" href="/389ed4f9.html">权限系统通用的设计模型(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/e9de1b97.html">SSH配置访问</a></li><li class="post-list-item"><a class="post-list-link" href="/9bee7e85.html">计算机符号和原码和反码以及位运算</a></li><li class="post-list-item"><a class="post-list-link" href="/63e78f83.html">idea-mac激活</a></li><li class="post-list-item"><a class="post-list-link" href="/12713d51.html">anthropic(Claude) promote 推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/9de51b87.html">学习的步骤讨论</a></li><li class="post-list-item"><a class="post-list-link" href="/27d3a647.html">mac软件汇集(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/129d01fc.html">如何找出Java进程占用CPU高的元凶(转发)</a></li><li class="post-list-item"><a class="post-list-link" href="/22281c22.html">mysql连接问题</a></li><li class="post-list-item"><a class="post-list-link" href="/8a4449c5.html">java线程池注意事项</a></li><li class="post-list-item"><a class="post-list-link" href="/81077f05.html">quartz使用问题</a></li><li class="post-list-item"><a class="post-list-link" href="/25cadf25.html">技术债务治理(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/afee6eb0.html">从头到尾说一说Java时间日期体系的前世今生(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/858923fa.html">多线程下使用threadlocal隐藏问题</a></li><li class="post-list-item"><a class="post-list-link" href="/bd9e5f3c.html">数据结构算法学习</a></li><li class="post-list-item"><a class="post-list-link" href="/feb89734.html">docker构建镜像优化(转发)</a></li><li class="post-list-item"><a class="post-list-link" href="/4a4297b9.html">pg主从复制容器部署</a></li><li class="post-list-item"><a class="post-list-link" href="/98f8830a.html">docker_deploy_hive</a></li><li class="post-list-item"><a class="post-list-link" href="/e9b39bb2.html">缓存使用和角色定位</a></li><li class="post-list-item"><a class="post-list-link" href="/c65c8915.html">记录这段时间账号异常</a></li><li class="post-list-item"><a class="post-list-link" href="/a29432cf.html">Mybatis对应typehandler的操作</a></li><li class="post-list-item"><a class="post-list-link" href="/21ffe189.html">流式读取支持拓展</a></li><li class="post-list-item"><a class="post-list-link" href="/d3e6d00c.html">对象池及其学习common-pool2</a></li><li class="post-list-item"><a class="post-list-link" href="/aae323f9.html">google算法更新</a></li><li class="post-list-item"><a class="post-list-link" href="/c1b88394.html">MacBook电池管理建议(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/6cf43c3a.html">使用 cloudflare对于 WARP订阅</a></li><li class="post-list-item"><a class="post-list-link" href="/58edfabc.html">macbook软件配置(新手项)</a></li><li class="post-list-item"><a class="post-list-link" href="/bcb72f0.html">sublime优化和推荐插件</a></li><li class="post-list-item"><a class="post-list-link" href="/b99f57ba.html">Runnable、Future 和 RunnableFuture</a></li><li class="post-list-item"><a class="post-list-link" href="/ea10c0bb.html">有趣的web</a></li><li class="post-list-item"><a class="post-list-link" href="/2f16d0ef.html">stash配置和Quantumult X,suger的区别</a></li><li class="post-list-item"><a class="post-list-link" href="/c66fd762.html">代码复用逻辑和类命名</a></li><li class="post-list-item"><a class="post-list-link" href="/f7f2b553.html">appletv安装和相关软件推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/c243b492.html">空间大数据处理框架</a></li><li class="post-list-item"><a class="post-list-link" href="/3c685723.html">空间关系</a></li><li class="post-list-item"><a class="post-list-link" href="/d3bcc396.html">2023最新jd_cookie在青龙上操作</a></li><li class="post-list-item"><a class="post-list-link" href="/24b88766.html">图像相关的数据和介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/fee7f0df.html">程序员工具分享-转载</a></li><li class="post-list-item"><a class="post-list-link" href="/1a32b04.html">redis介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/7d305c2e.html">es查询和简要介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/fa86f8b.html">shade打包后对于META-INF/services数据丢失</a></li><li class="post-list-item"><a class="post-list-link" href="/201304a.html">thymeleaf渲染</a></li><li class="post-list-item"><a class="post-list-link" href="/8b149922.html">奥卡姆剃刀的谎言(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/5d8e928a.html">索引入门和常见索引介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/8c1763d5.html">modelmap的使用和部分配置介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/a337c28a.html">使用Lettuce客户端或者redis连接变化时的触发事件</a></li><li class="post-list-item"><a class="post-list-link" href="/282c310f.html">Windows下bat脚本文件编写</a></li><li class="post-list-item"><a class="post-list-link" href="/eadc1bcb.html">postgresql查询表结构和表字段已经合并多个空间类型geometry的表</a></li><li class="post-list-item"><a class="post-list-link" href="/881d194.html">删除自动添加的美式键盘</a></li><li class="post-list-item"><a class="post-list-link" href="/a0ce9eb1.html">Geotools中关于filter和ECQL的介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/416e1d94.html">SDK开发整理和接口设计</a></li><li class="post-list-item"><a class="post-list-link" href="/d31a1754.html">java中io的优化方向</a></li><li class="post-list-item"><a class="post-list-link" href="/9891105b.html">chatgpt介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/1a9fa948.html">springmvc配置gson的解析</a></li><li class="post-list-item"><a class="post-list-link" href="/cf22bc7c.html">mybatis回顾兼顾分析Invalid bound statement (not found)的问题</a></li><li class="post-list-item"><a class="post-list-link" href="/267b5788.html">windows使用vmvare创建mac-intel虚拟机</a></li><li class="post-list-item"><a class="post-list-link" href="/24cfb670.html">chatgpt关于学习英文</a></li><li class="post-list-item"><a class="post-list-link" href="/b2964425.html">java命名规则-转载</a></li><li class="post-list-item"><a class="post-list-link" href="/4071038d.html">ceph配置</a></li><li class="post-list-item"><a class="post-list-link" href="/c0bea6a0.html">chatGPT的介绍转载</a></li><li class="post-list-item"><a class="post-list-link" href="/cd8153f9.html">flyio部署alist在线服务</a></li><li class="post-list-item"><a class="post-list-link" href="/2438244e.html">webgis相关内容(转发)</a></li><li class="post-list-item"><a class="post-list-link" href="/3b9fc184.html">synchronizer_upgrade</a></li><li class="post-list-item"><a class="post-list-link" href="/b7c8f71.html">ConcurrentHashMap解析-转载</a></li><li class="post-list-item"><a class="post-list-link" href="/88809bac.html">kafka小结</a></li><li class="post-list-item"><a class="post-list-link" href="/45ca8a5d.html">springAOP和bean生命周期</a></li><li class="post-list-item"><a class="post-list-link" href="/b9faaa6a.html">集合相关总结</a></li><li class="post-list-item"><a class="post-list-link" href="/e430a961.html">jvm概念梳理</a></li><li class="post-list-item"><a class="post-list-link" href="/a87a9ae1.html">java内存和系统内存以及栈和堆</a></li><li class="post-list-item"><a class="post-list-link" href="/d573592c.html">认证和权限</a></li><li class="post-list-item"><a class="post-list-link" href="/ff3a358d.html">理解java的BIO/NIO/AIO</a></li><li class="post-list-item"><a class="post-list-link" href="/f1f7a0f1.html">github，gitlab相关的操作</a></li><li class="post-list-item"><a class="post-list-link" href="/3766dac5.html">ananotation_async介绍和使用</a></li><li class="post-list-item"><a class="post-list-link" href="/7c7b32f9.html">mysql_json函数使用</a></li><li class="post-list-item"><a class="post-list-link" href="/a0b38034.html">spring缓存管理Redis+本地</a></li><li class="post-list-item"><a class="post-list-link" href="/f3616705.html">transactionl介绍(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/a6af0ce2.html">一次单元测试优化的过程总结(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/ead6381e.html">自动化测试在美团外卖的实践与落地(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/75bc1ba6.html">Lombok注解@Data和@Builder冲突(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/ae50aff9.html">integrate_saml</a></li><li class="post-list-item"><a class="post-list-link" href="/df34252.html">2022个人博客网站搭建</a></li><li class="post-list-item"><a class="post-list-link" href="/ef9a1729.html">jackson-redis-集成</a></li><li class="post-list-item"><a class="post-list-link" href="/f0e475b6.html">mysql相关内容</a></li><li class="post-list-item"><a class="post-list-link" href="/2fd84806.html">mysql索引和锁相关的整理</a></li><li class="post-list-item"><a class="post-list-link" href="/db9f3902.html">spring-data-jap入门和测试用例以及介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/ea7eedfa.html">mac初始化环境配置加优化</a></li><li class="post-list-item"><a class="post-list-link" href="/88dbcb79.html">程序员梗百科</a></li><li class="post-list-item"><a class="post-list-link" href="/c3e283f6.html">lucene的demo使用ikAnalyzer</a></li><li class="post-list-item"><a class="post-list-link" href="/224b9f31.html">http-rpc的区别和介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/bce5fd0b.html">浅谈文件传输/共享协议(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/814126a1.html">计算机硬件相关知识</a></li><li class="post-list-item"><a class="post-list-link" href="/59cba8fc.html">gdal镜像集成和dockerfile使用</a></li><li class="post-list-item"><a class="post-list-link" href="/54871149.html">gdal使用和环境初始化在Windows和linux下的介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/329899c5.html">springsecurity入门介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/d8ed5f9d.html">spring知识回顾</a></li><li class="post-list-item"><a class="post-list-link" href="/a683129.html">这些科技将在2022年改变你的生活内容（华尔街日报转载）</a></li><li class="post-list-item"><a class="post-list-link" href="/3990369431.html">pgsql调优转载</a></li><li class="post-list-item"><a class="post-list-link" href="/1868978831.html">maven 从pom.xml 下载jar包</a></li><li class="post-list-item"><a class="post-list-link" href="/a4faf5d1.html">cloudflare的DNS解析和page服务以及转发到指定ip地址</a></li><li class="post-list-item"><a class="post-list-link" href="/514a98ba.html">安卓推送消息</a></li><li class="post-list-item"><a class="post-list-link" href="/2474801124.html">nginx详细的配置和用途</a></li><li class="post-list-item"><a class="post-list-link" href="/ce67ced3.html">分布式文件服务介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/68368fb0.html">minio的入门介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/7d4de1d4.html">aliyun的服务警告</a></li><li class="post-list-item"><a class="post-list-link" href="/d40194d4.html">使用curl命令来下载页面中连接</a></li><li class="post-list-item"><a class="post-list-link" href="/8d977941.html">java线程</a></li><li class="post-list-item"><a class="post-list-link" href="/f7af877b.html">spotify_windows_no_ad</a></li><li class="post-list-item"><a class="post-list-link" href="/ae4f29ca.html">Linux下使用docker搭建ue流的环境</a></li><li class="post-list-item"><a class="post-list-link" href="/b592fe66.html">kubernetes部署ceph</a></li><li class="post-list-item"><a class="post-list-link" href="/dce64a3e.html">nvidia-jetson-nano-use</a></li><li class="post-list-item"><a class="post-list-link" href="/16f52beb.html">k8s_init_and_deploy_sample_service</a></li><li class="post-list-item"><a class="post-list-link" href="/1128ed08.html">分布式文件存储</a></li><li class="post-list-item"><a class="post-list-link" href="/dda6ae1a.html">docker容器简化运行jdk镜像</a></li><li class="post-list-item"><a class="post-list-link" href="/2aff3a72.html">打包linux的bin二进制包</a></li><li class="post-list-item"><a class="post-list-link" href="/132c3fd6.html">nginx的深度调优</a></li><li class="post-list-item"><a class="post-list-link" href="/1661309199.html">树莓派使用cloudreve搭建nas和离线下载</a></li><li class="post-list-item"><a class="post-list-link" href="/284f509c.html">VMware虚拟机添加磁盘格式化ext后挂载</a></li><li class="post-list-item"><a class="post-list-link" href="/412589e1.html">docker运行hbase</a></li><li class="post-list-item"><a class="post-list-link" href="/3b2506a.html">clickhouse的简单教程</a></li><li class="post-list-item"><a class="post-list-link" href="/4d0383ea.html">hadoop-hbase的概览</a></li><li class="post-list-item"><a class="post-list-link" href="/26c9c081.html">RESTful 资源命名最佳实践</a></li><li class="post-list-item"><a class="post-list-link" href="/bf7d2fd3.html">why-mongodb-use-b-tree</a></li><li class="post-list-item"><a class="post-list-link" href="/2525ce5c.html">think-about-cluster</a></li><li class="post-list-item"><a class="post-list-link" href="/b760fb1a.html">think-about-data-structure</a></li><li class="post-list-item"><a class="post-list-link" href="/c1c66eff.html">k8s-deploy-geoserver-activemq</a></li><li class="post-list-item"><a class="post-list-link" href="/8070f974.html">geoserver-high-version-some-scale-lose-layer</a></li><li class="post-list-item"><a class="post-list-link" href="/71a7527e.html">ue4-linux-running-webrtc</a></li><li class="post-list-item"><a class="post-list-link" href="/8707cf2d.html">gis-coordinate</a></li><li class="post-list-item"><a class="post-list-link" href="/12016e7b.html">启动的时候复制jar包里面的文件出来，给jvm调用</a></li><li class="post-list-item"><a class="post-list-link" href="/8ad614a9.html">sso-auth2-jwt</a></li><li class="post-list-item"><a class="post-list-link" href="/bec1def7.html">ue4_linux_runing</a></li><li class="post-list-item"><a class="post-list-link" href="/18d2c52b.html">googlevoice保号，订阅广告短信和公共电话</a></li><li class="post-list-item"><a class="post-list-link" href="/fd4a70cc.html">常见的postgresql的函数</a></li><li class="post-list-item"><a class="post-list-link" href="/54f728db.html">ue4安卓打包</a></li><li class="post-list-item"><a class="post-list-link" href="/29702c78.html">sublime_shortcut</a></li><li class="post-list-item"><a class="post-list-link" href="/1a58ae58.html">python下载离线的网页以 gitbook上的某个页面</a></li><li class="post-list-item"><a class="post-list-link" href="/null.html">geomesa-input-error</a></li><li class="post-list-item"><a class="post-list-link" href="/6e6bd3bb.html">netty的简单上手使用</a></li><li class="post-list-item"><a class="post-list-link" href="/8cefd92d.html">使用青龙并添加jd的脚本</a></li><li class="post-list-item"><a class="post-list-link" href="/77e0f92d.html">hadoop_windows</a></li><li class="post-list-item"><a class="post-list-link" href="/47eff7d.html">idea2020.1.3</a></li><li class="post-list-item"><a class="post-list-link" href="/c66a3331.html">Linux常用命令参考手册</a></li><li class="post-list-item"><a class="post-list-link" href="/f85e694a.html">log-drive一次 java.io.IOException Connection reset by peer 故障排查</a></li><li class="post-list-item"><a class="post-list-link" href="/466081a0.html">ambari-server中postgress启动</a></li><li class="post-list-item"><a class="post-list-link" href="/4225d45e.html">docker搭建单机kafka</a></li><li class="post-list-item"><a class="post-list-link" href="/50c36cff.html">github的action上实例操作</a></li><li class="post-list-item"><a class="post-list-link" href="/cdcc4eae.html">分布式事务</a></li><li class="post-list-item"><a class="post-list-link" href="/d4fc710d.html">浏览器插件推荐(转载)</a></li><li class="post-list-item"><a class="post-list-link" href="/839087f3.html">windows 上的工具清单</a></li><li class="post-list-item"><a class="post-list-link" href="/e29592b7.html">ambari</a></li><li class="post-list-item"><a class="post-list-link" href="/cadd68a.html">书写技术文档的规范结合阮一峰的博客介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/ca3ef640.html">Linux使用fdisk挂载和初始化磁盘以华为云服务器为例</a></li><li class="post-list-item"><a class="post-list-link" href="/aba1fef8.html">docker容器导入导出和配置</a></li><li class="post-list-item"><a class="post-list-link" href="/6a9c1835.html">gis初入门</a></li><li class="post-list-item"><a class="post-list-link" href="/2ba9cf6c.html">dockerfile使用</a></li><li class="post-list-item"><a class="post-list-link" href="/3e75944c.html">编写Linux启动文件并设置为自启动使用systemctl</a></li><li class="post-list-item"><a class="post-list-link" href="/245877594.html">pgsql重要视图转载</a></li><li class="post-list-item"><a class="post-list-link" href="/3192111075.html">pgsql和mysql的对比和特性</a></li><li class="post-list-item"><a class="post-list-link" href="/3414469055.html">（转载）经验：什么影响了数据库查询速度、什么影响了MySQL性能</a></li><li class="post-list-item"><a class="post-list-link" href="/2302551430.html">es索引生命周期维护</a></li><li class="post-list-item"><a class="post-list-link" href="/2232115083.html">Ubuntu给外接设备修改分辨率</a></li><li class="post-list-item"><a class="post-list-link" href="/1581320389.html">Jenkins的遇到的坑</a></li><li class="post-list-item"><a class="post-list-link" href="/1327663525.html">树莓派下面搭建pgsql</a></li><li class="post-list-item"><a class="post-list-link" href="/803410763.html">知识管理工具</a></li><li class="post-list-item"><a class="post-list-link" href="/3468817301.html">ubuntu输出的分辨率</a></li><li class="post-list-item"><a class="post-list-link" href="/19126373.html">Git/GitHub 中文术语表</a></li><li class="post-list-item"><a class="post-list-link" href="/1341101137.html">将博客搬至CSDN</a></li><li class="post-list-item"><a class="post-list-link" href="/3807663978.html">activiti零零碎碎的记录</a></li><li class="post-list-item"><a class="post-list-link" href="/3494110652.html">ubuntu软件的配置</a></li><li class="post-list-item"><a class="post-list-link" href="/2974411664.html">网站推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/2572672426.html">acitiviti的NativeQuery</a></li><li class="post-list-item"><a class="post-list-link" href="/1501012444.html">ubuntu目前经常用到的命令</a></li><li class="post-list-item"><a class="post-list-link" href="/759123676.html">树莓派天翼云盘目录索引</a></li><li class="post-list-item"><a class="post-list-link" href="/552952049.html">vue中axios中post跨域SpringBoot获取不到RequestBody数据</a></li><li class="post-list-item"><a class="post-list-link" href="/1815339691.html">hexo的next主题换到Yelee(Yilia)</a></li><li class="post-list-item"><a class="post-list-link" href="/2045142583.html">使用yandex搭建自定义域名的邮件服务</a></li><li class="post-list-item"><a class="post-list-link" href="/1520204912.html">ubuntu进程(daemon)管理,启动和停止</a></li><li class="post-list-item"><a class="post-list-link" href="/2070834639.html">树莓派内网穿透</a></li><li class="post-list-item"><a class="post-list-link" href="/981520166.html">树莓派nginx代理转发到本机端口</a></li><li class="post-list-item"><a class="post-list-link" href="/1469044090.html">树莓派docker搭建配置</a></li><li class="post-list-item"><a class="post-list-link" href="/2385605860.html">树莓派设置用户和ssh,VN连接</a></li><li class="post-list-item"><a class="post-list-link" href="/3181160514.html">vue和element-ui初步使用</a></li><li class="post-list-item"><a class="post-list-link" href="/1664911364.html">VUE初级教程</a></li><li class="post-list-item"><a class="post-list-link" href="/2425517015.html">VScode优化和插件推荐</a></li><li class="post-list-item"><a class="post-list-link" href="/3693735390.html">Linux下搭建vue环境以及出现No command 'vue'found</a></li><li class="post-list-item"><a class="post-list-link" href="/3269460028.html">提交文件MultipartFile后ZipEntry.size一直为-1</a></li><li class="post-list-item"><a class="post-list-link" href="/3534202997.html">ubuntu导致不能复制剪切板</a></li><li class="post-list-item"><a class="post-list-link" href="/745403789.html">activiti用法和结构</a></li><li class="post-list-item"><a class="post-list-link" href="/2197510555.html">activiti数据库的分类</a></li><li class="post-list-item"><a class="post-list-link" href="/571302738.html">虚拟机内部连vpn</a></li><li class="post-list-item"><a class="post-list-link" href="/5713027382.html">异步开发和事件总线开发的区别</a></li><li class="post-list-item"><a class="post-list-link" href="/230759535.html">ZUUL转发后导致文件乱码</a></li><li class="post-list-item"><a class="post-list-link" href="/1470057129.html">springboot 读取外部文件</a></li><li class="post-list-item"><a class="post-list-link" href="/18764620.html">申请教育邮箱和使用微软 OneDrive API 和腾讯云 SCF 免费搭建个人网盘</a></li><li class="post-list-item"><a class="post-list-link" href="/2127448358.html">Gnome插件安装和优化</a></li><li class="post-list-item"><a class="post-list-link" href="/18764621.html">Ubuntu下安装和初始化postgres</a></li><li class="post-list-item"><a class="post-list-link" href="/3861112470.html">aria2使用rpc下载百度云</a></li><li class="post-list-item"><a class="post-list-link" href="/4202359184.html">floccus利用坚果云WebDAV跨浏览器同步数据</a></li><li class="post-list-item"><a class="post-list-link" href="/4265857413.html">POST与PUT区别RESTFUL风格中</a></li><li class="post-list-item"><a class="post-list-link" href="/124395117.html">免费短信接码网站</a></li><li class="post-list-item"><a class="post-list-link" href="/1625103035.html">Ubuntu开发软件安装</a></li><li class="post-list-item"><a class="post-list-link" href="/3423376587.html">Hexo提交百度和Google收录站点</a></li><li class="post-list-item"><a class="post-list-link" href="/2125313135.html">Linux命令记录</a></li><li class="post-list-item"><a class="post-list-link" href="/1352061511.html">搭建云播基于cloud-torrent</a></li><li class="post-list-item"><a class="post-list-link" href="/2702077458.html">搭建orientDB</a></li><li class="post-list-item"><a class="post-list-link" href="/3716506550.html">折腾几个小时的Ubuntu启动出错</a></li><li class="post-list-item"><a class="post-list-link" href="/878762119.html">hexo优化</a></li><li class="post-list-item"><a class="post-list-link" href="/2802364883.html">检查Ubuntu开机的相关操作</a></li><li class="post-list-item"><a class="post-list-link" href="/7f98c9f2.html">搜狗输入法linux版  两个图标在托盘 tray</a></li><li class="post-list-item"><a class="post-list-link" href="/835633961.html">解决deepin-wine 下微信黑窗口问题</a></li><li class="post-list-item"><a class="post-list-link" href="/4262021452.html">docker 简单使用</a></li><li class="post-list-item"><a class="post-list-link" href="/1439793898.html">PHP学习笔记</a></li><li class="post-list-item"><a class="post-list-link" href="/78752914.html">我目前的Ubuntu软件</a></li><li class="post-list-item"><a class="post-list-link" href="/1097254589.html">ubuntu优化－onedrive</a></li><li class="post-list-item"><a class="post-list-link" href="/37058318.html">配置on-my-zsh</a></li><li class="post-list-item"><a class="post-list-link" href="/3350959125.html">Ubuntu下 intellj idea maven下载</a></li><li class="post-list-item"><a class="post-list-link" href="/3173742102.html">hexo常见命令</a></li><li class="post-list-item"><a class="post-list-link" href="/2693474031.html">Ubuntu优化--smb局域网分享</a></li><li class="post-list-item"><a class="post-list-link" href="/3419088444.html">Ubuntu折腾--优化wine 微信小黑框处理</a></li><li class="post-list-item"><a class="post-list-link" href="/3632233999.html">java实现图片压缩</a></li><li class="post-list-item"><a class="post-list-link" href="/6f432c85.html">Ajax运用的归纳整理</a></li><li class="post-list-item"><a class="post-list-link" href="/4288700677.html">S6新特性 和VUE的个人理解</a></li><li class="post-list-item"><a class="post-list-link" href="/2527336709.html">SpringCloud</a></li><li class="post-list-item"><a class="post-list-link" href="/2878480242.html">Ubuntu优化-输入中文和deepin-Win</a></li><li class="post-list-item"><a class="post-list-link" href="/2690029183.html">Ubuntu安装软件部分</a></li><li class="post-list-item"><a class="post-list-link" href="/4293079570.html">idea配置同步</a></li><li class="post-list-item"><a class="post-list-link" href="/9bad30c2.html">kibana完成的对Elasticsraech的处理</a></li><li class="post-list-item"><a class="post-list-link" href="/857262000000000.html">spring 整合回顾</a></li><li class="post-list-item"><a class="post-list-link" href="/2810139133.html">springAOP使用动态代理的简单实现</a></li><li class="post-list-item"><a class="post-list-link" href="/1278275595.html">springboot搭建</a></li><li class="post-list-item"><a class="post-list-link" href="/3343205230.html">spring处理响应的过程</a></li><li class="post-list-item"><a class="post-list-link" href="/1312199450.html">ubuntu优化-修改软件权限挂着磁盘</a></li><li class="post-list-item"><a class="post-list-link" href="/7e2892da.html">使用fileupload</a></li><li class="post-list-item"><a class="post-list-link" href="/1573622544.html">使用hexo搭建个人静态博客</a></li><li class="post-list-item"><a class="post-list-link" href="/46994988.html">使用vue-cli脚手架</a></li><li class="post-list-item"><a class="post-list-link" href="/fd8471fb.html">网上收集的关于spring特点的总结和spring介绍</a></li><li class="post-list-item"><a class="post-list-link" href="/3642578636.html">最近折腾Ubuntu16的过程记录</a></li><li class="post-list-item"><a class="post-list-link" href="/3632233998.html">ES相关的知识总结一</a></li><li class="post-list-item"><a class="post-list-link" href="/3632233997.html">ES相关的知识总结二</a></li><li class="post-list-item"><a class="post-list-link" href="/1075226630.html">Spring定时任务</a></li><li class="post-list-item"><a class="post-list-link" href="/4d077bfe.html">关于泛型和Java的伪泛型</a></li></ul>
+
+
+
+
+    <script>
+        
+    </script>
+</div>
+      <footer id="footer">
+    <div class="outer">
+        <div id="footer-info">
+            <div class="footer-left">
+                <i class="fa fa-copyright"></i> 
+                2016-2026 leek
+            </div>
+            <div class="footer-right">
+                <a href="http://hexo.io/" target="_blank" title="快速、简洁且高效的博客框架">Hexo</a>  Theme <a href="https://github.com/MOxFIVE/hexo-theme-yelee" target="_blank" title="简而不减 Hexo 双栏博客主题  v3.5">Yelee</a> by leek <i class="fa fa-heart animated infinite pulse"></i>
+            </div>
+        </div>
+        
+            <div class="visit">
+                
+                    <span id="busuanzi_container_site_pv" style='display:none'>
+                        <span id="site-visit" title="本站到访数"><i class="fa fa-user" aria-hidden="true"></i><span id="busuanzi_value_site_uv"></span>
+                        </span>
+                    </span>
+                
+                
+                    <span>| </span>
+                
+                
+                    <span id="busuanzi_container_page_pv" style='display:none'>
+                        <span id="page-visit"  title="本页阅读量"><i class="fa fa-eye animated infinite pulse" aria-hidden="true"></i><span id="busuanzi_value_page_pv"></span>
+                        </span>
+                    </span>
+                
+            </div>
+        
+    </div>
+</footer>
+    </div>
+    
+<script data-main="/js/main.js" src="//s2.pstatp.com/cdn/require.js/2.2.0/require.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            var iPad = window.navigator.userAgent.indexOf('iPad');
+            if (iPad > -1 || $(".left-col").css("display") === "none") {
+                var bgColorList = ["#9db3f4", "#414141", "#e5a859", "#f5dfc6", "#c084a0", "#847e72", "#cd8390", "#996731"];
+                var bgColor = Math.ceil(Math.random() * (bgColorList.length - 1));
+                $("body").css({"background-color": bgColorList[bgColor], "background-size": "cover"});
+            }
+            else {
+                var backgroundnum = 5;
+                var backgroundimg = "url(/background/bg-x.jpg)".replace(/x/gi, Math.ceil(Math.random() * backgroundnum));
+                $("body").css({"background": backgroundimg, "background-attachment": "fixed", "background-size": "cover"});
+            }
+        })
+    </script>
+
+
+
+<!-- Google Analytics -->
+<script type="text/javascript">
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+ga('create', 'UA-144246563-1', 'auto');
+ga('send', 'pageview');
+
+</script>
+<!-- End Google Analytics -->
+
+
+
+<div class="scroll" id="scroll">
+    <a href="#" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    <a href="#comments" onclick="load$hide();" title="查看评论"><i class="fa fa-comments-o"></i></a>
+    <a href="#footer" title="转到底部"><i class="fa fa-arrow-down"></i></a>
+</div>
+<script>
+    // Open in New Window
+    
+        var oOpenInNew = {
+            
+            
+            
+             tags: ".article-tag a", 
+             categories: ".article-category a, a.tag-list-link", 
+            
+            
+            
+            
+             friends: "#js-friends a", 
+             socail: ".social a" 
+        }
+        for (var x in oOpenInNew) {
+            $(oOpenInNew[x]).attr("target", "_blank");
+        }
+    
+</script>
+
+    <script>
+        var originTitle = document.title;
+        var titleTime;
+        document.addEventListener("visibilitychange", function() {
+            if (document.hidden) {
+                document.title = "(つェ⊂) 我藏好了哦~ " + originTitle;
+                clearTimeout(titleTime);
+            }
+            else {
+                document.title = "(*´∇｀*) 被你发现啦~ " + originTitle;
+                titleTime = setTimeout(function() {
+                    document.title = originTitle;
+                }, 2000);
+            }
+        })
+    </script>
+
+<script async src="https://cdn.jsdelivr.net/gh/xaoxuu/cdn-busuanzi@2.3/js/busuanzi.pure.mini.js">
+</script>
+  </div>
+</body>
+</html>
